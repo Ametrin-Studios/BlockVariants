@@ -35,23 +35,11 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
                     .add(
                             BVOtherBlocks.CUT_SANDSTONE_STAIRS.key(),
                             BVOtherBlocks.CUT_RED_SANDSTONE_STAIRS.key(),
-                            BVBuildingBlocks.CHISELED_QUARTZ_BLOCK_STAIRS.key(),
-                            BVBuildingBlocks.NETHERRACK_STAIRS.key(),
-                            BVBuildingBlocks.END_STONE_STAIRS.key(),
-                            BVBuildingBlocks.CRACKED_POLISHED_BLACKSTONE_BRICK_STAIRS.key(),
-                            BVBuildingBlocks.BASALT_STAIRS.key(),
-                            BVBuildingBlocks.POLISHED_BASALT_STAIRS.key(),
                             BVColoredBlocks.TERRACOTTA_STAIRS.key(),
                             BVBuildingBlocks.DRIPSTONE_BLOCK_STAIRS.key(),
                             BVBuildingBlocks.AMETHYST_BLOCK_STAIRS.key(),
                             BVBuildingBlocks.CRACKED_STONE_BRICK_STAIRS.key(),
 
-                            BVBuildingBlocks.CHISELED_QUARTZ_BLOCK_SLAB.key(),
-                            BVBuildingBlocks.NETHERRACK_SLAB.key(),
-                            BVBuildingBlocks.END_STONE_SLAB.key(),
-                            BVBuildingBlocks.CRACKED_POLISHED_BLACKSTONE_BRICK_SLAB.key(),
-                            BVBuildingBlocks.BASALT_SLAB.key(),
-                            BVBuildingBlocks.POLISHED_BASALT_SLAB.key(),
                             BVColoredBlocks.TERRACOTTA_SLAB.key(),
                             BVBuildingBlocks.DRIPSTONE_BLOCK_SLAB.key(),
                             BVBuildingBlocks.AMETHYST_BLOCK_SLAB.key(),
@@ -69,15 +57,9 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
                             BVOtherBlocks.CUT_RED_SANDSTONE_WALL.key(),
                             BVBuildingBlocks.QUARTZ_WALL.key(),
                             BVBuildingBlocks.SMOOTH_QUARTZ_WALL.key(),
-                            BVBuildingBlocks.CHISELED_QUARTZ_BLOCK_WALL.key(),
                             BVOtherBlocks.PRISMARINE_BRICK_WALL.key(),
                             BVOtherBlocks.DARK_PRISMARINE_WALL.key(),
-                            BVBuildingBlocks.NETHERRACK_WALL.key(),
-                            BVBuildingBlocks.END_STONE_WALL.key(),
                             BVOtherBlocks.PURPUR_WALL.key(),
-                            BVBuildingBlocks.CRACKED_POLISHED_BLACKSTONE_BRICK_WALL.key(),
-                            BVBuildingBlocks.BASALT_WALL.key(),
-                            BVBuildingBlocks.POLISHED_BASALT_WALL.key(),
                             BVColoredBlocks.TERRACOTTA_WALL.key(),
                             BVBuildingBlocks.DRIPSTONE_BLOCK_WALL.key(),
                             BVBuildingBlocks.AMETHYST_BLOCK_WALL.key(),
@@ -86,9 +68,6 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
                             BVBuildingBlocks.CALCITE_STAIRS.key(),
                             BVBuildingBlocks.CALCITE_SLAB.key(),
                             BVBuildingBlocks.CALCITE_WALL.key(),
-                            BVBuildingBlocks.SMOOTH_BASALT_STAIRS.key(),
-                            BVBuildingBlocks.SMOOTH_BASALT_SLAB.key(),
-                            BVBuildingBlocks.SMOOTH_BASALT_WALL.key(),
 
                             BVBuildingBlocks.DEEPSLATE_STAIRS.key(),
                             BVBuildingBlocks.DEEPSLATE_SLAB.key(),
@@ -122,7 +101,16 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
 
                             BVOtherBlocks.GOLD_GRATE.key()
                     )
+                    .add(BVBuildingBlocks.QUARTZ_WALL.key())
                     .addAll(BVBuildingBlocks.QUARTZ_BRICKS.variants().values().stream().map(DeferredBlock::key))
+                    .add(BVBuildingBlocks.SMOOTH_QUARTZ_WALL.key())
+                    .addAll(BVBuildingBlocks.CHISELED_QUARTZ_BLOCK.variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.NETHERRACK.variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.BASALT.variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.POLISHED_BASALT.variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.SMOOTH_BASALT.variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.END_STONE.variants().values().stream().map(DeferredBlock::key))
                     .addAll(BVBlockItemIds.DYED_TERRACOTTA_STAIRS.asList().stream().map(BlockItemId::block))
                     .addAll(BVBlockItemIds.DYED_TERRACOTTA_SLAB.asList().stream().map(BlockItemId::block))
                     .addAll(BVBlockItemIds.DYED_TERRACOTTA_WALL.asList().stream().map(BlockItemId::block))
@@ -179,10 +167,6 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
                 BVBuildingBlocks.AMETHYST_BLOCK_WALL.key()
         );
 
-        tag(BlockTags.DRAGON_IMMUNE).add(
-                BVBuildingBlocks.END_STONE_STAIRS.key(),
-                BVBuildingBlocks.END_STONE_SLAB.key(),
-                BVBuildingBlocks.END_STONE_WALL.key()
-        );
+        tag(BlockTags.DRAGON_IMMUNE).addAll(BVBuildingBlocks.END_STONE.variants().values().stream().map(DeferredBlock::key));
     }
 }

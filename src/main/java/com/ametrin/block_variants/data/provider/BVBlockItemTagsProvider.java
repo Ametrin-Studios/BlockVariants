@@ -60,8 +60,6 @@ public class BVBlockItemTagsProvider extends ExtendedBlockItemTagsProvider {
         tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.POLISHED_DIORITE_WALL));
         tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.POLISHED_GRANITE_WALL));
 
-        tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVBuildingBlocks.QUARTZ_WALL));
-        tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVBuildingBlocks.SMOOTH_QUARTZ_WALL));
         tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.STONE_WALL));
         tagVariant(BlockFamily.Variant.STAIRS, getBlockItemId(BVOtherBlocks.SMOOTH_STONE_STAIRS));
         tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.SMOOTH_STONE_WALL));
@@ -84,7 +82,7 @@ public class BVBlockItemTagsProvider extends ExtendedBlockItemTagsProvider {
         tagColorCollection(BVBlockItemIds.GLAZED_TERRACOTTA_SLAB);
         tagColorCollection(BVBlockItemIds.GLAZED_TERRACOTTA_WALL);
 
-        tag(BVTags.BlockItems.WOODEN_WALLS).addAll(BVBlockItemIds.ALL_WOODEN_SETS.stream().flatMap(WoodTypeCollection::stream).map((family) -> family.pick(BlockFamily.Variant.WALL)).flatMap(Optional::stream));
+        tag(BVTags.BlockItems.WOODEN_WALLS).addAll(BVBlockItemIds.ALL_WOODEN_SETS.stream().flatMap(WoodTypeCollection::stream).map((family) -> family.pickOrEmpty(BlockFamily.Variant.WALL)).flatMap(Optional::stream));
 
         tag(BlockItemTags.WALLS)
                 .addTag(BVTags.BlockItems.WOODEN_WALLS)

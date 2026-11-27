@@ -54,18 +54,14 @@ public final class BVModelProvider extends ExtendedModelProvider {
 
         customWall(blockModels, BVBuildingBlocks.QUARTZ_WALL.get(), new TextureMapping().put(TextureSlot.WALL, new Material(Identifier.withDefaultNamespace("block/quartz_block_top"))));
         customWall(blockModels, BVBuildingBlocks.SMOOTH_QUARTZ_WALL.get(), new TextureMapping().put(TextureSlot.WALL, new Material(Identifier.withDefaultNamespace("block/quartz_block_bottom"))));
-        blockModels.familyWithExistingFullBlock(Blocks.CHISELED_QUARTZ_BLOCK).generateFor(BVBlockFamilies.CHISELED_QUARTZ_BLOCK);
 
         blockModels.familyWithExistingFullBlock(Blocks.PRISMARINE_BRICKS).wall(BVOtherBlocks.PRISMARINE_BRICK_WALL.get());
         blockModels.familyWithExistingFullBlock(Blocks.DARK_PRISMARINE).wall(BVOtherBlocks.DARK_PRISMARINE_WALL.get());
 
-        blockModels.familyWithExistingFullBlock(Blocks.NETHERRACK).generateFor(BVBlockFamilies.NETHERRACK);
-        blockModels.familyWithExistingFullBlock(Blocks.END_STONE).generateFor(BVBlockFamilies.END_STONE);
         blockModels.familyWithExistingFullBlock(Blocks.PURPUR_BLOCK).wall(BVOtherBlocks.PURPUR_WALL.get());
 
-        blockModels.familyWithExistingFullBlock(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS).generateFor(BVBlockFamilies.CRACKED_POLISHED_BLACKSTONE_BRICKS);
-        blockModels.familyWithExistingFullBlock(Blocks.BASALT, BVModelProvider::columnTopSideTextureMapping).generateFor(BVBlockFamilies.BASALT);
-        blockModels.familyWithExistingFullBlock(Blocks.POLISHED_BASALT, BVModelProvider::columnTopSideTextureMapping).generateFor(BVBlockFamilies.POLISHED_BASALT);
+        blockModels.familyWithExistingFullBlock(Blocks.BASALT, BVModelProvider::columnTopSideTextureMapping).generateFor(BVBuildingBlocks.BASALT.toVanilla());
+        blockModels.familyWithExistingFullBlock(Blocks.POLISHED_BASALT, BVModelProvider::columnTopSideTextureMapping).generateFor(BVBuildingBlocks.POLISHED_BASALT.toVanilla());
 
         blockModels.familyWithExistingFullBlock(Blocks.TERRACOTTA).generateFor(BVBlockFamilies.TERRACOTTA);
         BVBlockFamilies.DYED_TERRACOTTA.forEach(family -> blockModels.familyWithExistingFullBlock(family.getBaseBlock()).generateFor(family));
@@ -83,7 +79,6 @@ public final class BVModelProvider extends ExtendedModelProvider {
         blockModels.familyWithExistingFullBlock(BVBlockFamilies.STRIPPED_BAMBOO_BLOCK.getBaseBlock(), ExtendedModelProvider::logTextureMapping).generateFor(BVBlockFamilies.STRIPPED_BAMBOO_BLOCK);
 
         blockModels.familyWithExistingFullBlock(Blocks.CALCITE).generateFor(BVBlockFamilies.CALCITE);
-        blockModels.familyWithExistingFullBlock(Blocks.SMOOTH_BASALT).generateFor(BVBlockFamilies.SMOOTH_BASALT);
 
         blockModels.familyWithExistingFullBlock(Blocks.DEEPSLATE).generateFor(BVBlockFamilies.DEEPSLATE);
         blockModels.familyWithExistingFullBlock(Blocks.CRACKED_DEEPSLATE_BRICKS).generateFor(BVBlockFamilies.CRACKED_DEEPSLATE_BRICKS);

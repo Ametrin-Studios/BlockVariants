@@ -14,45 +14,6 @@ import java.util.Map;
 public final class BVBlockFamilies {
     public static final Map<Block, BlockFamily> MAP = Maps.newTreeMap(Comparator.comparing(DataProviderExtensions::getBlockKey));
 
-    public static final BlockFamily CHISELED_QUARTZ_BLOCK = familyBuilder(Blocks.CHISELED_QUARTZ_BLOCK)
-            .stairs(BVBuildingBlocks.CHISELED_QUARTZ_BLOCK_STAIRS.get())
-            .slab(BVBuildingBlocks.CHISELED_QUARTZ_BLOCK_SLAB.get())
-            .wall(BVBuildingBlocks.CHISELED_QUARTZ_BLOCK_WALL.get())
-            .generateStonecutterRecipe()
-            .getFamily();
-
-    public static final BlockFamily NETHERRACK = familyBuilder(Blocks.NETHERRACK)
-            .stairs(BVBuildingBlocks.NETHERRACK_STAIRS.get())
-            .slab(BVBuildingBlocks.NETHERRACK_SLAB.get())
-            .wall(BVBuildingBlocks.NETHERRACK_WALL.get())
-            .generateStonecutterRecipe()
-            .getFamily();
-    public static final BlockFamily END_STONE = familyBuilder(Blocks.END_STONE)
-            .stairs(BVBuildingBlocks.END_STONE_STAIRS.get())
-            .slab(BVBuildingBlocks.END_STONE_SLAB.get())
-            .wall(BVBuildingBlocks.END_STONE_WALL.get())
-            .generateStonecutterRecipe()
-            .getFamily();
-
-    public static final BlockFamily CRACKED_POLISHED_BLACKSTONE_BRICKS = familyBuilder(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS)
-            .stairs(BVBuildingBlocks.CRACKED_POLISHED_BLACKSTONE_BRICK_STAIRS.get())
-            .slab(BVBuildingBlocks.CRACKED_POLISHED_BLACKSTONE_BRICK_SLAB.get())
-            .wall(BVBuildingBlocks.CRACKED_POLISHED_BLACKSTONE_BRICK_WALL.get())
-            .generateStonecutterRecipe()
-            .getFamily();
-    public static final BlockFamily BASALT = familyBuilder(Blocks.BASALT)
-            .stairs(BVBuildingBlocks.BASALT_STAIRS.get())
-            .slab(BVBuildingBlocks.BASALT_SLAB.get())
-            .wall(BVBuildingBlocks.BASALT_WALL.get())
-            .generateStonecutterRecipe()
-            .getFamily();
-    public static final BlockFamily POLISHED_BASALT = familyBuilder(Blocks.POLISHED_BASALT)
-            .stairs(BVBuildingBlocks.POLISHED_BASALT_STAIRS.get())
-            .slab(BVBuildingBlocks.POLISHED_BASALT_SLAB.get())
-            .wall(BVBuildingBlocks.POLISHED_BASALT_WALL.get())
-            .generateStonecutterRecipe()
-            .getFamily();
-
     public static final BlockFamily DRIPSTONE_BLOCK = familyBuilder(Blocks.DRIPSTONE_BLOCK)
             .stairs(BVBuildingBlocks.DRIPSTONE_BLOCK_STAIRS.get())
             .slab(BVBuildingBlocks.DRIPSTONE_BLOCK_SLAB.get())
@@ -91,12 +52,6 @@ public final class BVBlockFamilies {
             .stairs(BVBuildingBlocks.CALCITE_STAIRS.get())
             .slab(BVBuildingBlocks.CALCITE_SLAB.get())
             .wall(BVBuildingBlocks.CALCITE_WALL.get())
-            .generateStonecutterRecipe()
-            .getFamily();
-    public static final BlockFamily SMOOTH_BASALT = familyBuilder(Blocks.SMOOTH_BASALT)
-            .stairs(BVBuildingBlocks.SMOOTH_BASALT_STAIRS.get())
-            .slab(BVBuildingBlocks.SMOOTH_BASALT_SLAB.get())
-            .wall(BVBuildingBlocks.SMOOTH_BASALT_WALL.get())
             .generateStonecutterRecipe()
             .getFamily();
     public static final BlockFamily DEEPSLATE = familyBuilder(Blocks.DEEPSLATE)

@@ -5,8 +5,6 @@ import com.ametrin.block_variants.registry.*;
 import com.ametrinstudios.ametrin.data.provider.ExtendedRecipeProvider;
 import com.ametrinstudios.ametrin.util.WoodTypeCollection;
 import net.minecraft.advancements.Advancement;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.MultiRegistryBootstrap;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.BlockFamilies;
 import net.minecraft.data.BlockFamily;
@@ -22,7 +20,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColorCollection;
 
 import javax.annotation.ParametersAreNonnullByDefault;
-import java.util.Set;
 
 public final class BVRecipeProvider extends ExtendedRecipeProvider {
     public BVRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
@@ -57,27 +54,24 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         wall(BVOtherBlocks.CUT_SANDSTONE_WALL.get(), Blocks.CUT_SANDSTONE, Blocks.SANDSTONE, Blocks.SANDSTONE_WALL);
         wall(BVOtherBlocks.CUT_RED_SANDSTONE_WALL.get(), Blocks.CUT_RED_SANDSTONE, Blocks.RED_SANDSTONE, Blocks.RED_SANDSTONE_WALL);
 
-        wall(BVBuildingBlocks.QUARTZ_WALL.get(), Blocks.QUARTZ_BLOCK, true);
         family(BVBuildingBlocks.QUARTZ_BRICKS.toVanilla())
                 .generateStonecuttingConversions(BlockFamilies.QUARTZ)
         ;
-        stonecutting(RecipeCategory.DECORATIONS, BVBuildingBlocks.QUARTZ_BRICKS.get(BlockFamily.Variant.WALL).orElseThrow(), BVBuildingBlocks.QUARTZ_WALL, 1);
+        stonecutting(RecipeCategory.DECORATIONS, BVBuildingBlocks.QUARTZ_BRICKS.set().pick(BlockFamily.Variant.WALL), BVBuildingBlocks.QUARTZ_WALL, 1);
         smelting(RecipeCategory.BUILDING_BLOCKS, Blocks.SMOOTH_QUARTZ_STAIRS, Blocks.QUARTZ_STAIRS);
         smelting(RecipeCategory.BUILDING_BLOCKS, Blocks.SMOOTH_QUARTZ_SLAB, Blocks.QUARTZ_SLAB);
-        wall(BVBuildingBlocks.SMOOTH_QUARTZ_WALL.get(), Blocks.SMOOTH_QUARTZ, true);
+//        wall(BVBuildingBlocks.SMOOTH_QUARTZ_WALL.get(), Blocks.SMOOTH_QUARTZ, true);
         smelting(RecipeCategory.DECORATIONS, BVBuildingBlocks.SMOOTH_QUARTZ_WALL, BVBuildingBlocks.QUARTZ_WALL);
-        family(BVBlockFamilies.CHISELED_QUARTZ_BLOCK).generate()
+        family(BVBuildingBlocks.CHISELED_QUARTZ_BLOCK.toVanilla())
                 .generateStonecuttingConversions(BlockFamilies.QUARTZ)
         ;
-        stonecutting(RecipeCategory.DECORATIONS, BVBuildingBlocks.CHISELED_QUARTZ_BLOCK_WALL, BVBuildingBlocks.QUARTZ_WALL, 1);
+        stonecutting(RecipeCategory.DECORATIONS, BVBuildingBlocks.CHISELED_QUARTZ_BLOCK.pick(BlockFamily.Variant.WALL), BVBuildingBlocks.QUARTZ_WALL, 1);
 
         wall(BVOtherBlocks.PRISMARINE_BRICK_WALL.get(), Blocks.PRISMARINE_BRICKS, true);
         wall(BVOtherBlocks.DARK_PRISMARINE_WALL.get(), Blocks.DARK_PRISMARINE, true);
-        family(BVBlockFamilies.NETHERRACK).generate();
-        family(BVBlockFamilies.END_STONE).generate();
         wall(BVOtherBlocks.PURPUR_WALL.get(), Blocks.PURPUR_BLOCK, true);
 
-        family(BVBlockFamilies.CRACKED_POLISHED_BLACKSTONE_BRICKS).generate()
+        family(BVBuildingBlocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.toVanilla())
                 .generateSmeltingConversions(BlockFamilies.POLISHED_BLACKSTONE_BRICKS)
         ;
         generateStonecuttingConversionRecipes(BlockFamilies.POLISHED_BLACKSTONE, BlockFamilies.BLACKSTONE, DEFAULT_FEATURE_FLAG_SET);
@@ -85,9 +79,8 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         generateStonecuttingConversionRecipes(BlockFamilies.POLISHED_BLACKSTONE_BRICKS, BlockFamilies.POLISHED_BLACKSTONE, DEFAULT_FEATURE_FLAG_SET);
 
 
-        family(BVBlockFamilies.BASALT).generate();
-        family(BVBlockFamilies.POLISHED_BASALT).generate()
-                .generateStonecuttingConversions(BVBlockFamilies.BASALT)
+        family(BVBuildingBlocks.POLISHED_BASALT.toVanilla())
+                .generateStonecuttingConversions(BVBuildingBlocks.BASALT.toVanilla())
         ;
         family(BVBlockFamilies.DRIPSTONE_BLOCK).generate();
         family(BVBlockFamilies.AMETHYST_BLOCK).generate();
@@ -95,19 +88,19 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
 
 
         WoodTypeCollection.zipCommonApply(BVBuildingBlocks.LOG, BVBuildingBlocks.WOOD, (_, log, wood) -> {
-            wallFenceFenceGate(wood.get(BlockFamily.Variant.WALL).orElseThrow(), wood.get(BlockFamily.Variant.FENCE).orElseThrow(), wood.get(BlockFamily.Variant.FENCE_GATE).orElseThrow(), log.baseBlock(), false);
+            wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
         });
 
         WoodTypeCollection.zipCommonApply(BVBuildingBlocks.STRIPPED_LOG, BVBuildingBlocks.STRIPPED_WOOD, (_, log, wood) -> {
-            wallFenceFenceGate(wood.get(BlockFamily.Variant.WALL).orElseThrow(), wood.get(BlockFamily.Variant.FENCE).orElseThrow(), wood.get(BlockFamily.Variant.FENCE_GATE).orElseThrow(), log.baseBlock(), false);
+            wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
         });
 
         WoodTypeCollection.zipCommonApply(BVBuildingBlocks.STEM, BVBuildingBlocks.HYPHAE, (_, log, wood) -> {
-            wallFenceFenceGate(wood.get(BlockFamily.Variant.WALL).orElseThrow(), wood.get(BlockFamily.Variant.FENCE).orElseThrow(), wood.get(BlockFamily.Variant.FENCE_GATE).orElseThrow(), log.baseBlock(), false);
+            wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
         });
 
         WoodTypeCollection.zipCommonApply(BVBuildingBlocks.STRIPPED_STEM, BVBuildingBlocks.STRIPPED_HYPHAE, (_, log, wood) -> {
-            wallFenceFenceGate(wood.get(BlockFamily.Variant.WALL).orElseThrow(), wood.get(BlockFamily.Variant.FENCE).orElseThrow(), wood.get(BlockFamily.Variant.FENCE_GATE).orElseThrow(), log.baseBlock(), false);
+            wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
         });
 
 
@@ -115,8 +108,8 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         family(BVBlockFamilies.STRIPPED_BAMBOO_BLOCK).generate();
 
         family(BVBlockFamilies.CALCITE).generate();
-        family(BVBlockFamilies.SMOOTH_BASALT).generate()
-                .generateSmeltingConversions(BVBlockFamilies.BASALT)
+        family(BVBuildingBlocks.SMOOTH_BASALT.toVanilla())
+                .generateSmeltingConversions(BVBuildingBlocks.BASALT.toVanilla())
         ;
 
         family(BVBlockFamilies.DEEPSLATE).generate();
@@ -253,19 +246,5 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
 
     private static ResourceKey<Recipe<?>> recipeID(ItemLike item) {
         return ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(BlockVariants.MOD_ID, getItemName(item)));
-    }
-
-    public static MultiRegistryBootstrap create() {
-        return new MultiRegistryBootstrap() {
-            @Override
-            public Set<ResourceKey<? extends Registry<?>>> requestedRegistries() {
-                return Set.of(Registries.RECIPE, Registries.ADVANCEMENT);
-            }
-
-            @Override
-            public void run(MultiRegistryBootstrap.BootstrapGetter registries) {
-                new BVRecipeProvider(registries.get(Registries.RECIPE), registries.get(Registries.ADVANCEMENT)).buildRecipes();
-            }
-        };
     }
 }

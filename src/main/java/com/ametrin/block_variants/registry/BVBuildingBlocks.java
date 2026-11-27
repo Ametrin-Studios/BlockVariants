@@ -7,6 +7,7 @@ import com.ametrinstudios.ametrin.data.family.DeferredBlockFamily;
 import com.ametrinstudios.ametrin.data.family.FamilyPart;
 import com.ametrinstudios.ametrin.util.WoodTypeCollection;
 import com.ametrinstudios.ametrin.world.block.helper.BlockRegisterHelper;
+import net.minecraft.data.BlockFamily;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -39,7 +40,7 @@ public final class BVBuildingBlocks {
         REGISTER.addAlias(BlockVariants.locate("tuff_wall"), DataProviderExtensions.getBlockKey(Blocks.TUFF_WALL));
     }
 
-    public static final DeferredBlock<WallBlock> QUARTZ_WALL = register("quartz_wall", WallBlock::new, () -> wallProperties(Blocks.QUARTZ_BLOCK));
+    public static final DeferredBlock<? extends Block> QUARTZ_WALL = FAMILIES.createForExisting(Blocks.QUARTZ_BLOCK, family -> family.nameStem("quartz").with(WALL).dontGenerateModel().generateStonecutterRecipe()).pick(BlockFamily.Variant.WALL);
     public static final DeferredBlockFamily QUARTZ_BRICKS = FAMILIES.createForExisting(Blocks.QUARTZ_BRICKS, family -> family
             .nameStem("quartz_brick")
             .with(STAIRS)
@@ -47,30 +48,58 @@ public final class BVBuildingBlocks {
             .with(WALL)
             .generateStonecutterRecipe()
     );
-    public static final DeferredBlock<WallBlock> SMOOTH_QUARTZ_WALL = register("smooth_quartz_wall", WallBlock::new, () -> wallProperties(Blocks.SMOOTH_QUARTZ));
-    public static final DeferredBlock<StairBlock> CHISELED_QUARTZ_BLOCK_STAIRS = register("chiseled_quartz_block_stairs", StairBlock::new, Blocks.CHISELED_QUARTZ_BLOCK, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> CHISELED_QUARTZ_BLOCK_SLAB = register("chiseled_quartz_block_slab", SlabBlock::new, () -> slabProperties(Blocks.CHISELED_QUARTZ_BLOCK));
-    public static final DeferredBlock<WallBlock> CHISELED_QUARTZ_BLOCK_WALL = register("chiseled_quartz_block_wall", WallBlock::new, () -> wallProperties(Blocks.CHISELED_QUARTZ_BLOCK));
+    public static final DeferredBlock<? extends Block> SMOOTH_QUARTZ_WALL = FAMILIES.createForExisting(Blocks.SMOOTH_QUARTZ, family -> family.with(WALL).dontGenerateModel().generateStonecutterRecipe()).pick(BlockFamily.Variant.WALL);
+    public static final DeferredBlockFamily CHISELED_QUARTZ_BLOCK = FAMILIES.createForExisting(Blocks.CHISELED_QUARTZ_BLOCK, family -> family
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .generateStonecutterRecipe()
+    );
 
-    public static final DeferredBlock<StairBlock> NETHERRACK_STAIRS = register("netherrack_stairs", StairBlock::new, Blocks.NETHERRACK, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> NETHERRACK_SLAB = register("netherrack_slab", SlabBlock::new, () -> slabProperties(Blocks.NETHERRACK));
-    public static final DeferredBlock<WallBlock> NETHERRACK_WALL = register("netherrack_wall", WallBlock::new, () -> wallProperties(Blocks.NETHERRACK));
+    public static final DeferredBlockFamily NETHERRACK = FAMILIES.createForExisting(Blocks.NETHERRACK, family -> family
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .generateStonecutterRecipe()
+    );
 
-    public static final DeferredBlock<StairBlock> END_STONE_STAIRS = register("end_stone_stairs", StairBlock::new, Blocks.END_STONE, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> END_STONE_SLAB = register("end_stone_slab", SlabBlock::new, () -> slabProperties(Blocks.END_STONE));
-    public static final DeferredBlock<WallBlock> END_STONE_WALL = register("end_stone_wall", WallBlock::new, () -> wallProperties(Blocks.END_STONE));
+    public static final DeferredBlockFamily CRACKED_POLISHED_BLACKSTONE_BRICKS = FAMILIES.createForExisting(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS, family -> family
+            .nameStem("cracked_polished_blackstone_brick")
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .generateStonecutterRecipe()
+    );
 
-    public static final DeferredBlock<StairBlock> CRACKED_POLISHED_BLACKSTONE_BRICK_STAIRS = register("cracked_polished_blackstone_brick_stairs", StairBlock::new, Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> CRACKED_POLISHED_BLACKSTONE_BRICK_SLAB = register("cracked_polished_blackstone_brick_slab", SlabBlock::new, () -> slabProperties(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS));
-    public static final DeferredBlock<WallBlock> CRACKED_POLISHED_BLACKSTONE_BRICK_WALL = register("cracked_polished_blackstone_brick_wall", WallBlock::new, () -> wallProperties(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS));
+    public static final DeferredBlockFamily BASALT = FAMILIES.createForExisting(Blocks.BASALT, family -> family
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .dontGenerateModel()
+            .generateStonecutterRecipe()
+    );
 
-    public static final DeferredBlock<StairBlock> BASALT_STAIRS = register("basalt_stairs", StairBlock::new, Blocks.BASALT, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> BASALT_SLAB = register("basalt_slab", SlabBlock::new, () -> slabProperties(Blocks.BASALT));
-    public static final DeferredBlock<WallBlock> BASALT_WALL = register("basalt_wall", WallBlock::new, () -> wallProperties(Blocks.BASALT));
+    public static final DeferredBlockFamily POLISHED_BASALT = FAMILIES.createForExisting(Blocks.POLISHED_BASALT, family -> family
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .dontGenerateModel()
+            .generateStonecutterRecipe()
+    );
 
-    public static final DeferredBlock<StairBlock> POLISHED_BASALT_STAIRS = register("polished_basalt_stairs", StairBlock::new, Blocks.POLISHED_BASALT, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> POLISHED_BASALT_SLAB = register("polished_basalt_slab", SlabBlock::new, () -> slabProperties(Blocks.POLISHED_BASALT));
-    public static final DeferredBlock<WallBlock> POLISHED_BASALT_WALL = register("polished_basalt_wall", WallBlock::new, () -> wallProperties(Blocks.POLISHED_BASALT));
+    public static final DeferredBlockFamily SMOOTH_BASALT = FAMILIES.createForExisting(Blocks.SMOOTH_BASALT, family -> family
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .generateStonecutterRecipe()
+    );
+
+    public static final DeferredBlockFamily END_STONE = FAMILIES.createForExisting(Blocks.END_STONE, family -> family
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .generateStonecutterRecipe()
+    );
 
     public static final DeferredBlock<StairBlock> DRIPSTONE_BLOCK_STAIRS = register("dripstone_block_stairs", StairBlock::new, Blocks.DRIPSTONE_BLOCK, BlockRegisterHelper::stairProperties);
     public static final DeferredBlock<SlabBlock> DRIPSTONE_BLOCK_SLAB = register("dripstone_block_slab", SlabBlock::new, () -> slabProperties(Blocks.DRIPSTONE_BLOCK));
@@ -175,9 +204,6 @@ public final class BVBuildingBlocks {
     public static final DeferredBlock<StairBlock> CALCITE_STAIRS = register("calcite_stairs", StairBlock::new, Blocks.CALCITE, BlockRegisterHelper::stairProperties);
     public static final DeferredBlock<SlabBlock> CALCITE_SLAB = register("calcite_slab", SlabBlock::new, () -> slabProperties(Blocks.CALCITE));
     public static final DeferredBlock<WallBlock> CALCITE_WALL = register("calcite_wall", WallBlock::new, () -> wallProperties(Blocks.CALCITE));
-    public static final DeferredBlock<StairBlock> SMOOTH_BASALT_STAIRS = register("smooth_basalt_stairs", StairBlock::new, Blocks.SMOOTH_BASALT, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> SMOOTH_BASALT_SLAB = register("smooth_basalt_slab", SlabBlock::new, () -> slabProperties(Blocks.SMOOTH_BASALT));
-    public static final DeferredBlock<WallBlock> SMOOTH_BASALT_WALL = register("smooth_basalt_wall", WallBlock::new, () -> wallProperties(Blocks.SMOOTH_BASALT));
 
     public static final DeferredBlock<StairBlock> DEEPSLATE_STAIRS = register("deepslate_stairs", StairBlock::new, Blocks.DEEPSLATE, BlockRegisterHelper::stairProperties);
     public static final DeferredBlock<SlabBlock> DEEPSLATE_SLAB = register("deepslate_slab", SlabBlock::new, () -> slabProperties(Blocks.DEEPSLATE));
