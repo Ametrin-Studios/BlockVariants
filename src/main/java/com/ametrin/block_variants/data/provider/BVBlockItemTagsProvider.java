@@ -10,6 +10,7 @@ import net.minecraft.tags.BlockItemTagId;
 import net.minecraft.tags.BlockItemTags;
 import net.minecraft.world.level.block.*;
 
+import java.util.Optional;
 import java.util.function.Function;
 
 import static com.ametrinstudios.ametrin.data.DataProviderExtensions.getBlockItemId;
@@ -45,6 +46,7 @@ public class BVBlockItemTagsProvider extends ExtendedBlockItemTagsProvider {
     protected void run() {
         runRules(BlockVariants.getAllBlocks());
         BVBlockFamilies.MAP.values().forEach(this::tagBlockFamily);
+        BVBuildingBlocks.FAMILIES.values().forEach(family -> tagBlockFamily(family.toVanilla()));
 
         tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.SMOOTH_SANDSTONE_WALL));
         tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.SMOOTH_RED_SANDSTONE_WALL));
@@ -82,7 +84,7 @@ public class BVBlockItemTagsProvider extends ExtendedBlockItemTagsProvider {
         tagColorCollection(BVBlockItemIds.GLAZED_TERRACOTTA_SLAB);
         tagColorCollection(BVBlockItemIds.GLAZED_TERRACOTTA_WALL);
 
-        tag(BVTags.BlockItems.WOODEN_WALLS).addAll(BVBlockItemIds.ALL_WOODEN.stream().filter(c -> c.stream().findFirst().orElseThrow().item().identifier().getPath().contains("_wall")).flatMap(WoodTypeCollection::stream));
+        tag(BVTags.BlockItems.WOODEN_WALLS).addAll(BVBlockItemIds.ALL_WOODEN_SETS.stream().flatMap(WoodTypeCollection::stream).map((family) -> family.pick(BlockFamily.Variant.WALL)).flatMap(Optional::stream));
 
         tag(BlockItemTags.WALLS)
                 .addTag(BVTags.BlockItems.WOODEN_WALLS)

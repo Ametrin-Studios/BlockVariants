@@ -2,8 +2,10 @@ package com.ametrin.block_variants.registry;
 
 import com.ametrin.block_variants.BlockVariants;
 import com.ametrinstudios.ametrin.data.DataProviderExtensions;
+import com.ametrinstudios.ametrin.data.family.BlockFamilyContainer;
+import com.ametrinstudios.ametrin.data.family.DeferredBlockFamily;
+import com.ametrinstudios.ametrin.data.family.FamilyPart;
 import com.ametrinstudios.ametrin.util.WoodTypeCollection;
-import com.ametrinstudios.ametrin.world.block.HorizontalAxisAlignedSlabBlock;
 import com.ametrinstudios.ametrin.world.block.helper.BlockRegisterHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
@@ -23,11 +25,13 @@ import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
 
+import static com.ametrinstudios.ametrin.data.family.FamilyPart.*;
 import static com.ametrinstudios.ametrin.world.block.helper.BlockRegisterHelper.*;
 
 public final class BVBuildingBlocks {
 
     public static final DeferredRegister.Blocks REGISTER = DeferredRegister.createBlocks(BlockVariants.MOD_ID);
+    public static final BlockFamilyContainer FAMILIES = new BlockFamilyContainer(REGISTER, BVItems.REGISTER);
 
     static {
         REGISTER.addAlias(BlockVariants.locate("tuff_stairs"), DataProviderExtensions.getBlockKey(Blocks.TUFF_STAIRS));
@@ -76,98 +80,74 @@ public final class BVBuildingBlocks {
     public static final DeferredBlock<WallBlock> CRACKED_STONE_BRICK_WALL = register("cracked_stone_brick_wall", WallBlock::new, () -> wallProperties(Blocks.CRACKED_STONE_BRICKS));
 
     // log sets its map color based of the AXIS, so I have to ask it for its default map color
-    public static final WoodTypeCollection<DeferredBlock<StairBlock>> LOG_STAIRS = WoodTypeCollection.VANILLA_OVERWORLD_LOGS.map((type, log) -> {
-        return register(type.name() + "_log_stairs", StairBlock::new, log, base -> BlockRegisterHelper.stairProperties(base).mapColor(base.defaultMapColor()), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    });
-    public static final WoodTypeCollection<DeferredBlock<SlabBlock>> LOG_SLAB = WoodTypeCollection.VANILLA_OVERWORLD_LOGS.map((type, log) -> {
-        return register(type.name() + "_log_slab", SlabBlock::new, log, base -> BlockRegisterHelper.slabProperties(base).mapColor(base.defaultMapColor()), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
-    });
+    public static final WoodTypeCollection<DeferredBlockFamily> LOG = WoodTypeCollection.VANILLA_OVERWORLD_LOGS.map((type, log) ->
+            FAMILIES.createForExisting(log, f -> f
+                    .with(STAIRS.properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+                    .with(FamilyPart.SLAB.properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS)))
+            )
+    );
 
-    public static final WoodTypeCollection<DeferredBlock<StairBlock>> STRIPPED_LOG_STAIRS = WoodTypeCollection.VANILLA_OVERWORLD_STRIPPED_LOGS.map((type, log) -> {
-        return register("stripped_" + type.name() + "_log_stairs", StairBlock::new, log, base -> BlockRegisterHelper.stairProperties(base).mapColor(base.defaultMapColor()), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    });
-    public static final WoodTypeCollection<DeferredBlock<SlabBlock>> STRIPPED_LOG_SLAB = WoodTypeCollection.VANILLA_OVERWORLD_STRIPPED_LOGS.map((type, log) -> {
-        return register("stripped_" + type.name() + "_log_slab", SlabBlock::new, log, base -> BlockRegisterHelper.slabProperties(base).mapColor(base.defaultMapColor()), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
-    });
+    public static final WoodTypeCollection<DeferredBlockFamily> STRIPPED_LOG = WoodTypeCollection.VANILLA_OVERWORLD_STRIPPED_LOGS.map((type, log) ->
+            FAMILIES.createForExisting(log, f -> f
+                    .with(STAIRS.properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+                    .with(FamilyPart.SLAB.properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS)))
+            )
+    );
 
-    public static final WoodTypeCollection<DeferredBlock<StairBlock>> STEM_STAIRS = WoodTypeCollection.VANILLA_NETHER_STEMS.map((type, log) -> {
-        return register(type.name() + "_stem_stairs", StairBlock::new, log, BlockRegisterHelper::stairProperties);
-    });
-    public static final WoodTypeCollection<DeferredBlock<SlabBlock>> STEM_SLAB = WoodTypeCollection.VANILLA_NETHER_STEMS.map((type, log) -> {
-        return register(type.name() + "_stem_slab", SlabBlock::new, log, BlockRegisterHelper::slabProperties);
-    });
+    public static final WoodTypeCollection<DeferredBlockFamily> STEM = WoodTypeCollection.VANILLA_NETHER_STEMS.map((type, log) ->
+            FAMILIES.createForExisting(log, f -> f
+                    .with(STAIRS)
+                    .with(FamilyPart.SLAB)
+            )
+    );
 
-    public static final WoodTypeCollection<DeferredBlock<StairBlock>> STRIPPED_STEM_STAIRS = WoodTypeCollection.VANILLA_NETHER_STRIPPED_STEMS.map((type, log) -> {
-        return register("stripped_" + type.name() + "_stem_stairs", StairBlock::new, log, BlockRegisterHelper::stairProperties);
-    });
-    public static final WoodTypeCollection<DeferredBlock<SlabBlock>> STRIPPED_STEM_SLAB = WoodTypeCollection.VANILLA_NETHER_STRIPPED_STEMS.map((type, log) -> {
-        return register("stripped_" + type.name() + "_stem_slab", SlabBlock::new, log, BlockRegisterHelper::slabProperties);
-    });
+    public static final WoodTypeCollection<DeferredBlockFamily> STRIPPED_STEM = WoodTypeCollection.VANILLA_NETHER_STRIPPED_STEMS.map((type, log) ->
+            FAMILIES.createForExisting(log, f -> f
+                    .with(STAIRS)
+                    .with(FamilyPart.SLAB)
+            )
+    );
 
-    public static final WoodTypeCollection<DeferredBlock<StairBlock>> WOOD_STAIRS = WoodTypeCollection.VANILLA_OVERWORLD_WOODS.map((type, log) -> {
-        return register(type.name() + "_wood_stairs", StairBlock::new, log, BlockRegisterHelper::stairProperties, p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    });
-    public static final WoodTypeCollection<DeferredBlock<SlabBlock>> WOOD_SLAB = WoodTypeCollection.VANILLA_OVERWORLD_WOODS.map((type, log) -> {
-        return register(type.name() + "_wood_slab", HorizontalAxisAlignedSlabBlock::new, log, BlockRegisterHelper::slabProperties, p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
-    });
-    public static final WoodTypeCollection<DeferredBlock<WallBlock>> WOOD_WALL = WoodTypeCollection.VANILLA_OVERWORLD_WOODS.map((type, log) -> {
-        return register(type.name() + "_wood_wall", WallBlock::new, log, BlockRegisterHelper::wallProperties, p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    });
-    public static final WoodTypeCollection<DeferredBlock<FenceBlock>> WOOD_FENCE = WoodTypeCollection.VANILLA_OVERWORLD_WOODS.map((type, log) -> {
-        return register(type.name() + "_wood_fence", FenceBlock::new, log, BlockRegisterHelper::fenceProperties, p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    });
-    public static final WoodTypeCollection<DeferredBlock<FenceGateBlock>> WOOD_FENCE_GATE = WoodTypeCollection.VANILLA_OVERWORLD_WOODS.map((type, log) -> {
-        return register(type.name() + "_wood_fence_gate", p -> new FenceGateBlock(type, p), log, BlockRegisterHelper::fenceGateProperties, p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    });
+    public static final WoodTypeCollection<DeferredBlockFamily> WOOD = WoodTypeCollection.VANILLA_OVERWORLD_WOODS.map((type, wood) ->
+            FAMILIES.createForExisting(wood, f -> f
+                    .with(STAIRS.item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+                    .with(HORIZONTAL_AXIS_ALIGNED_SLAB.item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS)))
+                    .with(WALL.item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+                    .with(FENCE.item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+                    .with(fenceGate(type).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+            )
+    );
 
-    // for some reason STRIPPED_MANGROVE_WOOD bases its mapColor choice on AXIS (but with the same result anyway) so we do the same here
-    public static final WoodTypeCollection<DeferredBlock<StairBlock>> STRIPPED_WOOD_STAIRS = WoodTypeCollection.VANILLA_OVERWORLD_STRIPPED_WOODS.map((type, log) -> {
-        return register("stripped_" + type.name() + "_wood_stairs", StairBlock::new, log, base -> BlockRegisterHelper.stairProperties(base).mapColor(base.defaultMapColor()), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    });
-    public static final WoodTypeCollection<DeferredBlock<SlabBlock>> STRIPPED_WOOD_SLAB = WoodTypeCollection.VANILLA_OVERWORLD_STRIPPED_WOODS.map((type, log) -> {
-        return register("stripped_" + type.name() + "_wood_slab", HorizontalAxisAlignedSlabBlock::new, log, base -> BlockRegisterHelper.slabProperties(base).mapColor(base.defaultMapColor()), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
-    });
-    public static final WoodTypeCollection<DeferredBlock<WallBlock>> STRIPPED_WOOD_WALL = WoodTypeCollection.VANILLA_OVERWORLD_STRIPPED_WOODS.map((type, log) -> {
-        return register("stripped_" + type.name() + "_wood_wall", WallBlock::new, log, base -> BlockRegisterHelper.wallProperties(base).mapColor(base.defaultMapColor()), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    });
-    public static final WoodTypeCollection<DeferredBlock<FenceBlock>> STRIPPED_WOOD_FENCE = WoodTypeCollection.VANILLA_OVERWORLD_STRIPPED_WOODS.map((type, log) -> {
-        return register("stripped_" + type.name() + "_wood_fence", FenceBlock::new, log, base -> BlockRegisterHelper.fenceProperties(base).mapColor(base.defaultMapColor()), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    });
-    public static final WoodTypeCollection<DeferredBlock<FenceGateBlock>> STRIPPED_WOOD_FENCE_GATE = WoodTypeCollection.VANILLA_OVERWORLD_STRIPPED_WOODS.map((type, log) -> {
-        return register("stripped_" + type.name() + "_wood_fence_gate", p -> new FenceGateBlock(type, p), log, base -> BlockRegisterHelper.fenceGateProperties(base).mapColor(base.defaultMapColor()), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    });
+    // for some reason STRIPPED_MANGROVE_WOOD bases its mapColor choice on AXIS (but with the same result either way) so we do the same here
+    public static final WoodTypeCollection<DeferredBlockFamily> STRIPPED_WOOD = WoodTypeCollection.VANILLA_OVERWORLD_STRIPPED_WOODS.map((type, wood) ->
+            FAMILIES.createForExisting(wood, f -> f
+                    .with(STAIRS.properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+                    .with(HORIZONTAL_AXIS_ALIGNED_SLAB.properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS)))
+                    .with(WALL.properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+                    .with(FENCE.properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+                    .with(fenceGate(type).properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+            )
+    );
 
-    public static final WoodTypeCollection<DeferredBlock<StairBlock>> HYPHAE_STAIRS = WoodTypeCollection.VANILLA_NETHER_HYPHAES.map((type, log) -> {
-        return register(type.name() + "_hyphae_stairs", StairBlock::new, log, BlockRegisterHelper::stairProperties);
-    });
-    public static final WoodTypeCollection<DeferredBlock<SlabBlock>> HYPHAE_SLAB = WoodTypeCollection.VANILLA_NETHER_HYPHAES.map((type, log) -> {
-        return register(type.name() + "_hyphae_slab", HorizontalAxisAlignedSlabBlock::new, log, BlockRegisterHelper::slabProperties);
-    });
-    public static final WoodTypeCollection<DeferredBlock<WallBlock>> HYPHAE_WALL = WoodTypeCollection.VANILLA_NETHER_HYPHAES.map((type, log) -> {
-        return register(type.name() + "_hyphae_wall", WallBlock::new, log, BlockRegisterHelper::wallProperties);
-    });
-    public static final WoodTypeCollection<DeferredBlock<FenceBlock>> HYPHAE_FENCE = WoodTypeCollection.VANILLA_NETHER_HYPHAES.map((type, log) -> {
-        return register(type.name() + "_hyphae_fence", FenceBlock::new, log, BlockRegisterHelper::fenceProperties);
-    });
-    public static final WoodTypeCollection<DeferredBlock<FenceGateBlock>> HYPHAE_FENCE_GATE = WoodTypeCollection.VANILLA_NETHER_HYPHAES.map((type, log) -> {
-        return register(type.name() + "_hyphae_fence_gate", p -> new FenceGateBlock(type, p), log, BlockRegisterHelper::fenceGateProperties);
-    });
+    public static final WoodTypeCollection<DeferredBlockFamily> HYPHAE = WoodTypeCollection.VANILLA_NETHER_HYPHAES.map((type, wood) ->
+            FAMILIES.createForExisting(wood, f -> f
+                    .with(STAIRS)
+                    .with(HORIZONTAL_AXIS_ALIGNED_SLAB)
+                    .with(WALL)
+                    .with(FENCE)
+                    .with(fenceGate(type))
+            )
+    );
 
-    public static final WoodTypeCollection<DeferredBlock<StairBlock>> STRIPPED_HYPHAE_STAIRS = WoodTypeCollection.VANILLA_NETHER_STRIPPED_HYPHAES.map((type, log) -> {
-        return register("stripped_" + type.name() + "_hyphae_stairs", StairBlock::new, log, BlockRegisterHelper::stairProperties);
-    });
-    public static final WoodTypeCollection<DeferredBlock<SlabBlock>> STRIPPED_HYPHAE_SLAB = WoodTypeCollection.VANILLA_NETHER_STRIPPED_HYPHAES.map((type, log) -> {
-        return register("stripped_" + type.name() + "_hyphae_slab", HorizontalAxisAlignedSlabBlock::new, log, BlockRegisterHelper::slabProperties);
-    });
-    public static final WoodTypeCollection<DeferredBlock<WallBlock>> STRIPPED_HYPHAE_WALL = WoodTypeCollection.VANILLA_NETHER_STRIPPED_HYPHAES.map((type, log) -> {
-        return register("stripped_" + type.name() + "_hyphae_wall", WallBlock::new, log, BlockRegisterHelper::wallProperties);
-    });
-    public static final WoodTypeCollection<DeferredBlock<FenceBlock>> STRIPPED_HYPHAE_FENCE = WoodTypeCollection.VANILLA_NETHER_STRIPPED_HYPHAES.map((type, log) -> {
-        return register("stripped_" + type.name() + "_hyphae_fence", FenceBlock::new, log, BlockRegisterHelper::fenceProperties);
-    });
-    public static final WoodTypeCollection<DeferredBlock<FenceGateBlock>> STRIPPED_HYPHAE_FENCE_GATE = WoodTypeCollection.VANILLA_NETHER_STRIPPED_HYPHAES.map((type, log) -> {
-        return register("stripped_" + type.name() + "_hyphae_fence_gate", p -> new FenceGateBlock(type, p), log, BlockRegisterHelper::fenceGateProperties);
-    });
+    public static final WoodTypeCollection<DeferredBlockFamily> STRIPPED_HYPHAE = WoodTypeCollection.VANILLA_NETHER_STRIPPED_HYPHAES.map((type, wood) ->
+            FAMILIES.createForExisting(wood, f -> f
+                    .with(STAIRS)
+                    .with(HORIZONTAL_AXIS_ALIGNED_SLAB)
+                    .with(WALL)
+                    .with(FENCE)
+                    .with(fenceGate(type))
+            )
+    );
 
     public static final DeferredBlock<StairBlock> BAMBOO_BLOCK_STAIRS = register("bamboo_block_stairs", prop -> new StairBlock(Blocks.BAMBOO_BLOCK.defaultBlockState(), prop), () -> stairProperties(Blocks.BAMBOO_BLOCK).mapColor(MapColor.COLOR_YELLOW), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
     public static final DeferredBlock<SlabBlock> BAMBOO_BLOCK_SLAB = register("bamboo_block_slab", SlabBlock::new, () -> slabProperties(Blocks.BAMBOO_BLOCK).mapColor(MapColor.COLOR_YELLOW), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
@@ -220,22 +200,16 @@ public final class BVBuildingBlocks {
     public static final DeferredBlock<SlabBlock> PACKED_MUD_SLAB = register("packed_mud_slab", SlabBlock::new, () -> slabProperties(Blocks.PACKED_MUD));
     public static final DeferredBlock<WallBlock> PACKED_MUD_WALL = register("packed_mud_wall", WallBlock::new, () -> wallProperties(Blocks.PACKED_MUD));
 
-    public static final List<WoodTypeCollection<? extends DeferredBlock<? extends Block>>> ALL_WOODEN = List.of(
-            LOG_STAIRS, LOG_SLAB, STRIPPED_LOG_STAIRS, STRIPPED_LOG_SLAB,
-
-            WOOD_STAIRS, WOOD_SLAB, STRIPPED_WOOD_STAIRS, STRIPPED_WOOD_SLAB,
-            WOOD_WALL, WOOD_FENCE, WOOD_FENCE_GATE, STRIPPED_WOOD_WALL, STRIPPED_WOOD_FENCE, STRIPPED_WOOD_FENCE_GATE,
-
-            STEM_STAIRS, STEM_SLAB, STRIPPED_STEM_STAIRS, STRIPPED_STEM_SLAB,
-            HYPHAE_STAIRS, HYPHAE_SLAB, STRIPPED_HYPHAE_STAIRS, STRIPPED_HYPHAE_SLAB,
-            HYPHAE_WALL, HYPHAE_FENCE, HYPHAE_FENCE_GATE, STRIPPED_HYPHAE_WALL, STRIPPED_HYPHAE_FENCE, STRIPPED_HYPHAE_FENCE_GATE
+    public static final List<WoodTypeCollection<DeferredBlockFamily>> ALL_WOODEN = List.of(
+            LOG, WOOD, STEM, HYPHAE,
+            STRIPPED_LOG, STRIPPED_WOOD, STRIPPED_STEM, STRIPPED_HYPHAE
     );
 
     public static Stream<DeferredBlock<? extends Block>> queryWooden(Set<WoodType> types) {
         return ALL_WOODEN.stream().mapMulti((node, yield)
-                -> node.forEach((type, block) -> {
+                -> node.forEach((type, family) -> {
             if (types.contains(type)) {
-                yield.accept(block);
+                family.set().variants().values().forEach(yield);
             }
         }));
     }

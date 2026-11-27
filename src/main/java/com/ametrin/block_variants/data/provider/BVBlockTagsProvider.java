@@ -3,7 +3,6 @@ package com.ametrin.block_variants.data.provider;
 import com.ametrin.block_variants.BlockVariants;
 import com.ametrin.block_variants.registry.*;
 import com.ametrinstudios.ametrin.data.provider.ExtendedBlockTagsProvider;
-import com.ametrinstudios.ametrin.util.WoodTypeCollection;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BlockItemTagsProvider;
@@ -149,7 +148,7 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
                     BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_FENCE.key(),
                     BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_FENCE_GATE.key()
             );
-            minableWithAxe.addAll(BVBlockItemIds.ALL_WOODEN.stream().flatMap(WoodTypeCollection::stream).map(BlockItemId::block));
+            minableWithAxe.addAll(BVBlockItemIds.allWooden().map(BlockItemId::block));
         } // needs Axe
 
         tag(BlockTags.SHEARS_MAJOR_BREAKING_SPEED).addTag(BVTags.Blocks.WOOL_WALLS);

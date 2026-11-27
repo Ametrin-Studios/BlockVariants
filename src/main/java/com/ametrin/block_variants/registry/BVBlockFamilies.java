@@ -1,7 +1,6 @@
 package com.ametrin.block_variants.registry;
 
 import com.ametrinstudios.ametrin.data.DataProviderExtensions;
-import com.ametrinstudios.ametrin.util.WoodTypeCollection;
 import com.google.common.collect.Maps;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.BlockFamily;
@@ -79,40 +78,6 @@ public final class BVBlockFamilies {
             .generateStonecutterRecipe()
             .getFamily();
 
-    public static final WoodTypeCollection<BlockFamily> LOG = WoodTypeCollection.VANILLA_OVERWORLD_LOGS.map((type, base) ->
-            logFamily(familyBuilder(base)
-                    .stairs(BVBuildingBlocks.LOG_STAIRS.pick(type).orElseThrow().get())
-                    .slab(BVBuildingBlocks.LOG_SLAB.pick(type).orElseThrow().get())
-            )
-    );
-
-    public static final WoodTypeCollection<BlockFamily> STRIPPED_LOG = WoodTypeCollection.VANILLA_OVERWORLD_STRIPPED_LOGS.map((type, base) ->
-            logFamily(familyBuilder(base)
-                    .stairs(BVBuildingBlocks.STRIPPED_LOG_STAIRS.pick(type).orElseThrow().get())
-                    .slab(BVBuildingBlocks.STRIPPED_LOG_SLAB.pick(type).orElseThrow().get())
-            )
-    );
-
-    public static final WoodTypeCollection<BlockFamily> WOOD = WoodTypeCollection.VANILLA_OVERWORLD_WOODS.map((type, base) ->
-            woodFamily(familyBuilder(base)
-                    .stairs(BVBuildingBlocks.WOOD_STAIRS.pick(type).orElseThrow().get())
-                    .slab(BVBuildingBlocks.WOOD_SLAB.pick(type).orElseThrow().get())
-                    .wall(BVBuildingBlocks.WOOD_WALL.pick(type).orElseThrow().get())
-                    .fence(BVBuildingBlocks.WOOD_FENCE.pick(type).orElseThrow().get())
-                    .fenceGate(BVBuildingBlocks.WOOD_FENCE_GATE.pick(type).orElseThrow().get())
-            )
-    );
-
-    public static final WoodTypeCollection<BlockFamily> STRIPPED_WOOD = WoodTypeCollection.VANILLA_OVERWORLD_STRIPPED_WOODS.map((type, base) ->
-            woodFamily(familyBuilder(base)
-                    .stairs(BVBuildingBlocks.STRIPPED_WOOD_STAIRS.pick(type).orElseThrow().get())
-                    .slab(BVBuildingBlocks.STRIPPED_WOOD_SLAB.pick(type).orElseThrow().get())
-                    .wall(BVBuildingBlocks.STRIPPED_WOOD_WALL.pick(type).orElseThrow().get())
-                    .fence(BVBuildingBlocks.STRIPPED_WOOD_FENCE.pick(type).orElseThrow().get())
-                    .fenceGate(BVBuildingBlocks.STRIPPED_WOOD_FENCE_GATE.pick(type).orElseThrow().get())
-            )
-    );
-
     // BAMBOO_BLOCK
     public static final BlockFamily BAMBOO_BLOCK = familyBuilder(Blocks.BAMBOO_BLOCK)
             .stairs(BVBuildingBlocks.BAMBOO_BLOCK_STAIRS.get())
@@ -128,41 +93,6 @@ public final class BVBlockFamilies {
             .fence(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_FENCE.get())
             .fenceGate(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_FENCE_GATE.get())
             .getFamily();
-
-    public static final WoodTypeCollection<BlockFamily> STEM = WoodTypeCollection.VANILLA_NETHER_STEMS.map((type, base) ->
-            logFamily(familyBuilder(base)
-                    .stairs(BVBuildingBlocks.STEM_STAIRS.pick(type).orElseThrow().get())
-                    .slab(BVBuildingBlocks.STEM_SLAB.pick(type).orElseThrow().get())
-            )
-    );
-
-    public static final WoodTypeCollection<BlockFamily> STRIPPED_STEM = WoodTypeCollection.VANILLA_NETHER_STRIPPED_STEMS.map((type, base) ->
-            logFamily(familyBuilder(base)
-                    .stairs(BVBuildingBlocks.STRIPPED_STEM_STAIRS.pick(type).orElseThrow().get())
-                    .slab(BVBuildingBlocks.STRIPPED_STEM_SLAB.pick(type).orElseThrow().get())
-            )
-    );
-
-    public static final WoodTypeCollection<BlockFamily> HYPHAE = WoodTypeCollection.VANILLA_NETHER_HYPHAES.map((type, base) ->
-            woodFamily(familyBuilder(base)
-                    .stairs(BVBuildingBlocks.HYPHAE_STAIRS.pick(type).orElseThrow().get())
-                    .slab(BVBuildingBlocks.HYPHAE_SLAB.pick(type).orElseThrow().get())
-                    .wall(BVBuildingBlocks.HYPHAE_WALL.pick(type).orElseThrow().get())
-                    .fence(BVBuildingBlocks.HYPHAE_FENCE.pick(type).orElseThrow().get())
-                    .fenceGate(BVBuildingBlocks.HYPHAE_FENCE_GATE.pick(type).orElseThrow().get())
-            )
-    );
-
-    public static final WoodTypeCollection<BlockFamily> STRIPPED_HYPHAE = WoodTypeCollection.VANILLA_NETHER_STRIPPED_HYPHAES.map((type, base) ->
-            woodFamily(familyBuilder(base)
-                    .stairs(BVBuildingBlocks.STRIPPED_HYPHAE_STAIRS.pick(type).orElseThrow().get())
-                    .slab(BVBuildingBlocks.STRIPPED_HYPHAE_SLAB.pick(type).orElseThrow().get())
-                    .wall(BVBuildingBlocks.STRIPPED_HYPHAE_WALL.pick(type).orElseThrow().get())
-                    .fence(BVBuildingBlocks.STRIPPED_HYPHAE_FENCE.pick(type).orElseThrow().get())
-                    .fenceGate(BVBuildingBlocks.STRIPPED_HYPHAE_FENCE_GATE.pick(type).orElseThrow().get())
-            )
-    );
-
 
     public static final BlockFamily CALCITE = familyBuilder(Blocks.CALCITE)
             .stairs(BVBuildingBlocks.CALCITE_STAIRS.get())

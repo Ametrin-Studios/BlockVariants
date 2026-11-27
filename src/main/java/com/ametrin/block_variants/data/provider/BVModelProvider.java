@@ -6,6 +6,7 @@ import com.ametrin.block_variants.registry.BVBuildingBlocks;
 import com.ametrin.block_variants.registry.BVColoredBlocks;
 import com.ametrin.block_variants.registry.BVOtherBlocks;
 import com.ametrinstudios.ametrin.data.DataProviderExtensions;
+import com.ametrinstudios.ametrin.data.family.DeferredBlockFamily;
 import com.ametrinstudios.ametrin.data.provider.ExtendedModelProvider;
 import com.ametrinstudios.ametrin.util.WoodTypeCollection;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -72,10 +73,10 @@ public final class BVModelProvider extends ExtendedModelProvider {
         blockModels.familyWithExistingFullBlock(Blocks.AMETHYST_BLOCK).generateFor(BVBlockFamilies.AMETHYST_BLOCK);
         blockModels.familyWithExistingFullBlock(Blocks.CRACKED_STONE_BRICKS).generateFor(BVBlockFamilies.CRACKED_STONE_BRICKS);
 
-        createWoodenExisting(blockModels, BVBlockFamilies.LOG, BVBlockFamilies.WOOD);
-        createWoodenExisting(blockModels, BVBlockFamilies.STRIPPED_LOG, BVBlockFamilies.STRIPPED_WOOD);
-        createWoodenExisting(blockModels, BVBlockFamilies.STEM, BVBlockFamilies.HYPHAE);
-        createWoodenExisting(blockModels, BVBlockFamilies.STRIPPED_STEM, BVBlockFamilies.STRIPPED_HYPHAE);
+        createWoodenExisting(blockModels, BVBuildingBlocks.LOG, BVBuildingBlocks.WOOD);
+        createWoodenExisting(blockModels, BVBuildingBlocks.STRIPPED_LOG, BVBuildingBlocks.STRIPPED_WOOD);
+        createWoodenExisting(blockModels, BVBuildingBlocks.STEM, BVBuildingBlocks.HYPHAE);
+        createWoodenExisting(blockModels, BVBuildingBlocks.STRIPPED_STEM, BVBuildingBlocks.STRIPPED_HYPHAE);
 
         blockModels.familyWithExistingFullBlock(BVBlockFamilies.BAMBOO_BLOCK.getBaseBlock(), ExtendedModelProvider::logTextureMapping).generateFor(BVBlockFamilies.BAMBOO_BLOCK);
         blockModels.familyWithExistingFullBlock(BVBlockFamilies.STRIPPED_BAMBOO_BLOCK.getBaseBlock(), ExtendedModelProvider::logTextureMapping).generateFor(BVBlockFamilies.STRIPPED_BAMBOO_BLOCK);
@@ -126,8 +127,12 @@ public final class BVModelProvider extends ExtendedModelProvider {
         blockModels.registerSimpleFlatItemModel(block.asItem());
     }
 
-    public static void createWoodenExisting(BlockModelGenerators blockModels, WoodTypeCollection<BlockFamily> logs, WoodTypeCollection<BlockFamily> woods) {
-        WoodTypeCollection.zipCommonApply(logs, woods, (_, log, wood) -> createWoodenExisting(blockModels, log, wood));
+//    public static void createWoodenExisting(BlockModelGenerators blockModels, WoodTypeCollection<BlockFamily> logs, WoodTypeCollection<BlockFamily> woods) {
+//        WoodTypeCollection.zipCommonApply(logs, woods, (_, log, wood) -> createWoodenExisting(blockModels, log, wood));
+//    }
+
+    public static void createWoodenExisting(BlockModelGenerators blockModels, WoodTypeCollection<DeferredBlockFamily> logs, WoodTypeCollection<DeferredBlockFamily> woods) {
+        WoodTypeCollection.zipCommonApply(logs, woods, (_, log, wood) -> createWoodenExisting(blockModels, log.toVanilla(), wood.toVanilla()));
     }
 
     public static void createWoodenExisting(BlockModelGenerators blockModels, BlockFamily log, BlockFamily wood) {

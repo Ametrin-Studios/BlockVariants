@@ -92,28 +92,28 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         family(BVBlockFamilies.CRACKED_STONE_BRICKS).generate();
 
 
-        WoodTypeCollection.zipCommonApply(BVBlockFamilies.LOG, BVBlockFamilies.WOOD, (_, log, wood) -> {
-            family(log).generate();
-            family(wood).generate();
-            wallFenceFenceGate(wood.get(BlockFamily.Variant.WALL), wood.get(BlockFamily.Variant.FENCE), wood.get(BlockFamily.Variant.FENCE_GATE), log.getBaseBlock(), false);
+        WoodTypeCollection.zipCommonApply(BVBuildingBlocks.LOG, BVBuildingBlocks.WOOD, (_, log, wood) -> {
+            family(log.toVanilla()).generate();
+            family(wood.toVanilla()).generate();
+            wallFenceFenceGate(wood.get(BlockFamily.Variant.WALL).orElseThrow(), wood.get(BlockFamily.Variant.FENCE).orElseThrow(), wood.get(BlockFamily.Variant.FENCE_GATE).orElseThrow(), log.baseBlock(), false);
         });
 
-        WoodTypeCollection.zipCommonApply(BVBlockFamilies.STRIPPED_LOG, BVBlockFamilies.STRIPPED_WOOD, (_, log, wood) -> {
-            family(log).generate();
-            family(wood).generate();
-            wallFenceFenceGate(wood.get(BlockFamily.Variant.WALL), wood.get(BlockFamily.Variant.FENCE), wood.get(BlockFamily.Variant.FENCE_GATE), log.getBaseBlock(), false);
+        WoodTypeCollection.zipCommonApply(BVBuildingBlocks.STRIPPED_LOG, BVBuildingBlocks.STRIPPED_WOOD, (_, log, wood) -> {
+            family(log.toVanilla()).generate();
+            family(wood.toVanilla()).generate();
+            wallFenceFenceGate(wood.get(BlockFamily.Variant.WALL).orElseThrow(), wood.get(BlockFamily.Variant.FENCE).orElseThrow(), wood.get(BlockFamily.Variant.FENCE_GATE).orElseThrow(), log.baseBlock(), false);
         });
 
-        WoodTypeCollection.zipCommonApply(BVBlockFamilies.STEM, BVBlockFamilies.HYPHAE, (_, log, wood) -> {
-            family(log).generate();
-            family(wood).generate();
-            wallFenceFenceGate(wood.get(BlockFamily.Variant.WALL), wood.get(BlockFamily.Variant.FENCE), wood.get(BlockFamily.Variant.FENCE_GATE), log.getBaseBlock(), false);
+        WoodTypeCollection.zipCommonApply(BVBuildingBlocks.STEM, BVBuildingBlocks.HYPHAE, (_, log, wood) -> {
+            family(log.toVanilla()).generate();
+            family(wood.toVanilla()).generate();
+            wallFenceFenceGate(wood.get(BlockFamily.Variant.WALL).orElseThrow(), wood.get(BlockFamily.Variant.FENCE).orElseThrow(), wood.get(BlockFamily.Variant.FENCE_GATE).orElseThrow(), log.baseBlock(), false);
         });
 
-        WoodTypeCollection.zipCommonApply(BVBlockFamilies.STRIPPED_STEM, BVBlockFamilies.STRIPPED_HYPHAE, (_, log, wood) -> {
-            family(log).generate();
-            family(wood).generate();
-            wallFenceFenceGate(wood.get(BlockFamily.Variant.WALL), wood.get(BlockFamily.Variant.FENCE), wood.get(BlockFamily.Variant.FENCE_GATE), log.getBaseBlock(), false);
+        WoodTypeCollection.zipCommonApply(BVBuildingBlocks.STRIPPED_STEM, BVBuildingBlocks.STRIPPED_HYPHAE, (_, log, wood) -> {
+            family(log.toVanilla()).generate();
+            family(wood.toVanilla()).generate();
+            wallFenceFenceGate(wood.get(BlockFamily.Variant.WALL).orElseThrow(), wood.get(BlockFamily.Variant.FENCE).orElseThrow(), wood.get(BlockFamily.Variant.FENCE_GATE).orElseThrow(), log.baseBlock(), false);
         });
 
 
