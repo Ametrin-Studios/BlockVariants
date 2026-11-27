@@ -8,6 +8,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BlockItemTagsProvider;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.tags.BlockTags;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -34,7 +35,6 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
                     .add(
                             BVOtherBlocks.CUT_SANDSTONE_STAIRS.key(),
                             BVOtherBlocks.CUT_RED_SANDSTONE_STAIRS.key(),
-                            BVBuildingBlocks.QUARTZ_BRICK_STAIRS.key(),
                             BVBuildingBlocks.CHISELED_QUARTZ_BLOCK_STAIRS.key(),
                             BVBuildingBlocks.NETHERRACK_STAIRS.key(),
                             BVBuildingBlocks.END_STONE_STAIRS.key(),
@@ -46,7 +46,6 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
                             BVBuildingBlocks.AMETHYST_BLOCK_STAIRS.key(),
                             BVBuildingBlocks.CRACKED_STONE_BRICK_STAIRS.key(),
 
-                            BVBuildingBlocks.QUARTZ_BRICK_SLAB.key(),
                             BVBuildingBlocks.CHISELED_QUARTZ_BLOCK_SLAB.key(),
                             BVBuildingBlocks.NETHERRACK_SLAB.key(),
                             BVBuildingBlocks.END_STONE_SLAB.key(),
@@ -69,7 +68,6 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
                             BVOtherBlocks.CUT_SANDSTONE_WALL.key(),
                             BVOtherBlocks.CUT_RED_SANDSTONE_WALL.key(),
                             BVBuildingBlocks.QUARTZ_WALL.key(),
-                            BVBuildingBlocks.QUARTZ_BRICK_WALL.key(),
                             BVBuildingBlocks.SMOOTH_QUARTZ_WALL.key(),
                             BVBuildingBlocks.CHISELED_QUARTZ_BLOCK_WALL.key(),
                             BVOtherBlocks.PRISMARINE_BRICK_WALL.key(),
@@ -124,6 +122,7 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
 
                             BVOtherBlocks.GOLD_GRATE.key()
                     )
+                    .addAll(BVBuildingBlocks.QUARTZ_BRICKS.variants().values().stream().map(DeferredBlock::key))
                     .addAll(BVBlockItemIds.DYED_TERRACOTTA_STAIRS.asList().stream().map(BlockItemId::block))
                     .addAll(BVBlockItemIds.DYED_TERRACOTTA_SLAB.asList().stream().map(BlockItemId::block))
                     .addAll(BVBlockItemIds.DYED_TERRACOTTA_WALL.asList().stream().map(BlockItemId::block))

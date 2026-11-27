@@ -40,9 +40,13 @@ public final class BVBuildingBlocks {
     }
 
     public static final DeferredBlock<WallBlock> QUARTZ_WALL = register("quartz_wall", WallBlock::new, () -> wallProperties(Blocks.QUARTZ_BLOCK));
-    public static final DeferredBlock<StairBlock> QUARTZ_BRICK_STAIRS = register("quartz_brick_stairs", StairBlock::new, Blocks.QUARTZ_BRICKS, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> QUARTZ_BRICK_SLAB = register("quartz_brick_slab", SlabBlock::new, () -> slabProperties(Blocks.QUARTZ_BRICKS));
-    public static final DeferredBlock<WallBlock> QUARTZ_BRICK_WALL = register("quartz_brick_wall", WallBlock::new, () -> wallProperties(Blocks.QUARTZ_BRICKS));
+    public static final DeferredBlockFamily QUARTZ_BRICKS = FAMILIES.createForExisting(Blocks.QUARTZ_BRICKS, family -> family
+            .nameStem("quartz_brick")
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .generateStonecutterRecipe()
+    );
     public static final DeferredBlock<WallBlock> SMOOTH_QUARTZ_WALL = register("smooth_quartz_wall", WallBlock::new, () -> wallProperties(Blocks.SMOOTH_QUARTZ));
     public static final DeferredBlock<StairBlock> CHISELED_QUARTZ_BLOCK_STAIRS = register("chiseled_quartz_block_stairs", StairBlock::new, Blocks.CHISELED_QUARTZ_BLOCK, BlockRegisterHelper::stairProperties);
     public static final DeferredBlock<SlabBlock> CHISELED_QUARTZ_BLOCK_SLAB = register("chiseled_quartz_block_slab", SlabBlock::new, () -> slabProperties(Blocks.CHISELED_QUARTZ_BLOCK));
@@ -84,6 +88,7 @@ public final class BVBuildingBlocks {
             FAMILIES.createForExisting(log, f -> f
                     .with(STAIRS.properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(FamilyPart.SLAB.properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS)))
+                    .dontGenerateModel()
             )
     );
 
@@ -91,6 +96,7 @@ public final class BVBuildingBlocks {
             FAMILIES.createForExisting(log, f -> f
                     .with(STAIRS.properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(FamilyPart.SLAB.properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS)))
+                    .dontGenerateModel()
             )
     );
 
@@ -98,6 +104,7 @@ public final class BVBuildingBlocks {
             FAMILIES.createForExisting(log, f -> f
                     .with(STAIRS)
                     .with(FamilyPart.SLAB)
+                    .dontGenerateModel()
             )
     );
 
@@ -105,6 +112,7 @@ public final class BVBuildingBlocks {
             FAMILIES.createForExisting(log, f -> f
                     .with(STAIRS)
                     .with(FamilyPart.SLAB)
+                    .dontGenerateModel()
             )
     );
 
@@ -115,6 +123,7 @@ public final class BVBuildingBlocks {
                     .with(WALL.item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(FENCE.item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(fenceGate(type).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+                    .dontGenerateModel()
             )
     );
 
@@ -126,6 +135,7 @@ public final class BVBuildingBlocks {
                     .with(WALL.properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(FENCE.properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(fenceGate(type).properties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+                    .dontGenerateModel()
             )
     );
 
@@ -136,6 +146,7 @@ public final class BVBuildingBlocks {
                     .with(WALL)
                     .with(FENCE)
                     .with(fenceGate(type))
+                    .dontGenerateModel()
             )
     );
 
@@ -146,6 +157,7 @@ public final class BVBuildingBlocks {
                     .with(WALL)
                     .with(FENCE)
                     .with(fenceGate(type))
+                    .dontGenerateModel()
             )
     );
 
@@ -220,10 +232,6 @@ public final class BVBuildingBlocks {
 
     private static <T extends Block> DeferredBlock<T> register(String name, BiFunction<BlockState, BlockBehaviour.Properties, T> block, Block base, Function<Block, BlockBehaviour.Properties> properties, UnaryOperator<Item.Properties> itemProperties) {
         return register(name, prop -> block.apply(base.defaultBlockState(), prop), () -> properties.apply(base), itemProperties);
-    }
-
-    private static <T extends Block> DeferredBlock<T> register(String name, Function<BlockBehaviour.Properties, T> block, Block base, Function<Block, BlockBehaviour.Properties> properties) {
-        return register(name, block, base, properties, UnaryOperator.identity());
     }
 
     private static <T extends Block> DeferredBlock<T> register(String name, Function<BlockBehaviour.Properties, T> block, Block base, Function<Block, BlockBehaviour.Properties> properties, UnaryOperator<Item.Properties> itemProperties) {

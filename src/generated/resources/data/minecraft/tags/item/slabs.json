@@ -44,7 +44,6 @@
     "block_variants:polished_basalt_slab",
     "block_variants:purple_glazed_terracotta_slab",
     "block_variants:purple_terracotta_slab",
-    "block_variants:quartz_brick_slab",
     "block_variants:red_glazed_terracotta_slab",
     "block_variants:red_terracotta_slab",
     "block_variants:smooth_basalt_slab",
@@ -53,6 +52,7 @@
     "block_variants:white_glazed_terracotta_slab",
     "block_variants:white_terracotta_slab",
     "block_variants:yellow_glazed_terracotta_slab",
-    "block_variants:yellow_terracotta_slab"
+    "block_variants:yellow_terracotta_slab",
+    "block_variants:quartz_brick_slab"
   ]
 }

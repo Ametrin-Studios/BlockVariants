@@ -35,6 +35,8 @@ public final class BVModelProvider extends ExtendedModelProvider {
 
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+        BVBuildingBlocks.FAMILIES.values().filter(DeferredBlockFamily::shouldGenerateModel).forEach(family -> blockModels.familyWithExistingFullBlock(family.baseBlock().get()).generateFor(family.toVanilla()));
+
         blockModels.familyWithExistingFullBlock(Blocks.POLISHED_GRANITE).wall(BVOtherBlocks.POLISHED_GRANITE_WALL.get());
         blockModels.familyWithExistingFullBlock(Blocks.POLISHED_DIORITE).wall(BVOtherBlocks.POLISHED_DIORITE_WALL.get());
         blockModels.familyWithExistingFullBlock(Blocks.POLISHED_ANDESITE).wall(BVOtherBlocks.POLISHED_ANDESITE_WALL.get());
@@ -51,7 +53,6 @@ public final class BVModelProvider extends ExtendedModelProvider {
         customStairs(blockModels, BVOtherBlocks.CUT_RED_SANDSTONE_STAIRS.get(), sandstoneTextureMapping(Blocks.CUT_RED_SANDSTONE, Blocks.RED_SANDSTONE));
 
         customWall(blockModels, BVBuildingBlocks.QUARTZ_WALL.get(), new TextureMapping().put(TextureSlot.WALL, new Material(Identifier.withDefaultNamespace("block/quartz_block_top"))));
-        blockModels.familyWithExistingFullBlock(Blocks.QUARTZ_BRICKS).generateFor(BVBlockFamilies.QUARTZ_BRICKS);
         customWall(blockModels, BVBuildingBlocks.SMOOTH_QUARTZ_WALL.get(), new TextureMapping().put(TextureSlot.WALL, new Material(Identifier.withDefaultNamespace("block/quartz_block_bottom"))));
         blockModels.familyWithExistingFullBlock(Blocks.CHISELED_QUARTZ_BLOCK).generateFor(BVBlockFamilies.CHISELED_QUARTZ_BLOCK);
 
@@ -126,10 +127,6 @@ public final class BVModelProvider extends ExtendedModelProvider {
         blockModels.createAxisAlignedPillarBlockCustomModel(block, BlockModelGenerators.plainVariant(TexturedModel.CHAIN.create(block, blockModels.modelOutput)));
         blockModels.registerSimpleFlatItemModel(block.asItem());
     }
-
-//    public static void createWoodenExisting(BlockModelGenerators blockModels, WoodTypeCollection<BlockFamily> logs, WoodTypeCollection<BlockFamily> woods) {
-//        WoodTypeCollection.zipCommonApply(logs, woods, (_, log, wood) -> createWoodenExisting(blockModels, log, wood));
-//    }
 
     public static void createWoodenExisting(BlockModelGenerators blockModels, WoodTypeCollection<DeferredBlockFamily> logs, WoodTypeCollection<DeferredBlockFamily> woods) {
         WoodTypeCollection.zipCommonApply(logs, woods, (_, log, wood) -> createWoodenExisting(blockModels, log.toVanilla(), wood.toVanilla()));
