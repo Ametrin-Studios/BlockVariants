@@ -1,9 +1,7 @@
 package com.ametrin.block_variants.data.provider;
 
-import com.ametrin.block_variants.registry.BVBlockFamilies;
 import com.ametrin.block_variants.registry.BVBuildingBlocks;
 import com.ametrin.block_variants.registry.BVColoredBlocks;
-import com.ametrinstudios.ametrin.data.DataProviderExtensions;
 import com.ametrinstudios.ametrin.data.family.BlockVariantSet;
 import com.ametrinstudios.ametrin.data.family.DeferredBlockFamily;
 import com.ametrinstudios.ametrin.util.WoodTypeCollection;
@@ -32,13 +30,9 @@ public final class BVDataMapProvider extends DataMapProvider {
 
     @Override
     protected void gather(HolderLookup.Provider provider) {
-        var strippables = RuleBasedStateProvider.builder()
-                .ifTrueThenProvide(BlockPredicate.matchesBlocks(BVBuildingBlocks.BAMBOO_BLOCK_STAIRS.get()), new CopyPropertiesProvider(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_STAIRS.get()))
-                .ifTrueThenProvide(BlockPredicate.matchesBlocks(BVBuildingBlocks.BAMBOO_BLOCK_STAIRS.get()), new CopyPropertiesProvider(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_STAIRS.get()))
-                .ifTrueThenProvide(BlockPredicate.matchesBlocks(BVBuildingBlocks.BAMBOO_BLOCK_SLAB.get()), new CopyPropertiesProvider(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_SLAB.get()))
-                .ifTrueThenProvide(BlockPredicate.matchesBlocks(BVBuildingBlocks.BAMBOO_BLOCK_WALL.get()), new CopyPropertiesProvider(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_WALL.get()))
-                .ifTrueThenProvide(BlockPredicate.matchesBlocks(BVBuildingBlocks.BAMBOO_BLOCK_FENCE.get()), new CopyPropertiesProvider(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_FENCE.get()))
-                .ifTrueThenProvide(BlockPredicate.matchesBlocks(BVBuildingBlocks.BAMBOO_BLOCK_FENCE_GATE.get()), new CopyPropertiesProvider(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_FENCE_GATE.get()));
+        var strippables = RuleBasedStateProvider.builder();
+        BlockVariantSet.zipCommonVariantsApply(BVBuildingBlocks.BAMBOO_BLOCK.set(), BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK.set(), (_, base, stripped) ->
+                strippables.ifTrueThenProvide(BlockPredicate.matchesBlocks(base.get()), new CopyPropertiesProvider(stripped.get())));
 
         addFamily(strippables, BVBuildingBlocks.LOG, BVBuildingBlocks.STRIPPED_LOG);
         addFamily(strippables, BVBuildingBlocks.WOOD, BVBuildingBlocks.STRIPPED_WOOD);
@@ -54,8 +48,8 @@ public final class BVDataMapProvider extends DataMapProvider {
         BVColoredBlocks.WOOL_WALL.forEach(b -> flammables.add(b, new Flammable(FireBlock.IGNITE_EASY, FireBlock.BURN_EASY), false));
 
         BVBuildingBlocks.queryWooden(ImmutableSet.copyOf(WoodTypeCollection.VANILLA_OVERWORLD_TYPES)).forEach(b -> flammables.add(b, new Flammable(FireBlock.IGNITE_HARD, FireBlock.BURN_HARD), false));
-        BVBlockFamilies.BAMBOO_BLOCK.getVariants().values().forEach(b -> flammables.add(DataProviderExtensions.getBlockResourceKey(b), new Flammable(FireBlock.IGNITE_HARD, FireBlock.BURN_HARD), false));
-        BVBlockFamilies.STRIPPED_BAMBOO_BLOCK.getVariants().values().forEach(b -> flammables.add(DataProviderExtensions.getBlockResourceKey(b), new Flammable(FireBlock.IGNITE_HARD, FireBlock.BURN_HARD), false));
+        BVBuildingBlocks.BAMBOO_BLOCK.set().variants().values().forEach(b -> flammables.add(b, new Flammable(FireBlock.IGNITE_HARD, FireBlock.BURN_HARD), false));
+        BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK.set().variants().values().forEach(b -> flammables.add(b, new Flammable(FireBlock.IGNITE_HARD, FireBlock.BURN_HARD), false));
     }
 
     public static void addFamily(RuleBasedStateProvider.Builder builder, WoodTypeCollection<DeferredBlockFamily> baseCollection, WoodTypeCollection<DeferredBlockFamily> strippedCollection) {

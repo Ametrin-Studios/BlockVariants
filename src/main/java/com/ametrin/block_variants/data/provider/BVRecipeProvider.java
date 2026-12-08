@@ -82,9 +82,6 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         family(BVBuildingBlocks.POLISHED_BASALT.toVanilla())
                 .generateStonecuttingConversions(BVBuildingBlocks.BASALT.toVanilla())
         ;
-        family(BVBlockFamilies.DRIPSTONE_BLOCK).generate();
-        family(BVBlockFamilies.AMETHYST_BLOCK).generate();
-        family(BVBlockFamilies.CRACKED_STONE_BRICKS).generate();
 
 
         WoodTypeCollection.zipCommonApply(BVBuildingBlocks.LOG, BVBuildingBlocks.WOOD, (_, log, wood) -> {
@@ -104,27 +101,15 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         });
 
 
-        family(BVBlockFamilies.BAMBOO_BLOCK).generate();
-        family(BVBlockFamilies.STRIPPED_BAMBOO_BLOCK).generate();
-
-        family(BVBlockFamilies.CALCITE).generate();
         family(BVBuildingBlocks.SMOOTH_BASALT.toVanilla())
                 .generateSmeltingConversions(BVBuildingBlocks.BASALT.toVanilla())
         ;
 
-        family(BVBlockFamilies.DEEPSLATE).generate();
-        family(BVBlockFamilies.CRACKED_DEEPSLATE_BRICKS).generate();
-        family(BVBlockFamilies.CRACKED_DEEPSLATE_TILES).generate();
-
         netherFenceGate(BVBuildingBlocks.NETHER_BRICK_FENCE_GATE.get(), Blocks.NETHER_BRICKS);
-        family(BVBlockFamilies.CRACKED_NETHER_BRICKS).generate();
         netherFence(BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE.get(), Blocks.CRACKED_NETHER_BRICKS);
         netherFenceGate(BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE_GATE.get(), Blocks.CRACKED_NETHER_BRICKS);
         netherFence(BVBuildingBlocks.RED_NETHER_BRICK_FENCE.get(), Blocks.RED_NETHER_BRICKS);
         netherFenceGate(BVBuildingBlocks.RED_NETHER_BRICK_FENCE_GATE.get(), Blocks.RED_NETHER_BRICKS);
-
-        family(BVBlockFamilies.OBSIDIAN).generate();
-        family(BVBlockFamilies.CRYING_OBSIDIAN).generate();
 
         family(BVBlockFamilies.TERRACOTTA).generate();
         ColorCollection.VALUES.forEach(color -> {
@@ -152,8 +137,6 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         ColorCollection.zipApply(Items.DYE, BVColoredBlocks.WOOL_WALL, (dyeItem, result) -> {
             shapeless(RecipeCategory.DECORATIONS, result).requires(BVTags.Items.WOOL_WALLS).requires(dyeItem).group("dye_wool_walls").unlockedBy("has_needed_dye", has(dyeItem)).save(output, dyeingRecipeID(result, dyeItem));
         });
-
-        family(BVBlockFamilies.PACKED_MUD).generate();
 
         ColorCollection.zipApply(Blocks.CONCRETE, BVColoredBlocks.CONCRETE_WALL, (base, wall) -> wall(wall, base, true));
         // concrete cannot be dyed, only powdered concrete

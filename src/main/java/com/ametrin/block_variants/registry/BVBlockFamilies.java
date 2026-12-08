@@ -14,90 +14,6 @@ import java.util.Map;
 public final class BVBlockFamilies {
     public static final Map<Block, BlockFamily> MAP = Maps.newTreeMap(Comparator.comparing(DataProviderExtensions::getBlockKey));
 
-    public static final BlockFamily DRIPSTONE_BLOCK = familyBuilder(Blocks.DRIPSTONE_BLOCK)
-            .stairs(BVBuildingBlocks.DRIPSTONE_BLOCK_STAIRS.get())
-            .slab(BVBuildingBlocks.DRIPSTONE_BLOCK_SLAB.get())
-            .wall(BVBuildingBlocks.DRIPSTONE_BLOCK_WALL.get())
-            .generateStonecutterRecipe()
-            .getFamily();
-    public static final BlockFamily AMETHYST_BLOCK = familyBuilder(Blocks.AMETHYST_BLOCK)
-            .stairs(BVBuildingBlocks.AMETHYST_BLOCK_STAIRS.get())
-            .slab(BVBuildingBlocks.AMETHYST_BLOCK_SLAB.get())
-            .wall(BVBuildingBlocks.AMETHYST_BLOCK_WALL.get())
-            .getFamily();
-    public static final BlockFamily CRACKED_STONE_BRICKS = familyBuilder(Blocks.CRACKED_STONE_BRICKS)
-            .stairs(BVBuildingBlocks.CRACKED_STONE_BRICK_STAIRS.get())
-            .slab(BVBuildingBlocks.CRACKED_STONE_BRICK_SLAB.get())
-            .wall(BVBuildingBlocks.CRACKED_STONE_BRICK_WALL.get())
-            .generateStonecutterRecipe()
-            .getFamily();
-
-    // BAMBOO_BLOCK
-    public static final BlockFamily BAMBOO_BLOCK = familyBuilder(Blocks.BAMBOO_BLOCK)
-            .stairs(BVBuildingBlocks.BAMBOO_BLOCK_STAIRS.get())
-            .slab(BVBuildingBlocks.BAMBOO_BLOCK_SLAB.get())
-            .wall(BVBuildingBlocks.BAMBOO_BLOCK_WALL.get())
-            .fence(BVBuildingBlocks.BAMBOO_BLOCK_FENCE.get())
-            .fenceGate(BVBuildingBlocks.BAMBOO_BLOCK_FENCE_GATE.get())
-            .getFamily();
-    public static final BlockFamily STRIPPED_BAMBOO_BLOCK = familyBuilder(Blocks.STRIPPED_BAMBOO_BLOCK)
-            .stairs(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_STAIRS.get())
-            .slab(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_SLAB.get())
-            .wall(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_WALL.get())
-            .fence(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_FENCE.get())
-            .fenceGate(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_FENCE_GATE.get())
-            .getFamily();
-
-    public static final BlockFamily CALCITE = familyBuilder(Blocks.CALCITE)
-            .stairs(BVBuildingBlocks.CALCITE_STAIRS.get())
-            .slab(BVBuildingBlocks.CALCITE_SLAB.get())
-            .wall(BVBuildingBlocks.CALCITE_WALL.get())
-            .generateStonecutterRecipe()
-            .getFamily();
-    public static final BlockFamily DEEPSLATE = familyBuilder(Blocks.DEEPSLATE)
-            .stairs(BVBuildingBlocks.DEEPSLATE_STAIRS.get())
-            .slab(BVBuildingBlocks.DEEPSLATE_SLAB.get())
-            .wall(BVBuildingBlocks.DEEPSLATE_WALL.get())
-            .generateStonecutterRecipe()
-            .getFamily();
-    public static final BlockFamily CRACKED_DEEPSLATE_BRICKS = familyBuilder(Blocks.CRACKED_DEEPSLATE_BRICKS)
-            .stairs(BVBuildingBlocks.CRACKED_DEEPSLATE_BRICK_STAIRS.get())
-            .slab(BVBuildingBlocks.CRACKED_DEEPSLATE_BRICK_SLAB.get())
-            .wall(BVBuildingBlocks.CRACKED_DEEPSLATE_BRICK_WALL.get())
-            .generateStonecutterRecipe()
-            .getFamily();
-    public static final BlockFamily CRACKED_DEEPSLATE_TILES = familyBuilder(Blocks.CRACKED_DEEPSLATE_TILES)
-            .stairs(BVBuildingBlocks.CRACKED_DEEPSLATE_TILE_STAIRS.get())
-            .slab(BVBuildingBlocks.CRACKED_DEEPSLATE_TILE_SLAB.get())
-            .wall(BVBuildingBlocks.CRACKED_DEEPSLATE_TILE_WALL.get())
-            .generateStonecutterRecipe()
-            .getFamily();
-
-    public static final BlockFamily CRACKED_NETHER_BRICKS = familyBuilder(Blocks.CRACKED_NETHER_BRICKS)
-            .stairs(BVBuildingBlocks.CRACKED_NETHER_BRICK_STAIRS.get())
-            .slab(BVBuildingBlocks.CRACKED_NETHER_BRICK_SLAB.get())
-            .wall(BVBuildingBlocks.CRACKED_NETHER_BRICK_WALL.get())
-//            .fence(BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE.get())
-//            .fenceGate(BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE_GATE.get())
-            .generateStonecutterRecipe()
-            .getFamily();
-    public static final BlockFamily RED_NETHER_BRICKS = familyBuilder(Blocks.RED_NETHER_BRICKS)
-            .fence(BVBuildingBlocks.RED_NETHER_BRICK_FENCE.get())
-            .fenceGate(BVBuildingBlocks.RED_NETHER_BRICK_FENCE_GATE.get())
-            .getFamily();
-
-
-    public static final BlockFamily OBSIDIAN = familyBuilder(Blocks.OBSIDIAN)
-            .stairs(BVBuildingBlocks.OBSIDIAN_STAIRS.get())
-            .slab(BVBuildingBlocks.OBSIDIAN_SLAB.get())
-            .wall(BVBuildingBlocks.OBSIDIAN_WALL.get())
-            .getFamily();
-    public static final BlockFamily CRYING_OBSIDIAN = familyBuilder(Blocks.CRYING_OBSIDIAN)
-            .stairs(BVBuildingBlocks.CRYING_OBSIDIAN_STAIRS.get())
-            .slab(BVBuildingBlocks.CRYING_OBSIDIAN_SLAB.get())
-            .wall(BVBuildingBlocks.CRYING_OBSIDIAN_WALL.get())
-            .getFamily();
-
     public static final BlockFamily TERRACOTTA = familyBuilder(Blocks.TERRACOTTA)
             .stairs(BVColoredBlocks.TERRACOTTA_STAIRS.get())
             .slab(BVColoredBlocks.TERRACOTTA_SLAB.get())
@@ -124,13 +40,6 @@ public final class BVBlockFamilies {
                             .generateStonecutterRecipe()
                             .getFamily()
             );
-
-    public static final BlockFamily PACKED_MUD = familyBuilder(Blocks.PACKED_MUD)
-            .stairs(BVBuildingBlocks.PACKED_MUD_STAIRS.get())
-            .slab(BVBuildingBlocks.PACKED_MUD_SLAB.get())
-            .wall(BVBuildingBlocks.PACKED_MUD_WALL.get())
-            .generateStonecutterRecipe()
-            .getFamily();
 
 
     private static BlockFamily logFamily(BlockFamily.Builder builder) {

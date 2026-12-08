@@ -36,14 +36,8 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
                             BVOtherBlocks.CUT_SANDSTONE_STAIRS.key(),
                             BVOtherBlocks.CUT_RED_SANDSTONE_STAIRS.key(),
                             BVColoredBlocks.TERRACOTTA_STAIRS.key(),
-                            BVBuildingBlocks.DRIPSTONE_BLOCK_STAIRS.key(),
-                            BVBuildingBlocks.AMETHYST_BLOCK_STAIRS.key(),
-                            BVBuildingBlocks.CRACKED_STONE_BRICK_STAIRS.key(),
 
                             BVColoredBlocks.TERRACOTTA_SLAB.key(),
-                            BVBuildingBlocks.DRIPSTONE_BLOCK_SLAB.key(),
-                            BVBuildingBlocks.AMETHYST_BLOCK_SLAB.key(),
-                            BVBuildingBlocks.CRACKED_STONE_BRICK_SLAB.key(),
 
                             BVOtherBlocks.POLISHED_DIORITE_WALL.key(),
                             BVOtherBlocks.POLISHED_GRANITE_WALL.key(),
@@ -61,43 +55,12 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
                             BVOtherBlocks.DARK_PRISMARINE_WALL.key(),
                             BVOtherBlocks.PURPUR_WALL.key(),
                             BVColoredBlocks.TERRACOTTA_WALL.key(),
-                            BVBuildingBlocks.DRIPSTONE_BLOCK_WALL.key(),
-                            BVBuildingBlocks.AMETHYST_BLOCK_WALL.key(),
-                            BVBuildingBlocks.CRACKED_STONE_BRICK_WALL.key(),
-
-                            BVBuildingBlocks.CALCITE_STAIRS.key(),
-                            BVBuildingBlocks.CALCITE_SLAB.key(),
-                            BVBuildingBlocks.CALCITE_WALL.key(),
-
-                            BVBuildingBlocks.DEEPSLATE_STAIRS.key(),
-                            BVBuildingBlocks.DEEPSLATE_SLAB.key(),
-                            BVBuildingBlocks.DEEPSLATE_WALL.key(),
-                            BVBuildingBlocks.CRACKED_DEEPSLATE_BRICK_STAIRS.key(),
-                            BVBuildingBlocks.CRACKED_DEEPSLATE_BRICK_SLAB.key(),
-                            BVBuildingBlocks.CRACKED_DEEPSLATE_BRICK_WALL.key(),
-                            BVBuildingBlocks.CRACKED_DEEPSLATE_TILE_STAIRS.key(),
-                            BVBuildingBlocks.CRACKED_DEEPSLATE_TILE_SLAB.key(),
-                            BVBuildingBlocks.CRACKED_DEEPSLATE_TILE_WALL.key(),
 
                             BVBuildingBlocks.NETHER_BRICK_FENCE_GATE.key(),
-                            BVBuildingBlocks.CRACKED_NETHER_BRICK_STAIRS.key(),
-                            BVBuildingBlocks.CRACKED_NETHER_BRICK_SLAB.key(),
-                            BVBuildingBlocks.CRACKED_NETHER_BRICK_WALL.key(),
                             BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE.key(),
                             BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE_GATE.key(),
                             BVBuildingBlocks.RED_NETHER_BRICK_FENCE.key(),
                             BVBuildingBlocks.RED_NETHER_BRICK_FENCE_GATE.key(),
-
-                            BVBuildingBlocks.OBSIDIAN_STAIRS.key(),
-                            BVBuildingBlocks.OBSIDIAN_SLAB.key(),
-                            BVBuildingBlocks.OBSIDIAN_WALL.key(),
-                            BVBuildingBlocks.CRYING_OBSIDIAN_STAIRS.key(),
-                            BVBuildingBlocks.CRYING_OBSIDIAN_SLAB.key(),
-                            BVBuildingBlocks.CRYING_OBSIDIAN_WALL.key(),
-
-                            BVBuildingBlocks.PACKED_MUD_STAIRS.key(),
-                            BVBuildingBlocks.PACKED_MUD_SLAB.key(),
-                            BVBuildingBlocks.PACKED_MUD_WALL.key(),
 
                             BVOtherBlocks.GOLD_GRATE.key()
                     )
@@ -111,6 +74,17 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
                     .addAll(BVBuildingBlocks.POLISHED_BASALT.set().variants().values().stream().map(DeferredBlock::key))
                     .addAll(BVBuildingBlocks.SMOOTH_BASALT.set().variants().values().stream().map(DeferredBlock::key))
                     .addAll(BVBuildingBlocks.END_STONE.set().variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.DRIPSTONE_BLOCK.set().variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.AMETHYST_BLOCK.set().variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.CRACKED_STONE_BRICKS.set().variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.CALCITE.set().variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.DEEPSLATE.set().variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.CRACKED_DEEPSLATE_BRICKS.set().variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.CRACKED_DEEPSLATE_TILES.set().variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.CRACKED_NETHER_BRICKS.set().variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.OBSIDIAN.set().variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.CRYING_OBSIDIAN.set().variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.PACKED_MUD.set().variants().values().stream().map(DeferredBlock::key))
                     .addAll(BVBlockItemIds.DYED_TERRACOTTA_STAIRS.asList().stream().map(BlockItemId::block))
                     .addAll(BVBlockItemIds.DYED_TERRACOTTA_SLAB.asList().stream().map(BlockItemId::block))
                     .addAll(BVBlockItemIds.DYED_TERRACOTTA_WALL.asList().stream().map(BlockItemId::block))
@@ -122,19 +96,9 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
         } // needs Pickaxe
 
         {
-            var minableWithAxe = tag(BlockTags.MINEABLE_WITH_AXE).add(
-                    BVBuildingBlocks.BAMBOO_BLOCK_STAIRS.key(),
-                    BVBuildingBlocks.BAMBOO_BLOCK_SLAB.key(),
-                    BVBuildingBlocks.BAMBOO_BLOCK_WALL.key(),
-                    BVBuildingBlocks.BAMBOO_BLOCK_FENCE.key(),
-                    BVBuildingBlocks.BAMBOO_BLOCK_FENCE_GATE.key(),
-
-                    BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_STAIRS.key(),
-                    BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_SLAB.key(),
-                    BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_WALL.key(),
-                    BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_FENCE.key(),
-                    BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK_FENCE_GATE.key()
-            );
+            var minableWithAxe = tag(BlockTags.MINEABLE_WITH_AXE);
+            minableWithAxe.addAll(BVBuildingBlocks.BAMBOO_BLOCK.set().variants().values().stream().map(DeferredBlock::key));
+            minableWithAxe.addAll(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK.set().variants().values().stream().map(DeferredBlock::key));
             minableWithAxe.addAll(BVBlockItemIds.allWooden().map(BlockItemId::block));
         } // needs Axe
 
@@ -146,26 +110,15 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
                 BVOtherBlocks.GOLD_GRATE.key()
         );
 
-        tag(BlockTags.NEEDS_DIAMOND_TOOL).add(
-                BVBuildingBlocks.OBSIDIAN_STAIRS.key(),
-                BVBuildingBlocks.OBSIDIAN_SLAB.key(),
-                BVBuildingBlocks.OBSIDIAN_WALL.key(),
-                BVBuildingBlocks.CRYING_OBSIDIAN_STAIRS.key(),
-                BVBuildingBlocks.CRYING_OBSIDIAN_SLAB.key(),
-                BVBuildingBlocks.CRYING_OBSIDIAN_WALL.key()
-        );
+        tag(BlockTags.NEEDS_DIAMOND_TOOL)
+                .addAll(BVBuildingBlocks.OBSIDIAN.set().variants().values().stream().map(DeferredBlock::key))
+                .addAll(BVBuildingBlocks.CRYING_OBSIDIAN.set().variants().values().stream().map(DeferredBlock::key));
 
-        tag(BlockTags.CRYSTAL_SOUND_BLOCKS).add(
-                BVBuildingBlocks.AMETHYST_BLOCK_STAIRS.key(),
-                BVBuildingBlocks.AMETHYST_BLOCK_SLAB.key(),
-                BVBuildingBlocks.AMETHYST_BLOCK_WALL.key()
-        );
+        tag(BlockTags.CRYSTAL_SOUND_BLOCKS)
+                .addAll(BVBuildingBlocks.AMETHYST_BLOCK.set().variants().values().stream().map(DeferredBlock::key));
 
-        tag(BlockTags.VIBRATION_RESONATORS).add(
-                BVBuildingBlocks.AMETHYST_BLOCK_STAIRS.key(),
-                BVBuildingBlocks.AMETHYST_BLOCK_SLAB.key(),
-                BVBuildingBlocks.AMETHYST_BLOCK_WALL.key()
-        );
+        tag(BlockTags.VIBRATION_RESONATORS)
+                .addAll(BVBuildingBlocks.AMETHYST_BLOCK.set().variants().values().stream().map(DeferredBlock::key));
 
         tag(BlockTags.DRAGON_IMMUNE).addAll(BVBuildingBlocks.END_STONE.set().variants().values().stream().map(DeferredBlock::key));
     }

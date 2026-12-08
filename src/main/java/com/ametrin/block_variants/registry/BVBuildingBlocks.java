@@ -6,10 +6,12 @@ import com.ametrinstudios.ametrin.data.family.BlockFamilyContainer;
 import com.ametrinstudios.ametrin.data.family.DeferredBlockFamily;
 import com.ametrinstudios.ametrin.data.family.FamilyPart;
 import com.ametrinstudios.ametrin.util.WoodTypeCollection;
-import com.ametrinstudios.ametrin.world.block.helper.BlockRegisterHelper;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -27,7 +29,8 @@ import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
 
 import static com.ametrinstudios.ametrin.data.family.FamilyPart.*;
-import static com.ametrinstudios.ametrin.world.block.helper.BlockRegisterHelper.*;
+import static com.ametrinstudios.ametrin.world.block.helper.BlockRegisterHelper.fenceGateProperties;
+import static com.ametrinstudios.ametrin.world.block.helper.BlockRegisterHelper.fenceProperties;
 
 public final class BVBuildingBlocks {
 
@@ -102,16 +105,24 @@ public final class BVBuildingBlocks {
             .generateStonecutterRecipe()
     );
 
-    public static final DeferredBlock<StairBlock> DRIPSTONE_BLOCK_STAIRS = register("dripstone_block_stairs", StairBlock::new, Blocks.DRIPSTONE_BLOCK, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> DRIPSTONE_BLOCK_SLAB = register("dripstone_block_slab", SlabBlock::new, () -> slabProperties(Blocks.DRIPSTONE_BLOCK));
-    public static final DeferredBlock<WallBlock> DRIPSTONE_BLOCK_WALL = register("dripstone_block_wall", WallBlock::new, () -> wallProperties(Blocks.DRIPSTONE_BLOCK));
-    public static final DeferredBlock<StairBlock> AMETHYST_BLOCK_STAIRS = register("amethyst_block_stairs", StairBlock::new, Blocks.AMETHYST_BLOCK, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> AMETHYST_BLOCK_SLAB = register("amethyst_block_slab", SlabBlock::new, () -> slabProperties(Blocks.AMETHYST_BLOCK));
-    public static final DeferredBlock<WallBlock> AMETHYST_BLOCK_WALL = register("amethyst_block_wall", WallBlock::new, () -> wallProperties(Blocks.AMETHYST_BLOCK));
-
-    public static final DeferredBlock<StairBlock> CRACKED_STONE_BRICK_STAIRS = register("cracked_stone_brick_stairs", StairBlock::new, Blocks.CRACKED_STONE_BRICKS, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> CRACKED_STONE_BRICK_SLAB = register("cracked_stone_brick_slab", SlabBlock::new, () -> slabProperties(Blocks.CRACKED_STONE_BRICKS));
-    public static final DeferredBlock<WallBlock> CRACKED_STONE_BRICK_WALL = register("cracked_stone_brick_wall", WallBlock::new, () -> wallProperties(Blocks.CRACKED_STONE_BRICKS));
+    public static final DeferredBlockFamily DRIPSTONE_BLOCK = FAMILIES.createForExisting(Blocks.DRIPSTONE_BLOCK, family -> family
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .generateStonecutterRecipe()
+    );
+    public static final DeferredBlockFamily AMETHYST_BLOCK = FAMILIES.createForExisting(Blocks.AMETHYST_BLOCK, family -> family
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+    );
+    public static final DeferredBlockFamily CRACKED_STONE_BRICKS = FAMILIES.createForExisting(Blocks.CRACKED_STONE_BRICKS, family -> family
+            .nameStem("cracked_stone_brick")
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .generateStonecutterRecipe()
+    );
 
     // log sets its map color based of the AXIS, so I have to ask it for its default map color
     public static final WoodTypeCollection<DeferredBlockFamily> LOG = WoodTypeCollection.VANILLA_OVERWORLD_LOGS.map((type, log) ->
@@ -191,53 +202,90 @@ public final class BVBuildingBlocks {
             )
     );
 
-    public static final DeferredBlock<StairBlock> BAMBOO_BLOCK_STAIRS = register("bamboo_block_stairs", prop -> new StairBlock(Blocks.BAMBOO_BLOCK.defaultBlockState(), prop), () -> stairProperties(Blocks.BAMBOO_BLOCK).mapColor(MapColor.COLOR_YELLOW), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    public static final DeferredBlock<SlabBlock> BAMBOO_BLOCK_SLAB = register("bamboo_block_slab", SlabBlock::new, () -> slabProperties(Blocks.BAMBOO_BLOCK).mapColor(MapColor.COLOR_YELLOW), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
-    public static final DeferredBlock<WallBlock> BAMBOO_BLOCK_WALL = register("bamboo_block_wall", WallBlock::new, () -> wallProperties(Blocks.BAMBOO_BLOCK).mapColor(MapColor.PLANT), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    public static final DeferredBlock<FenceBlock> BAMBOO_BLOCK_FENCE = register("bamboo_block_fence", FenceBlock::new, () -> fenceGateProperties(Blocks.BAMBOO_BLOCK).mapColor(MapColor.PLANT), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    public static final DeferredBlock<FenceGateBlock> BAMBOO_BLOCK_FENCE_GATE = register("bamboo_block_fence_gate", prop -> new FenceGateBlock(WoodType.BAMBOO, prop), () -> fenceGateProperties(Blocks.BAMBOO_BLOCK).mapColor(MapColor.PLANT), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    public static final DeferredBlock<StairBlock> STRIPPED_BAMBOO_BLOCK_STAIRS = register("stripped_bamboo_block_stairs", StairBlock::new, Blocks.STRIPPED_BAMBOO_BLOCK, b -> stairProperties(b).mapColor(MapColor.COLOR_YELLOW), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    public static final DeferredBlock<SlabBlock> STRIPPED_BAMBOO_BLOCK_SLAB = register("stripped_bamboo_block_slab", SlabBlock::new, () -> slabProperties(Blocks.STRIPPED_BAMBOO_BLOCK).mapColor(MapColor.COLOR_YELLOW), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS));
-    public static final DeferredBlock<WallBlock> STRIPPED_BAMBOO_BLOCK_WALL = register("stripped_bamboo_block_wall", WallBlock::new, () -> wallProperties(Blocks.STRIPPED_BAMBOO_BLOCK).mapColor(MapColor.COLOR_YELLOW), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    public static final DeferredBlock<FenceBlock> STRIPPED_BAMBOO_BLOCK_FENCE = register("stripped_bamboo_block_fence", FenceBlock::new, () -> fenceProperties(Blocks.STRIPPED_BAMBOO_BLOCK).mapColor(MapColor.COLOR_YELLOW), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
-    public static final DeferredBlock<FenceGateBlock> STRIPPED_BAMBOO_BLOCK_FENCE_GATE = register("stripped_bamboo_block_fence_gate", prop -> new FenceGateBlock(WoodType.BAMBOO, prop), () -> fenceGateProperties(Blocks.STRIPPED_BAMBOO_BLOCK).mapColor(MapColor.COLOR_YELLOW).forceSolidOn(), p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+    public static final DeferredBlockFamily BAMBOO_BLOCK = FAMILIES.createForExisting(Blocks.BAMBOO_BLOCK, family -> family
+            .with(STAIRS.modifyProperties((base, properties) -> properties.mapColor(MapColor.COLOR_YELLOW)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+            .with(SLAB.modifyProperties((base, properties) -> properties.mapColor(MapColor.COLOR_YELLOW)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS)))
+            .with(WALL.modifyProperties((base, properties) -> properties.mapColor(MapColor.PLANT)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+            .with(FENCE.modifyProperties((base, properties) -> fenceGateProperties(base).mapColor(MapColor.PLANT)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+            .with(fenceGate(WoodType.BAMBOO).modifyProperties((base, properties) -> fenceGateProperties(base).mapColor(MapColor.PLANT)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+            .dontGenerateModel() // models are generated manually using the log texture mapping
+    );
+    public static final DeferredBlockFamily STRIPPED_BAMBOO_BLOCK = FAMILIES.createForExisting(Blocks.STRIPPED_BAMBOO_BLOCK, family -> family
+            .with(STAIRS.modifyProperties((base, properties) -> properties.mapColor(MapColor.COLOR_YELLOW)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+            .with(SLAB.modifyProperties((base, properties) -> properties.mapColor(MapColor.COLOR_YELLOW)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS)))
+            .with(WALL.modifyProperties((base, properties) -> properties.mapColor(MapColor.COLOR_YELLOW)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+            .with(FENCE.modifyProperties((base, properties) -> properties.mapColor(MapColor.COLOR_YELLOW)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+            .with(fenceGate(WoodType.BAMBOO).modifyProperties((base, properties) -> fenceGateProperties(base).mapColor(MapColor.COLOR_YELLOW).forceSolidOn()).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+            .dontGenerateModel() // models are generated manually using the log texture mapping
+    );
 
-    public static final DeferredBlock<StairBlock> CALCITE_STAIRS = register("calcite_stairs", StairBlock::new, Blocks.CALCITE, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> CALCITE_SLAB = register("calcite_slab", SlabBlock::new, () -> slabProperties(Blocks.CALCITE));
-    public static final DeferredBlock<WallBlock> CALCITE_WALL = register("calcite_wall", WallBlock::new, () -> wallProperties(Blocks.CALCITE));
+    public static final DeferredBlockFamily CALCITE = FAMILIES.createForExisting(Blocks.CALCITE, family -> family
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .generateStonecutterRecipe()
+    );
 
-    public static final DeferredBlock<StairBlock> DEEPSLATE_STAIRS = register("deepslate_stairs", StairBlock::new, Blocks.DEEPSLATE, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> DEEPSLATE_SLAB = register("deepslate_slab", SlabBlock::new, () -> slabProperties(Blocks.DEEPSLATE));
-    public static final DeferredBlock<WallBlock> DEEPSLATE_WALL = register("deepslate_wall", WallBlock::new, () -> wallProperties(Blocks.DEEPSLATE));
-    public static final DeferredBlock<StairBlock> CRACKED_DEEPSLATE_BRICK_STAIRS = register("cracked_deepslate_brick_stairs", StairBlock::new, Blocks.CRACKED_DEEPSLATE_BRICKS, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> CRACKED_DEEPSLATE_BRICK_SLAB = register("cracked_deepslate_brick_slab", SlabBlock::new, () -> slabProperties(Blocks.CRACKED_DEEPSLATE_BRICKS));
-    public static final DeferredBlock<WallBlock> CRACKED_DEEPSLATE_BRICK_WALL = register("cracked_deepslate_brick_wall", WallBlock::new, () -> wallProperties(Blocks.CRACKED_DEEPSLATE_BRICKS));
-    public static final DeferredBlock<StairBlock> CRACKED_DEEPSLATE_TILE_STAIRS = register("cracked_deepslate_tile_stairs", StairBlock::new, Blocks.CRACKED_DEEPSLATE_TILES, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> CRACKED_DEEPSLATE_TILE_SLAB = register("cracked_deepslate_tile_slab", SlabBlock::new, () -> slabProperties(Blocks.CRACKED_DEEPSLATE_TILES));
-    public static final DeferredBlock<WallBlock> CRACKED_DEEPSLATE_TILE_WALL = register("cracked_deepslate_tile_wall", WallBlock::new, () -> wallProperties(Blocks.CRACKED_DEEPSLATE_TILES));
+    public static final DeferredBlockFamily DEEPSLATE = FAMILIES.createForExisting(Blocks.DEEPSLATE, family -> family
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .generateStonecutterRecipe()
+    );
+    public static final DeferredBlockFamily CRACKED_DEEPSLATE_BRICKS = FAMILIES.createForExisting(Blocks.CRACKED_DEEPSLATE_BRICKS, family -> family
+            .nameStem("cracked_deepslate_brick")
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .generateStonecutterRecipe()
+    );
+    public static final DeferredBlockFamily CRACKED_DEEPSLATE_TILES = FAMILIES.createForExisting(Blocks.CRACKED_DEEPSLATE_TILES, family -> family
+            .nameStem("cracked_deepslate_tile")
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .generateStonecutterRecipe()
+    );
 
     public static final DeferredBlock<FenceGateBlock> NETHER_BRICK_FENCE_GATE = register("nether_brick_fence_gate", prop -> new FenceGateBlock(WoodType.CRIMSON, prop), () -> fenceGateProperties(Blocks.NETHER_BRICK_FENCE).forceSolidOn()); // TODO: fix wood type
 
-    public static final DeferredBlock<StairBlock> CRACKED_NETHER_BRICK_STAIRS = register("cracked_nether_brick_stairs", StairBlock::new, Blocks.CRACKED_NETHER_BRICKS, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> CRACKED_NETHER_BRICK_SLAB = register("cracked_nether_brick_slab", SlabBlock::new, () -> slabProperties(Blocks.CRACKED_NETHER_BRICKS));
-    public static final DeferredBlock<WallBlock> CRACKED_NETHER_BRICK_WALL = register("cracked_nether_brick_wall", WallBlock::new, () -> wallProperties(Blocks.CRACKED_NETHER_BRICKS));
+    public static final DeferredBlockFamily CRACKED_NETHER_BRICKS = FAMILIES.createForExisting(Blocks.CRACKED_NETHER_BRICKS, family -> family
+            .nameStem("cracked_nether_brick")
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .generateStonecutterRecipe()
+            .dontGenerateModel() // models are generated manually in BVModelProvider to also add the fence and fence gate
+    );
     public static final DeferredBlock<FenceBlock> CRACKED_NETHER_BRICK_FENCE = register("cracked_nether_brick_fence", FenceBlock::new, () -> fenceProperties(Blocks.CRACKED_NETHER_BRICKS));
     public static final DeferredBlock<FenceGateBlock> CRACKED_NETHER_BRICK_FENCE_GATE = register("cracked_nether_brick_fence_gate", prop -> new FenceGateBlock(WoodType.OAK, prop), () -> fenceGateProperties(Blocks.CRACKED_NETHER_BRICKS));
 
     public static final DeferredBlock<FenceBlock> RED_NETHER_BRICK_FENCE = register("red_nether_brick_fence", FenceBlock::new, () -> fenceProperties(Blocks.RED_NETHER_BRICKS));
     public static final DeferredBlock<FenceGateBlock> RED_NETHER_BRICK_FENCE_GATE = register("red_nether_brick_fence_gate", prop -> new FenceGateBlock(WoodType.OAK, prop), () -> fenceGateProperties(Blocks.RED_NETHER_BRICKS));
+    public static final DeferredBlockFamily RED_NETHER_BRICKS = FAMILIES.createForExisting(Blocks.RED_NETHER_BRICKS, family -> family
+            .with(FamilyPart.existing(BlockFamily.Variant.FENCE, RED_NETHER_BRICK_FENCE))
+            .with(FamilyPart.existing(BlockFamily.Variant.FENCE_GATE, RED_NETHER_BRICK_FENCE_GATE))
+            .dontGenerateCraftingRecipe() // fence recipes are generated manually in BVRecipeProvider
+    );
 
-    public static final DeferredBlock<StairBlock> OBSIDIAN_STAIRS = register("obsidian_stairs", StairBlock::new, Blocks.OBSIDIAN, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> OBSIDIAN_SLAB = register("obsidian_slab", SlabBlock::new, () -> slabProperties(Blocks.OBSIDIAN));
-    public static final DeferredBlock<WallBlock> OBSIDIAN_WALL = register("obsidian_wall", WallBlock::new, () -> wallProperties(Blocks.OBSIDIAN));
+    public static final DeferredBlockFamily OBSIDIAN = FAMILIES.createForExisting(Blocks.OBSIDIAN, family -> family
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+    );
 
-    public static final DeferredBlock<StairBlock> CRYING_OBSIDIAN_STAIRS = register("crying_obsidian_stairs", StairBlock::new, Blocks.CRYING_OBSIDIAN, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> CRYING_OBSIDIAN_SLAB = register("crying_obsidian_slab", SlabBlock::new, () -> slabProperties(Blocks.CRYING_OBSIDIAN));
-    public static final DeferredBlock<WallBlock> CRYING_OBSIDIAN_WALL = register("crying_obsidian_wall", WallBlock::new, () -> wallProperties(Blocks.CRYING_OBSIDIAN));
+    public static final DeferredBlockFamily CRYING_OBSIDIAN = FAMILIES.createForExisting(Blocks.CRYING_OBSIDIAN, family -> family
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+    );
 
-    public static final DeferredBlock<StairBlock> PACKED_MUD_STAIRS = register("packed_mud_stairs", StairBlock::new, Blocks.PACKED_MUD, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> PACKED_MUD_SLAB = register("packed_mud_slab", SlabBlock::new, () -> slabProperties(Blocks.PACKED_MUD));
-    public static final DeferredBlock<WallBlock> PACKED_MUD_WALL = register("packed_mud_wall", WallBlock::new, () -> wallProperties(Blocks.PACKED_MUD));
+    public static final DeferredBlockFamily PACKED_MUD = FAMILIES.createForExisting(Blocks.PACKED_MUD, family -> family
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            .generateStonecutterRecipe()
+    );
 
     public static final List<WoodTypeCollection<DeferredBlockFamily>> ALL_WOODEN = List.of(
             LOG, WOOD, STEM, HYPHAE,

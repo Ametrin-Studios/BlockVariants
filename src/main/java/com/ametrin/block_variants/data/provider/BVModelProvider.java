@@ -67,36 +67,20 @@ public final class BVModelProvider extends ExtendedModelProvider {
         blockModels.familyWithExistingFullBlock(Blocks.TERRACOTTA).generateFor(BVBlockFamilies.TERRACOTTA);
         BVBlockFamilies.DYED_TERRACOTTA.forEach(family -> blockModels.familyWithExistingFullBlock(family.getBaseBlock()).generateFor(family));
 
-        blockModels.familyWithExistingFullBlock(Blocks.DRIPSTONE_BLOCK).generateFor(BVBlockFamilies.DRIPSTONE_BLOCK);
-        blockModels.familyWithExistingFullBlock(Blocks.AMETHYST_BLOCK).generateFor(BVBlockFamilies.AMETHYST_BLOCK);
-        blockModels.familyWithExistingFullBlock(Blocks.CRACKED_STONE_BRICKS).generateFor(BVBlockFamilies.CRACKED_STONE_BRICKS);
-
         createWoodenExisting(blockModels, BVBuildingBlocks.LOG, BVBuildingBlocks.WOOD);
         createWoodenExisting(blockModels, BVBuildingBlocks.STRIPPED_LOG, BVBuildingBlocks.STRIPPED_WOOD);
         createWoodenExisting(blockModels, BVBuildingBlocks.STEM, BVBuildingBlocks.HYPHAE);
         createWoodenExisting(blockModels, BVBuildingBlocks.STRIPPED_STEM, BVBuildingBlocks.STRIPPED_HYPHAE);
 
-        blockModels.familyWithExistingFullBlock(BVBlockFamilies.BAMBOO_BLOCK.getBaseBlock(), ExtendedModelProvider::logTextureMapping).generateFor(BVBlockFamilies.BAMBOO_BLOCK);
-        blockModels.familyWithExistingFullBlock(BVBlockFamilies.STRIPPED_BAMBOO_BLOCK.getBaseBlock(), ExtendedModelProvider::logTextureMapping).generateFor(BVBlockFamilies.STRIPPED_BAMBOO_BLOCK);
-
-        blockModels.familyWithExistingFullBlock(Blocks.CALCITE).generateFor(BVBlockFamilies.CALCITE);
-
-        blockModels.familyWithExistingFullBlock(Blocks.DEEPSLATE).generateFor(BVBlockFamilies.DEEPSLATE);
-        blockModels.familyWithExistingFullBlock(Blocks.CRACKED_DEEPSLATE_BRICKS).generateFor(BVBlockFamilies.CRACKED_DEEPSLATE_BRICKS);
-        blockModels.familyWithExistingFullBlock(Blocks.CRACKED_DEEPSLATE_TILES).generateFor(BVBlockFamilies.CRACKED_DEEPSLATE_TILES);
+        blockModels.familyWithExistingFullBlock(BVBuildingBlocks.BAMBOO_BLOCK.baseBlock().get(), ExtendedModelProvider::logTextureMapping).generateFor(BVBuildingBlocks.BAMBOO_BLOCK.toVanilla());
+        blockModels.familyWithExistingFullBlock(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK.baseBlock().get(), ExtendedModelProvider::logTextureMapping).generateFor(BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK.toVanilla());
 
         blockModels.familyWithExistingFullBlock(Blocks.NETHER_BRICKS).fenceGate(BVBuildingBlocks.NETHER_BRICK_FENCE_GATE.get());
-        blockModels.familyWithExistingFullBlock(Blocks.CRACKED_NETHER_BRICKS).generateFor(BVBlockFamilies.CRACKED_NETHER_BRICKS).fence(BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE.get()).fenceGate(BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE_GATE.get());
-        blockModels.familyWithExistingFullBlock(Blocks.RED_NETHER_BRICKS).generateFor(BVBlockFamilies.RED_NETHER_BRICKS);
-
-        blockModels.familyWithExistingFullBlock(Blocks.OBSIDIAN).generateFor(BVBlockFamilies.OBSIDIAN);
-        blockModels.familyWithExistingFullBlock(Blocks.CRYING_OBSIDIAN).generateFor(BVBlockFamilies.CRYING_OBSIDIAN);
+        blockModels.familyWithExistingFullBlock(Blocks.CRACKED_NETHER_BRICKS).generateFor(BVBuildingBlocks.CRACKED_NETHER_BRICKS.toVanilla()).fence(BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE.get()).fenceGate(BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE_GATE.get());
 
         BVBlockFamilies.GLAZED_TERRACOTTA.forEach(family -> blockModels.familyWithExistingFullBlock(family.getBaseBlock()).generateFor(family));
 
         ColorCollection.zipApply(Blocks.WOOL, BVColoredBlocks.WOOL_WALL, (base, wall) -> blockModels.familyWithExistingFullBlock(base).wall(wall.get()));
-
-        blockModels.familyWithExistingFullBlock(Blocks.PACKED_MUD).generateFor(BVBlockFamilies.PACKED_MUD);
 
         ColorCollection.zipApply(Blocks.CONCRETE, BVColoredBlocks.CONCRETE_WALL, (base, wall) -> blockModels.familyWithExistingFullBlock(base).wall(wall.get()));
 
