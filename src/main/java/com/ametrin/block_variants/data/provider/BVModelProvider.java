@@ -35,7 +35,7 @@ public final class BVModelProvider extends ExtendedModelProvider {
 
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        BVBuildingBlocks.FAMILIES.values().filter(DeferredBlockFamily::shouldGenerateModel).forEach(family -> blockModels.familyWithExistingFullBlock(family.baseBlock().get()).generateFor(family.toVanilla()));
+        createForEnabledFamilies(blockModels, BVBuildingBlocks.FAMILIES.values());
 
         blockModels.familyWithExistingFullBlock(Blocks.POLISHED_GRANITE).wall(BVOtherBlocks.POLISHED_GRANITE_WALL.get());
         blockModels.familyWithExistingFullBlock(Blocks.POLISHED_DIORITE).wall(BVOtherBlocks.POLISHED_DIORITE_WALL.get());
@@ -54,6 +54,7 @@ public final class BVModelProvider extends ExtendedModelProvider {
 
         customWall(blockModels, BVBuildingBlocks.QUARTZ_WALL.get(), new TextureMapping().put(TextureSlot.WALL, new Material(Identifier.withDefaultNamespace("block/quartz_block_top"))));
         customWall(blockModels, BVBuildingBlocks.SMOOTH_QUARTZ_WALL.get(), new TextureMapping().put(TextureSlot.WALL, new Material(Identifier.withDefaultNamespace("block/quartz_block_bottom"))));
+        createForFamily(blockModels, BVBuildingBlocks.CHISELED_QUARTZ_BLOCK, new TextureMapping().put(TextureSlot.ALL, TextureMapping.getBlockTexture(BVBuildingBlocks.CHISELED_QUARTZ_BLOCK.baseBlock().get())));
 
         blockModels.familyWithExistingFullBlock(Blocks.PRISMARINE_BRICKS).wall(BVOtherBlocks.PRISMARINE_BRICK_WALL.get());
         blockModels.familyWithExistingFullBlock(Blocks.DARK_PRISMARINE).wall(BVOtherBlocks.DARK_PRISMARINE_WALL.get());
