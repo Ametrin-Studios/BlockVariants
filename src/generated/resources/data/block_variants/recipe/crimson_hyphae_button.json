@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:crimson_hyphae"
+  ],
+  "result": {
+    "id": "block_variants:crimson_hyphae_button"
+  }
+}

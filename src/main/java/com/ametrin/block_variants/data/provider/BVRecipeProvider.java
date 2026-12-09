@@ -69,6 +69,7 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         button(BVBlocks.SMOOTH_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.CUT_SANDSTONE, true);
         button(BVBlocks.SMOOTH_RED_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.RED_SANDSTONE, true);
         button(BVBlocks.SMOOTH_RED_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.CUT_RED_SANDSTONE, true);
+        button(Blocks.STONE_BUTTON, Blocks.CRACKED_STONE_BRICKS, true);
 
         family(BVBlocks.QUARTZ_BRICKS.toVanilla())
                 .generateStonecuttingConversions(BlockFamilies.QUARTZ)
@@ -96,18 +97,22 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
 
         WoodTypeCollection.zipCommonApply(BVBlocks.LOG, BVBlocks.WOOD, (_, log, wood) -> {
             wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
+            button(wood.pick(BlockFamily.Variant.BUTTON), log.baseBlock(), false);
         });
 
         WoodTypeCollection.zipCommonApply(BVBlocks.STRIPPED_LOG, BVBlocks.STRIPPED_WOOD, (_, log, wood) -> {
             wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
+            button(wood.pick(BlockFamily.Variant.BUTTON), log.baseBlock(), false);
         });
 
         WoodTypeCollection.zipCommonApply(BVBlocks.STEM, BVBlocks.HYPHAE, (_, log, wood) -> {
             wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
+            button(wood.pick(BlockFamily.Variant.BUTTON), log.baseBlock(), false);
         });
 
         WoodTypeCollection.zipCommonApply(BVBlocks.STRIPPED_STEM, BVBlocks.STRIPPED_HYPHAE, (_, log, wood) -> {
             wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
+            button(wood.pick(BlockFamily.Variant.BUTTON), log.baseBlock(), false);
         });
 
         family(BVBlocks.SMOOTH_BASALT.toVanilla())

@@ -57,6 +57,11 @@ public final class BVBlocks {
                 REGISTER.addAlias(BlockVariants.locate(key.getPath()), key);
             }
         }
+
+        // TODO: remove in 27.4
+        REGISTER.addAlias(BlockVariants.locate("amethyst_block_stairs"), BlockVariants.locate("amethyst_stairs"));
+        REGISTER.addAlias(BlockVariants.locate("amethyst_block_slab"), BlockVariants.locate("amethyst_slab"));
+        REGISTER.addAlias(BlockVariants.locate("amethyst_block_wall"), BlockVariants.locate("amethyst_wall"));
     }
 
 
@@ -160,6 +165,7 @@ public final class BVBlocks {
             .with(STAIRS)
             .with(SLAB)
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
@@ -167,9 +173,11 @@ public final class BVBlocks {
     );
 
     public static final DeferredBlockFamily AMETHYST_BLOCK = FAMILIES.createForExisting(Blocks.AMETHYST_BLOCK, family -> family
+            .nameStem("amethyst")
             .with(STAIRS)
             .with(SLAB)
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .tag(BlockTags.CRYSTAL_SOUND_BLOCKS)
@@ -239,6 +247,7 @@ public final class BVBlocks {
                     .with(WALL.item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(FENCE.item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(fenceGate(type).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+                    .with(woodenButton(WoodTypeCollection.VANILLA_BLOCK_SET_TYPES.pick(type).orElseThrow()).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL)))
                     .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
                     .dontGenerateModel()
                     .preferredTagMaterial(TagMaterial.WOODEN)
@@ -254,6 +263,7 @@ public final class BVBlocks {
                     .with(WALL.modifyProperties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(FENCE.modifyProperties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(fenceGate(type).modifyProperties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+                    .with(woodenButton(WoodTypeCollection.VANILLA_BLOCK_SET_TYPES.pick(type).orElseThrow()).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL)))
                     .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
                     .dontGenerateModel()
                     .preferredTagMaterial(TagMaterial.WOODEN)
@@ -268,6 +278,7 @@ public final class BVBlocks {
                     .with(WALL)
                     .with(FENCE)
                     .with(fenceGate(type))
+                    .with(woodenButton(WoodTypeCollection.VANILLA_BLOCK_SET_TYPES.pick(type).orElseThrow()))
                     .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
                     .dontGenerateModel()
                     .preferredTagMaterial(TagMaterial.WOODEN)
@@ -282,6 +293,7 @@ public final class BVBlocks {
                     .with(WALL)
                     .with(FENCE)
                     .with(fenceGate(type))
+                    .with(woodenButton(WoodTypeCollection.VANILLA_BLOCK_SET_TYPES.pick(type).orElseThrow()))
                     .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
                     .dontGenerateModel()
                     .preferredTagMaterial(TagMaterial.WOODEN)
@@ -295,6 +307,7 @@ public final class BVBlocks {
             .with(WALL.modifyProperties((base, properties) -> properties.mapColor(MapColor.PLANT)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
             .with(FENCE.modifyProperties((base, properties) -> fenceGateProperties(base).mapColor(MapColor.PLANT)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
             .with(fenceGate(WoodType.BAMBOO).modifyProperties((base, properties) -> fenceGateProperties(base).mapColor(MapColor.PLANT)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+            .with(woodenButton(BlockSetType.BAMBOO).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL)))
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .dontGenerateModel() // generated manually using the log texture mapping
             .preferredTagMaterial(TagMaterial.WOODEN)
@@ -306,6 +319,7 @@ public final class BVBlocks {
             .with(WALL.modifyProperties((base, properties) -> properties.mapColor(MapColor.COLOR_YELLOW)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
             .with(FENCE.modifyProperties((base, properties) -> properties.mapColor(MapColor.COLOR_YELLOW)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
             .with(fenceGate(WoodType.BAMBOO).modifyProperties((base, properties) -> fenceGateProperties(base).mapColor(MapColor.COLOR_YELLOW).forceSolidOn()).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+            .with(woodenButton(BlockSetType.BAMBOO).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL)))
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .dontGenerateModel() // generated manually using the log texture mapping
             .preferredTagMaterial(TagMaterial.WOODEN)

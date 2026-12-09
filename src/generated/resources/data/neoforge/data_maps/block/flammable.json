@@ -8,6 +8,10 @@
       "burn_odds": 5,
       "ignite_odds": 5
     },
+    "block_variants:acacia_wood_button": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
     "block_variants:acacia_wood_fence": {
       "burn_odds": 5,
       "ignite_odds": 5
@@ -25,6 +29,10 @@
       "ignite_odds": 5
     },
     "block_variants:acacia_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "block_variants:bamboo_block_button": {
       "burn_odds": 5,
       "ignite_odds": 5
     },
@@ -53,6 +61,10 @@
       "ignite_odds": 5
     },
     "block_variants:birch_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "block_variants:birch_wood_button": {
       "burn_odds": 5,
       "ignite_odds": 5
     },
@@ -96,6 +108,10 @@
       "burn_odds": 5,
       "ignite_odds": 5
     },
+    "block_variants:cherry_wood_button": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
     "block_variants:cherry_wood_fence": {
       "burn_odds": 5,
       "ignite_odds": 5
@@ -125,6 +141,10 @@
       "ignite_odds": 5
     },
     "block_variants:dark_oak_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "block_variants:dark_oak_wood_button": {
       "burn_odds": 5,
       "ignite_odds": 5
     },
@@ -161,6 +181,10 @@
       "ignite_odds": 5
     },
     "block_variants:jungle_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "block_variants:jungle_wood_button": {
       "burn_odds": 5,
       "ignite_odds": 5
     },
@@ -208,6 +232,10 @@
       "burn_odds": 5,
       "ignite_odds": 5
     },
+    "block_variants:mangrove_wood_button": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
     "block_variants:mangrove_wood_fence": {
       "burn_odds": 5,
       "ignite_odds": 5
@@ -233,6 +261,10 @@
       "ignite_odds": 5
     },
     "block_variants:oak_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "block_variants:oak_wood_button": {
       "burn_odds": 5,
       "ignite_odds": 5
     },
@@ -268,6 +300,10 @@
       "burn_odds": 5,
       "ignite_odds": 5
     },
+    "block_variants:pale_oak_wood_button": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
     "block_variants:pale_oak_wood_fence": {
       "burn_odds": 5,
       "ignite_odds": 5
@@ -297,6 +333,10 @@
       "ignite_odds": 5
     },
     "block_variants:poplar_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "block_variants:poplar_wood_button": {
       "burn_odds": 5,
       "ignite_odds": 5
     },
@@ -336,6 +376,10 @@
       "burn_odds": 5,
       "ignite_odds": 5
     },
+    "block_variants:spruce_wood_button": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
     "block_variants:spruce_wood_fence": {
       "burn_odds": 5,
       "ignite_odds": 5
@@ -364,6 +408,10 @@
       "burn_odds": 5,
       "ignite_odds": 5
     },
+    "block_variants:stripped_acacia_wood_button": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
     "block_variants:stripped_acacia_wood_fence": {
       "burn_odds": 5,
       "ignite_odds": 5
@@ -381,6 +429,10 @@
       "ignite_odds": 5
     },
     "block_variants:stripped_acacia_wood_wall": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "block_variants:stripped_bamboo_block_button": {
       "burn_odds": 5,
       "ignite_odds": 5
     },
@@ -412,6 +464,10 @@
       "burn_odds": 5,
       "ignite_odds": 5
     },
+    "block_variants:stripped_birch_wood_button": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
     "block_variants:stripped_birch_wood_fence": {
       "burn_odds": 5,
       "ignite_odds": 5
@@ -437,6 +493,10 @@
       "ignite_odds": 5
     },
     "block_variants:stripped_cherry_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "block_variants:stripped_cherry_wood_button": {
       "burn_odds": 5,
       "ignite_odds": 5
     },
@@ -468,6 +528,10 @@
       "burn_odds": 5,
       "ignite_odds": 5
     },
+    "block_variants:stripped_dark_oak_wood_button": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
     "block_variants:stripped_dark_oak_wood_fence": {
       "burn_odds": 5,
       "ignite_odds": 5
@@ -493,6 +557,10 @@
       "ignite_odds": 5
     },
     "block_variants:stripped_jungle_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "block_variants:stripped_jungle_wood_button": {
       "burn_odds": 5,
       "ignite_odds": 5
     },
@@ -524,6 +592,10 @@
       "burn_odds": 5,
       "ignite_odds": 5
     },
+    "block_variants:stripped_mangrove_wood_button": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
     "block_variants:stripped_mangrove_wood_fence": {
       "burn_odds": 5,
       "ignite_odds": 5
@@ -549,6 +621,10 @@
       "ignite_odds": 5
     },
     "block_variants:stripped_oak_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "block_variants:stripped_oak_wood_button": {
       "burn_odds": 5,
       "ignite_odds": 5
     },
@@ -580,6 +656,10 @@
       "burn_odds": 5,
       "ignite_odds": 5
     },
+    "block_variants:stripped_pale_oak_wood_button": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
     "block_variants:stripped_pale_oak_wood_fence": {
       "burn_odds": 5,
       "ignite_odds": 5
@@ -608,6 +688,10 @@
       "burn_odds": 5,
       "ignite_odds": 5
     },
+    "block_variants:stripped_poplar_wood_button": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
     "block_variants:stripped_poplar_wood_fence": {
       "burn_odds": 5,
       "ignite_odds": 5
@@ -633,6 +717,10 @@
       "ignite_odds": 5
     },
     "block_variants:stripped_spruce_log_stairs": {
+      "burn_odds": 5,
+      "ignite_odds": 5
+    },
+    "block_variants:stripped_spruce_wood_button": {
       "burn_odds": 5,
       "ignite_odds": 5
     },

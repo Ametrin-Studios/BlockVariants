@@ -32,5 +32,10 @@ public final class BVItems {
         REGISTER.addAlias(BlockVariants.locate("tuff_stairs"), DataProviderExtensions.getItemKey(Items.TUFF_STAIRS));
         REGISTER.addAlias(BlockVariants.locate("tuff_slab"), DataProviderExtensions.getItemKey(Items.TUFF_SLAB));
         REGISTER.addAlias(BlockVariants.locate("tuff_wall"), DataProviderExtensions.getItemKey(Items.TUFF_WALL));
+
+        // TODO: remove in 27.4
+        REGISTER.addAlias(BlockVariants.locate("amethyst_block_stairs"), BlockVariants.locate("amethyst_stairs"));
+        REGISTER.addAlias(BlockVariants.locate("amethyst_block_slab"), BlockVariants.locate("amethyst_slab"));
+        REGISTER.addAlias(BlockVariants.locate("amethyst_block_wall"), BlockVariants.locate("amethyst_wall"));
     }
 }

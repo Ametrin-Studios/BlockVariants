@@ -1,7 +1,7 @@
 {
   "values": [
     "block_variants:dripstone_block_slab",
-    "block_variants:amethyst_block_slab",
+    "block_variants:amethyst_slab",
     "block_variants:cracked_stone_brick_slab",
     "block_variants:deepslate_slab",
     "block_variants:cracked_deepslate_brick_slab",

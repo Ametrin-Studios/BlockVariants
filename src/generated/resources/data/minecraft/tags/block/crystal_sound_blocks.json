@@ -1,7 +1,8 @@
 {
   "values": [
-    "block_variants:amethyst_block_slab",
-    "block_variants:amethyst_block_stairs",
-    "block_variants:amethyst_block_wall"
+    "block_variants:amethyst_button",
+    "block_variants:amethyst_slab",
+    "block_variants:amethyst_stairs",
+    "block_variants:amethyst_wall"
   ]
 }
