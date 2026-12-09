@@ -177,7 +177,7 @@ public final class BVBlocks {
             .with(STAIRS)
             .with(SLAB)
             .with(WALL)
-            .with(stoneButton(BlockSetType.STONE))
+            .with(stoneButton(BVBlockSetTypes.AMETHYST))
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
             .tag(BlockTags.CRYSTAL_SOUND_BLOCKS)
@@ -545,6 +545,7 @@ public final class BVBlocks {
             .with(STAIRS)
             .with(SLAB)
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
@@ -555,6 +556,7 @@ public final class BVBlocks {
     public static final DeferredBlockFamily PURPUR = BVBlocks.FAMILIES.createForExisting(Blocks.PURPUR_BLOCK, family -> family
             .nameStem("purpur")
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)

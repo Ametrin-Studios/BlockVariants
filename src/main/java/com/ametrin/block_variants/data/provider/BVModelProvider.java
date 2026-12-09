@@ -58,8 +58,6 @@ public final class BVModelProvider extends ExtendedModelProvider {
 
         ColorCollection.zipApply(Blocks.WOOL, BVColoredBlocks.WOOL_WALL, (base, wall) -> blockModels.familyWithExistingFullBlock(base).wall(wall.get()));
 
-        ColorCollection.zipApply(Blocks.CONCRETE, BVColoredBlocks.CONCRETE_WALL, (base, wall) -> blockModels.familyWithExistingFullBlock(base).wall(wall.get()));
-
         createBarsAndItem(blockModels, BVBlocks.GOLD_BARS.get());
         createChain(blockModels, BVBlocks.GOLD_CHAIN.get());
         blockModels.createTrivialBlock(BVBlocks.GOLD_GRATE.get(), TexturedModel.CUBE);

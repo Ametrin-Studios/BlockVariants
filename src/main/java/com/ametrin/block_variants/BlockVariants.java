@@ -76,6 +76,7 @@ public final class BlockVariants {
             event.insertAfter(Items.SMOOTH_QUARTZ_SLAB.getDefaultInstance(), BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.WALL).toStack(), BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.PURPUR_SLAB.getDefaultInstance(), BVBlocks.PURPUR.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVBlocks.PURPUR.pick(BlockFamily.Variant.WALL).toStack(), BVBlocks.PURPUR.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
             event.insertAfter(Items.GOLD_BLOCK.getDefaultInstance(), BVBlocks.GOLD_GRATE.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(BVBlocks.GOLD_GRATE.toStack(), BVBlocks.GOLD_BARS.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
@@ -86,7 +87,8 @@ public final class BlockVariants {
             var lastColor = BVColoredBlocks.GAMEPLAY_COLOR_ORDER.getLast();
             BVColoredBlocks.GAMEPLAY_COLOR_ORDER.reversed().forEach(color -> {
                 event.insertAfter(Items.WOOL_SLAB.pick(lastColor).getDefaultInstance(), BVColoredBlocks.WOOL_WALL.pick(color).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-                event.insertAfter(Items.CONCRETE_SLAB.pick(lastColor).getDefaultInstance(), BVColoredBlocks.CONCRETE_WALL.pick(color).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                event.insertAfter(Items.CONCRETE_SLAB.pick(lastColor).getDefaultInstance(), BVColoredBlocks.CONCRETE.pick(color).pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                event.insertAfter(BVColoredBlocks.CONCRETE.pick(lastColor).pick(BlockFamily.Variant.WALL).toStack(), BVColoredBlocks.CONCRETE.pick(color).pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
                 event.insertAfter(Items.DYED_TERRACOTTA.pick(lastColor).getDefaultInstance(), BVColoredBlocks.DYED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.STAIRS).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
                 event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.STAIRS).toStack(), BVColoredBlocks.DYED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.SLAB).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);

@@ -1,14 +1,12 @@
 package com.ametrin.block_variants.data.provider;
 
 import com.ametrin.block_variants.BlockVariants;
-import com.ametrin.block_variants.registry.BVBlockItemIds;
 import com.ametrin.block_variants.registry.BVBlocks;
 import com.ametrin.block_variants.registry.BVTags;
 import com.ametrinstudios.ametrin.data.provider.ExtendedBlockTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.BlockItemTagsProvider;
-import net.minecraft.references.BlockItemId;
 import net.minecraft.tags.BlockTags;
 
 import java.util.concurrent.CompletableFuture;
@@ -36,12 +34,6 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
         {
             tag(BlockTags.MINEABLE_WITH_PICKAXE)
                     .add(BVBlocks.GOLD_GRATE.key())
-                    .addAll(BVBlockItemIds.DYED_TERRACOTTA_STAIRS.asList().stream().map(BlockItemId::block))
-                    .addAll(BVBlockItemIds.DYED_TERRACOTTA_SLAB.asList().stream().map(BlockItemId::block))
-                    .addAll(BVBlockItemIds.DYED_TERRACOTTA_WALL.asList().stream().map(BlockItemId::block))
-                    .addAll(BVBlockItemIds.GLAZED_TERRACOTTA_STAIRS.asList().stream().map(BlockItemId::block))
-                    .addAll(BVBlockItemIds.GLAZED_TERRACOTTA_SLAB.asList().stream().map(BlockItemId::block))
-                    .addAll(BVBlockItemIds.GLAZED_TERRACOTTA_WALL.asList().stream().map(BlockItemId::block))
                     // minecraft:walls seems to be part of mineable with pickaxe
                     .remove(BVTags.Blocks.WOOL_WALLS);
         } // needs Pickaxe

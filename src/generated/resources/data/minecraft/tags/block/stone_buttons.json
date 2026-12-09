@@ -14,6 +14,7 @@
     "block_variants:red_nether_brick_button",
     "block_variants:mud_bricks_button",
     "block_variants:netherrack_button",
-    "block_variants:smooth_basalt_button"
+    "block_variants:smooth_basalt_button",
+    "block_variants:end_stone_button"
   ]
 }

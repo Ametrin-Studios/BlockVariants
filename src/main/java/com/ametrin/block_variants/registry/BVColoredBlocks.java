@@ -46,8 +46,13 @@ public final class BVColoredBlocks {
             Blocks.WOOL, BVBlockItemIds.WOOL_WALL, (base, id) -> register(id.block().identifier().getPath(), WallBlock::new, base, BlockRegisterHelper::wallProperties, p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOL))
     );
 
-    public static final ColorCollection<DeferredBlock<WallBlock>> CONCRETE_WALL = ColorCollection.zipMap(
-            Blocks.CONCRETE, BVBlockItemIds.CONCRETE_WALL, (base, id) -> register(id.block().identifier().getPath(), WallBlock::new, base, BlockRegisterHelper::wallProperties, UnaryOperator.identity())
+    public static final ColorCollection<DeferredBlockFamily> CONCRETE = Blocks.CONCRETE.map(base ->
+            BVBlocks.FAMILIES.createForExisting(base, family -> family
+                    .with(WALL)
+                    .with(stoneButton(BlockSetType.STONE))
+                    // manually placed in the creative mode tab
+                    .generateStonecutterRecipe()
+            )
     );
 
     public static final DeferredBlockFamily TERRACOTTA = BVBlocks.FAMILIES.createForExisting(Blocks.TERRACOTTA, family -> family
