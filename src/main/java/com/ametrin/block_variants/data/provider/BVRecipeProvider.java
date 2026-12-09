@@ -65,11 +65,15 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
                 .generateSmeltingConversions(BlockFamilies.RED_SANDSTONE)
         ;
 
+        stonecutting(RecipeCategory.REDSTONE, Blocks.STONE_BUTTON, Blocks.STONE, 1);
+        button(Blocks.STONE_BUTTON, Blocks.CRACKED_STONE_BRICKS, true);
         button(BVBlocks.SMOOTH_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.SANDSTONE, true);
         button(BVBlocks.SMOOTH_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.CUT_SANDSTONE, true);
         button(BVBlocks.SMOOTH_RED_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.RED_SANDSTONE, true);
         button(BVBlocks.SMOOTH_RED_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.CUT_RED_SANDSTONE, true);
-        button(Blocks.STONE_BUTTON, Blocks.CRACKED_STONE_BRICKS, true);
+        button(BVBlocks.DEEPSLATE.pick(BlockFamily.Variant.BUTTON), Blocks.COBBLED_DEEPSLATE, true);
+        button(BVBlocks.DEEPSLATE_BRICKS.pick(BlockFamily.Variant.BUTTON), Blocks.CRACKED_DEEPSLATE_BRICKS, true);
+        button(BVBlocks.DEEPSLATE_TILES.pick(BlockFamily.Variant.BUTTON), Blocks.CRACKED_DEEPSLATE_TILES, true);
 
         family(BVBlocks.QUARTZ_BRICKS.toVanilla())
                 .generateStonecuttingConversions(BlockFamilies.QUARTZ)
@@ -119,7 +123,9 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
                 .generateSmeltingConversions(BVBlocks.BASALT.toVanilla())
         ;
 
-        netherFenceGate(BVBlocks.NETHER_BRICK.pick(BlockFamily.Variant.FENCE_GATE), Blocks.NETHER_BRICKS);
+        netherFenceGate(BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE), Blocks.NETHER_BRICKS);
+        button(BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.BUTTON), Blocks.NETHER_BRICKS);
+        button(BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.BUTTON), Blocks.CRACKED_NETHER_BRICKS);
         family(BVBlocks.CRACKED_NETHER_BRICKS.toVanilla())
                 .generateIgnoring(Set.of(BlockFamily.Variant.FENCE, BlockFamily.Variant.FENCE_GATE))
         ;

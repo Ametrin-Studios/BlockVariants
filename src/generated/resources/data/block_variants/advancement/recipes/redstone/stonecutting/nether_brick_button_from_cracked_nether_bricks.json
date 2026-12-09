@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_red_nether_bricks": {
+    "has_cracked_nether_bricks": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:red_nether_bricks"
+            "items": "minecraft:cracked_nether_bricks"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "block_variants:stonecutting/red_nether_brick_fence_gate"
+        "recipes": "block_variants:stonecutting/nether_brick_button_from_cracked_nether_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_red_nether_bricks"
+      "has_cracked_nether_bricks"
     ]
   ],
   "rewards": {
     "recipes": [
-      "block_variants:stonecutting/red_nether_brick_fence_gate"
+      "block_variants:stonecutting/nether_brick_button_from_cracked_nether_bricks"
     ]
   }
 }

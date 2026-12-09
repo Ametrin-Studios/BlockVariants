@@ -6,6 +6,11 @@
     "block_variants:polished_andesite_button",
     "block_variants:smooth_sandstone_button",
     "block_variants:smooth_red_sandstone_button",
-    "block_variants:dripstone_block_button"
+    "block_variants:dripstone_block_button",
+    "block_variants:deepslate_button",
+    "block_variants:deepslate_brick_button",
+    "block_variants:deepslate_tile_button",
+    "block_variants:nether_brick_button",
+    "block_variants:red_nether_brick_button"
   ]
 }

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_cracked_nether_bricks": {
+    "has_cracked_deepslate_tiles": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:cracked_nether_bricks"
+            "items": "minecraft:cracked_deepslate_tiles"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "block_variants:stonecutting/cracked_nether_brick_fence_gate"
+        "recipes": "block_variants:deepslate_tile_button_from_cracked_deepslate_tiles"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_cracked_nether_bricks"
+      "has_cracked_deepslate_tiles"
     ]
   ],
   "rewards": {
     "recipes": [
-      "block_variants:stonecutting/cracked_nether_brick_fence_gate"
+      "block_variants:deepslate_tile_button_from_cracked_deepslate_tiles"
     ]
   }
 }

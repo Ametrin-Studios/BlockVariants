@@ -330,10 +330,18 @@ public final class BVBlocks {
             .with(STAIRS)
             .with(SLAB)
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+    );
+    public static final DeferredBlockFamily DEEPSLATE_BRICKS = FAMILIES.createForExisting(Blocks.DEEPSLATE_BRICKS, family -> family
+            .nameStem("deepslate_brick")
+            .with(stoneButton(BlockSetType.STONE))
+            // manually placed in the creative mode tab
+            .generateStonecutterRecipe()
+            .preferredTagMaterial(TagMaterial.STONE)
     );
     public static final DeferredBlockFamily CRACKED_DEEPSLATE_BRICKS = FAMILIES.createForExisting(Blocks.CRACKED_DEEPSLATE_BRICKS, family -> family
             .nameStem("cracked_deepslate_brick")
@@ -344,6 +352,13 @@ public final class BVBlocks {
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+    );
+    public static final DeferredBlockFamily DEEPSLATE_TILES = FAMILIES.createForExisting(Blocks.DEEPSLATE_TILES, family -> family
+            .nameStem("deepslate_tile")
+            .with(stoneButton(BlockSetType.STONE))
+            // manually placed in the creative mode tab
+            .generateStonecutterRecipe()
+            .preferredTagMaterial(TagMaterial.STONE)
     );
     public static final DeferredBlockFamily CRACKED_DEEPSLATE_TILES = FAMILIES.createForExisting(Blocks.CRACKED_DEEPSLATE_TILES, family -> family
             .nameStem("cracked_deepslate_tile")
@@ -356,10 +371,11 @@ public final class BVBlocks {
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
-    public static final DeferredBlockFamily NETHER_BRICK = FAMILIES.createForExisting(Blocks.NETHER_BRICKS, family -> family
+    public static final DeferredBlockFamily NETHER_BRICKS = FAMILIES.createForExisting(Blocks.NETHER_BRICKS, family -> family
             .nameStem("nether_brick")
             .with(fenceGate(BVFakeWoodTypes.NETHER_BRICKS))
-            .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
+            .with(stoneButton(BVBlockSetTypes.NETHER_BRICKS))
+            // manually placed in the creative mode tab
             .dontGenerateCraftingRecipe() // dont use stick as material
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.NETHER_BRICKS)
@@ -384,7 +400,8 @@ public final class BVBlocks {
             .nameStem("red_nether_brick")
             .with(FENCE)
             .with(fenceGate(BVFakeWoodTypes.NETHER_BRICKS))
-            .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
+            .with(stoneButton(BVBlockSetTypes.NETHER_BRICKS))
+            // manually placed in the creative mode tab
             .dontGenerateCraftingRecipe() // dont use stick as material
             .preferredTagMaterial(TagMaterial.NETHER_BRICKS)
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)

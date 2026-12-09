@@ -2,6 +2,6 @@
   "type": "minecraft:stonecutting",
   "ingredient": "minecraft:nether_bricks",
   "result": {
-    "id": "block_variants:nether_brick_fence_gate"
+    "id": "block_variants:nether_brick_button"
   }
 }

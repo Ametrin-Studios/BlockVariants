@@ -1,6 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:cracked_stone_bricks",
+  "ingredient": "minecraft:stone",
   "result": {
     "id": "minecraft:stone_button"
   }
