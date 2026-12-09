@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
@@ -53,6 +54,7 @@ public final class BVColoredBlocks {
             .with(STAIRS)
             .with(SLAB)
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
@@ -63,6 +65,7 @@ public final class BVColoredBlocks {
                     .with(STAIRS)
                     .with(SLAB)
                     .with(WALL)
+                    .with(stoneButton(BlockSetType.STONE))
                     // manually placed in the creative mode tab
                     .generateStonecutterRecipe()
                     .tag(BlockTags.MINEABLE_WITH_PICKAXE)
@@ -74,6 +77,7 @@ public final class BVColoredBlocks {
                     .with(STAIRS)
                     .with(HORIZONTAL_ROTATED_SLAB)
                     .with(WALL)
+                    .with(stoneButton(BlockSetType.STONE))
                     // manually placed in the creative mode tab
                     .generateStonecutterRecipe()
                     .tag(BlockTags.MINEABLE_WITH_PICKAXE)

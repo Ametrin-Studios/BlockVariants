@@ -90,15 +90,18 @@ public final class BlockVariants {
                 event.insertAfter(Items.DYED_TERRACOTTA.pick(lastColor).getDefaultInstance(), BVColoredBlocks.DYED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.STAIRS).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
                 event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.STAIRS).toStack(), BVColoredBlocks.DYED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.SLAB).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
                 event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.SLAB).toStack(), BVColoredBlocks.DYED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.WALL).toStack(), BVColoredBlocks.DYED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
                 event.insertAfter(Items.GLAZED_TERRACOTTA.pick(lastColor).getDefaultInstance(), BVColoredBlocks.GLAZED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.STAIRS).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
                 event.insertAfter(BVColoredBlocks.GLAZED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.STAIRS).toStack(), BVColoredBlocks.GLAZED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.SLAB).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
                 event.insertAfter(BVColoredBlocks.GLAZED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.SLAB).toStack(), BVColoredBlocks.GLAZED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                event.insertAfter(BVColoredBlocks.GLAZED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.WALL).toStack(), BVColoredBlocks.GLAZED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             });
 
             event.insertAfter(Items.DYED_TERRACOTTA.pick(lastColor).getDefaultInstance(), BVColoredBlocks.TERRACOTTA.pick(BlockFamily.Variant.STAIRS).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.STAIRS).toStack(), BVColoredBlocks.TERRACOTTA.pick(BlockFamily.Variant.SLAB).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.SLAB).toStack(), BVColoredBlocks.TERRACOTTA.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.WALL).toStack(), BVColoredBlocks.TERRACOTTA.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         }
 
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
