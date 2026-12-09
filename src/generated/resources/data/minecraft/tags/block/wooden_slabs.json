@@ -1,7 +1,5 @@
 {
   "values": [
-    "block_variants:bamboo_block_slab",
-    "block_variants:stripped_bamboo_block_slab",
     "block_variants:oak_log_slab",
     "block_variants:spruce_log_slab",
     "block_variants:birch_log_slab",
@@ -49,6 +47,8 @@
     "block_variants:crimson_hyphae_slab",
     "block_variants:warped_hyphae_slab",
     "block_variants:stripped_crimson_hyphae_slab",
-    "block_variants:stripped_warped_hyphae_slab"
+    "block_variants:stripped_warped_hyphae_slab",
+    "block_variants:bamboo_block_slab",
+    "block_variants:stripped_bamboo_block_slab"
   ]
 }

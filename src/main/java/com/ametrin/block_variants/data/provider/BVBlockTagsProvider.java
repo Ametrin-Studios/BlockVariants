@@ -30,6 +30,8 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
 
         new BVBlockItemTagsProvider(tags -> BlockItemTagsProvider.wrapForBlocks(tag(tags.block()))).run();
 
+        tagEnabledBlockFamilies(BVBuildingBlocks.FAMILIES.values());
+
         {
             tag(BlockTags.MINEABLE_WITH_PICKAXE)
                     .add(
@@ -57,10 +59,6 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
                             BVColoredBlocks.TERRACOTTA_WALL.key(),
 
                             BVBuildingBlocks.NETHER_BRICK_FENCE_GATE.key(),
-                            BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE.key(),
-                            BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE_GATE.key(),
-                            BVBuildingBlocks.RED_NETHER_BRICK_FENCE.key(),
-                            BVBuildingBlocks.RED_NETHER_BRICK_FENCE_GATE.key(),
 
                             BVOtherBlocks.GOLD_GRATE.key()
                     )
@@ -82,6 +80,7 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
                     .addAll(BVBuildingBlocks.CRACKED_DEEPSLATE_BRICKS.set().variants().values().stream().map(DeferredBlock::key))
                     .addAll(BVBuildingBlocks.CRACKED_DEEPSLATE_TILES.set().variants().values().stream().map(DeferredBlock::key))
                     .addAll(BVBuildingBlocks.CRACKED_NETHER_BRICKS.set().variants().values().stream().map(DeferredBlock::key))
+                    .addAll(BVBuildingBlocks.RED_NETHER_BRICKS.set().variants().values().stream().map(DeferredBlock::key))
                     .addAll(BVBuildingBlocks.OBSIDIAN.set().variants().values().stream().map(DeferredBlock::key))
                     .addAll(BVBuildingBlocks.CRYING_OBSIDIAN.set().variants().values().stream().map(DeferredBlock::key))
                     .addAll(BVBuildingBlocks.PACKED_MUD.set().variants().values().stream().map(DeferredBlock::key))

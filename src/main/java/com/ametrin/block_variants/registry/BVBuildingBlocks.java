@@ -5,12 +5,12 @@ import com.ametrinstudios.ametrin.data.DataProviderExtensions;
 import com.ametrinstudios.ametrin.data.family.BlockFamilyContainer;
 import com.ametrinstudios.ametrin.data.family.DeferredBlockFamily;
 import com.ametrinstudios.ametrin.data.family.FamilyPart;
+import com.ametrinstudios.ametrin.data.family.TagMaterial;
 import com.ametrinstudios.ametrin.util.WoodTypeCollection;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FenceBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,7 +30,6 @@ import java.util.stream.Stream;
 
 import static com.ametrinstudios.ametrin.data.family.FamilyPart.*;
 import static com.ametrinstudios.ametrin.world.block.helper.BlockRegisterHelper.fenceGateProperties;
-import static com.ametrinstudios.ametrin.world.block.helper.BlockRegisterHelper.fenceProperties;
 
 public final class BVBuildingBlocks {
 
@@ -129,6 +128,7 @@ public final class BVBuildingBlocks {
             FAMILIES.createForExisting(log, f -> f
                     .with(STAIRS.modifyProperties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(FamilyPart.SLAB.modifyProperties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS)))
+                    .preferredTagMaterial(TagMaterial.WOODEN)
                     .dontGenerateModel()
             )
     );
@@ -137,6 +137,7 @@ public final class BVBuildingBlocks {
             FAMILIES.createForExisting(log, f -> f
                     .with(STAIRS.modifyProperties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(FamilyPart.SLAB.modifyProperties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS)))
+                    .preferredTagMaterial(TagMaterial.WOODEN)
                     .dontGenerateModel()
             )
     );
@@ -145,6 +146,7 @@ public final class BVBuildingBlocks {
             FAMILIES.createForExisting(log, f -> f
                     .with(STAIRS)
                     .with(FamilyPart.SLAB)
+                    .preferredTagMaterial(TagMaterial.WOODEN)
                     .dontGenerateModel()
             )
     );
@@ -153,6 +155,7 @@ public final class BVBuildingBlocks {
             FAMILIES.createForExisting(log, f -> f
                     .with(STAIRS)
                     .with(FamilyPart.SLAB)
+                    .preferredTagMaterial(TagMaterial.WOODEN)
                     .dontGenerateModel()
             )
     );
@@ -164,6 +167,7 @@ public final class BVBuildingBlocks {
                     .with(WALL.item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(FENCE.item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(fenceGate(type).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+                    .preferredTagMaterial(TagMaterial.WOODEN)
                     .dontGenerateModel()
             )
     );
@@ -176,6 +180,7 @@ public final class BVBuildingBlocks {
                     .with(WALL.modifyProperties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(FENCE.modifyProperties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
                     .with(fenceGate(type).modifyProperties((base, properties) -> properties.mapColor(base.defaultMapColor())).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
+                    .preferredTagMaterial(TagMaterial.WOODEN)
                     .dontGenerateModel()
             )
     );
@@ -187,6 +192,7 @@ public final class BVBuildingBlocks {
                     .with(WALL)
                     .with(FENCE)
                     .with(fenceGate(type))
+                    .preferredTagMaterial(TagMaterial.WOODEN)
                     .dontGenerateModel()
             )
     );
@@ -198,6 +204,7 @@ public final class BVBuildingBlocks {
                     .with(WALL)
                     .with(FENCE)
                     .with(fenceGate(type))
+                    .preferredTagMaterial(TagMaterial.WOODEN)
                     .dontGenerateModel()
             )
     );
@@ -208,7 +215,8 @@ public final class BVBuildingBlocks {
             .with(WALL.modifyProperties((base, properties) -> properties.mapColor(MapColor.PLANT)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
             .with(FENCE.modifyProperties((base, properties) -> fenceGateProperties(base).mapColor(MapColor.PLANT)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
             .with(fenceGate(WoodType.BAMBOO).modifyProperties((base, properties) -> fenceGateProperties(base).mapColor(MapColor.PLANT)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
-            .dontGenerateModel() // models are generated manually using the log texture mapping
+            .preferredTagMaterial(TagMaterial.WOODEN)
+            .dontGenerateModel() // generated manually using the log texture mapping
     );
     public static final DeferredBlockFamily STRIPPED_BAMBOO_BLOCK = FAMILIES.createForExisting(Blocks.STRIPPED_BAMBOO_BLOCK, family -> family
             .with(STAIRS.modifyProperties((base, properties) -> properties.mapColor(MapColor.COLOR_YELLOW)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
@@ -216,7 +224,8 @@ public final class BVBuildingBlocks {
             .with(WALL.modifyProperties((base, properties) -> properties.mapColor(MapColor.COLOR_YELLOW)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
             .with(FENCE.modifyProperties((base, properties) -> properties.mapColor(MapColor.COLOR_YELLOW)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
             .with(fenceGate(WoodType.BAMBOO).modifyProperties((base, properties) -> fenceGateProperties(base).mapColor(MapColor.COLOR_YELLOW).forceSolidOn()).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
-            .dontGenerateModel() // models are generated manually using the log texture mapping
+            .preferredTagMaterial(TagMaterial.WOODEN)
+            .dontGenerateModel() // generated manually using the log texture mapping
     );
 
     public static final DeferredBlockFamily CALCITE = FAMILIES.createForExisting(Blocks.CALCITE, family -> family
@@ -247,25 +256,24 @@ public final class BVBuildingBlocks {
             .generateStonecutterRecipe()
     );
 
-    public static final DeferredBlock<FenceGateBlock> NETHER_BRICK_FENCE_GATE = register("nether_brick_fence_gate", prop -> new FenceGateBlock(WoodType.CRIMSON, prop), () -> fenceGateProperties(Blocks.NETHER_BRICK_FENCE).forceSolidOn()); // TODO: fix wood type
+    public static final DeferredBlock<FenceGateBlock> NETHER_BRICK_FENCE_GATE = register("nether_brick_fence_gate", prop -> new FenceGateBlock(BVFakeWoodTypes.NETHER_BRICKS, prop), () -> fenceGateProperties(Blocks.NETHER_BRICK_FENCE).forceSolidOn());
 
     public static final DeferredBlockFamily CRACKED_NETHER_BRICKS = FAMILIES.createForExisting(Blocks.CRACKED_NETHER_BRICKS, family -> family
             .nameStem("cracked_nether_brick")
             .with(STAIRS)
             .with(SLAB)
             .with(WALL)
+            .with(FENCE)
+            .with(fenceGate(BVFakeWoodTypes.NETHER_BRICKS))
+            .dontGenerateCraftingRecipe() // dont use stick as material
             .generateStonecutterRecipe()
-            .dontGenerateModel() // models are generated manually in BVModelProvider to also add the fence and fence gate
     );
-    public static final DeferredBlock<FenceBlock> CRACKED_NETHER_BRICK_FENCE = register("cracked_nether_brick_fence", FenceBlock::new, () -> fenceProperties(Blocks.CRACKED_NETHER_BRICKS));
-    public static final DeferredBlock<FenceGateBlock> CRACKED_NETHER_BRICK_FENCE_GATE = register("cracked_nether_brick_fence_gate", prop -> new FenceGateBlock(WoodType.OAK, prop), () -> fenceGateProperties(Blocks.CRACKED_NETHER_BRICKS));
 
-    public static final DeferredBlock<FenceBlock> RED_NETHER_BRICK_FENCE = register("red_nether_brick_fence", FenceBlock::new, () -> fenceProperties(Blocks.RED_NETHER_BRICKS));
-    public static final DeferredBlock<FenceGateBlock> RED_NETHER_BRICK_FENCE_GATE = register("red_nether_brick_fence_gate", prop -> new FenceGateBlock(WoodType.OAK, prop), () -> fenceGateProperties(Blocks.RED_NETHER_BRICKS));
     public static final DeferredBlockFamily RED_NETHER_BRICKS = FAMILIES.createForExisting(Blocks.RED_NETHER_BRICKS, family -> family
-            .with(FamilyPart.existing(BlockFamily.Variant.FENCE, RED_NETHER_BRICK_FENCE))
-            .with(FamilyPart.existing(BlockFamily.Variant.FENCE_GATE, RED_NETHER_BRICK_FENCE_GATE))
-            .dontGenerateCraftingRecipe() // fence recipes are generated manually in BVRecipeProvider
+            .nameStem("red_nether_brick")
+            .with(FENCE)
+            .with(fenceGate(BVFakeWoodTypes.NETHER_BRICKS))
+            .dontGenerateCraftingRecipe() // dont use stick as material
     );
 
     public static final DeferredBlockFamily OBSIDIAN = FAMILIES.createForExisting(Blocks.OBSIDIAN, family -> family

@@ -26,8 +26,7 @@ public final class BVLanguageProvider extends ExtendedLanguageProvider {
         ;
 
         add(BVTags.Items.STONE_CRAFTING, "Stone Crafting Materials");
-        addHumanized(BVTags.Items.WOODEN_WALLS);
-        addHumanized(BVTags.Items.CONCRETE_WALLS);
-        addHumanized(BVTags.Items.WOOL_WALLS);
+        addHumanized(BVTags.BlockItems.CONCRETE_WALLS);
+        addHumanized(BVTags.BlockItems.WOOL_WALLS);
     }
 }

@@ -100,16 +100,18 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
             wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
         });
 
-
         family(BVBuildingBlocks.SMOOTH_BASALT.toVanilla())
                 .generateSmeltingConversions(BVBuildingBlocks.BASALT.toVanilla())
         ;
 
         netherFenceGate(BVBuildingBlocks.NETHER_BRICK_FENCE_GATE.get(), Blocks.NETHER_BRICKS);
-        netherFence(BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE.get(), Blocks.CRACKED_NETHER_BRICKS);
-        netherFenceGate(BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE_GATE.get(), Blocks.CRACKED_NETHER_BRICKS);
-        netherFence(BVBuildingBlocks.RED_NETHER_BRICK_FENCE.get(), Blocks.RED_NETHER_BRICKS);
-        netherFenceGate(BVBuildingBlocks.RED_NETHER_BRICK_FENCE_GATE.get(), Blocks.RED_NETHER_BRICKS);
+//        family(BVBuildingBlocks.CRACKED_NETHER_BRICKS.toVanilla())
+//                .generateIgnoring(Set.of(BlockFamily.Variant.FENCE, BlockFamily.Variant.FENCE_GATE))
+//        ;
+        netherFence(BVBuildingBlocks.CRACKED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE), Blocks.CRACKED_NETHER_BRICKS);
+        netherFenceGate(BVBuildingBlocks.CRACKED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE), Blocks.CRACKED_NETHER_BRICKS);
+        netherFence(BVBuildingBlocks.RED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE), Blocks.RED_NETHER_BRICKS);
+        netherFenceGate(BVBuildingBlocks.RED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE), Blocks.RED_NETHER_BRICKS);
 
         family(BVBlockFamilies.TERRACOTTA).generate();
         ColorCollection.VALUES.forEach(color -> {

@@ -1,7 +1,5 @@
 {
   "values": [
-    "block_variants:bamboo_block_stairs",
-    "block_variants:stripped_bamboo_block_stairs",
     "block_variants:oak_log_stairs",
     "block_variants:spruce_log_stairs",
     "block_variants:birch_log_stairs",
@@ -49,6 +47,8 @@
     "block_variants:crimson_hyphae_stairs",
     "block_variants:warped_hyphae_stairs",
     "block_variants:stripped_crimson_hyphae_stairs",
-    "block_variants:stripped_warped_hyphae_stairs"
+    "block_variants:stripped_warped_hyphae_stairs",
+    "block_variants:bamboo_block_stairs",
+    "block_variants:stripped_bamboo_block_stairs"
   ]
 }

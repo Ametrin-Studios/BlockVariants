@@ -390,8 +390,9 @@
   "block.block_variants.yellow_terracotta_stairs": "Yellow Terracotta Stairs",
   "block.block_variants.yellow_terracotta_wall": "Yellow Terracotta Wall",
   "block.block_variants.yellow_wool_wall": "Yellow Wool Wall",
+  "tag.block.block_variants.concrete.walls": "Concrete Walls",
+  "tag.block.block_variants.wool.walls": "Wool Walls",
   "tag.item.block_variants.concrete.walls": "Concrete Walls",
   "tag.item.block_variants.stone_crafting": "Stone Crafting Materials",
-  "tag.item.block_variants.wool.walls": "Wool Walls",
-  "tag.item.c.wooden_walls": "Wooden Walls"
+  "tag.item.block_variants.wool.walls": "Wool Walls"
 }

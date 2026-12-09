@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'net.neoforged.moddev' version '2.0.150'
     id 'idea'
 }
 
@@ -81,8 +81,8 @@ repositories {
 }
 
 dependencies {
-    implementation "com.ametrinstudios:ametrin-${minecraft_version}:${ametrin_version}"
-    interfaceInjectionData "com.ametrinstudios:ametrin-${minecraft_version}:${ametrin_version}"
+    implementation "com.ametrin:ametrin-${minecraft_version}:${ametrin_version}"
+    interfaceInjectionData "com.ametrin:ametrin-${minecraft_version}:${ametrin_version}"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
