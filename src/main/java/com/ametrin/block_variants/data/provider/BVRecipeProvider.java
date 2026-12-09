@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColorCollection;
 
 import javax.annotation.ParametersAreNonnullByDefault;
+import java.util.Set;
 
 public final class BVRecipeProvider extends ExtendedRecipeProvider {
     public BVRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
@@ -29,7 +30,7 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
     @Override
     @ParametersAreNonnullByDefault
     protected void buildRecipes() {
-        BVBuildingBlocks.FAMILIES.values().forEach(family -> family(family.toVanilla()).generate());
+        generateForEnabledFamilies(BVBuildingBlocks.FAMILIES.values());
 
         wall(BVOtherBlocks.POLISHED_GRANITE_WALL.get(), Blocks.POLISHED_GRANITE, Blocks.GRANITE, Blocks.GRANITE_WALL);
         wall(BVOtherBlocks.POLISHED_DIORITE_WALL.get(), Blocks.POLISHED_DIORITE, Blocks.DIORITE, Blocks.DIORITE_WALL);
@@ -60,7 +61,6 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         stonecutting(RecipeCategory.DECORATIONS, BVBuildingBlocks.QUARTZ_BRICKS.set().pick(BlockFamily.Variant.WALL), BVBuildingBlocks.QUARTZ_WALL, 1);
         smelting(RecipeCategory.BUILDING_BLOCKS, Blocks.SMOOTH_QUARTZ_STAIRS, Blocks.QUARTZ_STAIRS);
         smelting(RecipeCategory.BUILDING_BLOCKS, Blocks.SMOOTH_QUARTZ_SLAB, Blocks.QUARTZ_SLAB);
-//        wall(BVBuildingBlocks.SMOOTH_QUARTZ_WALL.get(), Blocks.SMOOTH_QUARTZ, true);
         smelting(RecipeCategory.DECORATIONS, BVBuildingBlocks.SMOOTH_QUARTZ_WALL, BVBuildingBlocks.QUARTZ_WALL);
         family(BVBuildingBlocks.CHISELED_QUARTZ_BLOCK.toVanilla())
                 .generateStonecuttingConversions(BlockFamilies.QUARTZ)
@@ -105,9 +105,9 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         ;
 
         netherFenceGate(BVBuildingBlocks.NETHER_BRICK_FENCE_GATE.get(), Blocks.NETHER_BRICKS);
-//        family(BVBuildingBlocks.CRACKED_NETHER_BRICKS.toVanilla())
-//                .generateIgnoring(Set.of(BlockFamily.Variant.FENCE, BlockFamily.Variant.FENCE_GATE))
-//        ;
+        family(BVBuildingBlocks.CRACKED_NETHER_BRICKS.toVanilla())
+                .generateIgnoring(Set.of(BlockFamily.Variant.FENCE, BlockFamily.Variant.FENCE_GATE))
+        ;
         netherFence(BVBuildingBlocks.CRACKED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE), Blocks.CRACKED_NETHER_BRICKS);
         netherFenceGate(BVBuildingBlocks.CRACKED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE), Blocks.CRACKED_NETHER_BRICKS);
         netherFence(BVBuildingBlocks.RED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE), Blocks.RED_NETHER_BRICKS);

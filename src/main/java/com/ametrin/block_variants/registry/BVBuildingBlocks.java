@@ -265,6 +265,7 @@ public final class BVBuildingBlocks {
             .with(WALL)
             .with(FENCE)
             .with(fenceGate(BVFakeWoodTypes.NETHER_BRICKS))
+            .preferredTagMaterial(TagMaterial.NETHER_BRICKS)
             .dontGenerateCraftingRecipe() // dont use stick as material
             .generateStonecutterRecipe()
     );
@@ -273,6 +274,7 @@ public final class BVBuildingBlocks {
             .nameStem("red_nether_brick")
             .with(FENCE)
             .with(fenceGate(BVFakeWoodTypes.NETHER_BRICKS))
+            .preferredTagMaterial(TagMaterial.NETHER_BRICKS)
             .dontGenerateCraftingRecipe() // dont use stick as material
     );
 

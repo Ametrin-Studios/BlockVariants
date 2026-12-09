@@ -1,3 +1,8 @@
+## 7.1.2
+- fix Deepslate Variant texture mapping
+- (26.4+) fix sounds of nether brick based fence gates
+- various tag fixes
+
 ## 7.1.1
 - dyeing recipe fixes
 - NeoForge compatibility
