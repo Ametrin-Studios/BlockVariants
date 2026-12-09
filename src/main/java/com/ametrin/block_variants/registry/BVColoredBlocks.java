@@ -2,23 +2,27 @@ package com.ametrin.block_variants.registry;
 
 import com.ametrin.block_variants.BlockVariants;
 import com.ametrinstudios.ametrin.data.DataProviderExtensions;
-import com.ametrinstudios.ametrin.world.block.HorizontalRotatedSlabBlock;
+import com.ametrinstudios.ametrin.data.family.DeferredBlockFamily;
 import com.ametrinstudios.ametrin.world.block.helper.BlockRegisterHelper;
 import net.minecraft.data.BlockFamilies;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ColorCollection;
+import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
-import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
+
+import static com.ametrinstudios.ametrin.data.family.FamilyPart.*;
 
 public final class BVColoredBlocks {
 
@@ -44,6 +48,8 @@ public final class BVColoredBlocks {
     );
 
     static {
+        // update with the aliases in BVItems together!!
+        // TODO: remove in 27.3
         for (var woolFamily : BlockFamilies.WOOL.asList()) {
             for (var variant : woolFamily.getVariants().entrySet()) {
                 var key = DataProviderExtensions.getBlockKey(variant.getValue());
@@ -63,51 +69,42 @@ public final class BVColoredBlocks {
     );
 
     public static final ColorCollection<DeferredBlock<WallBlock>> CONCRETE_WALL = ColorCollection.zipMap(
-            Blocks.CONCRETE, BVBlockItemIds.CONCRETE_WALL, (base, id) -> register(id.block().identifier().getPath(), WallBlock::new, base, BlockRegisterHelper::wallProperties)
+            Blocks.CONCRETE, BVBlockItemIds.CONCRETE_WALL, (base, id) -> register(id.block().identifier().getPath(), WallBlock::new, base, BlockRegisterHelper::wallProperties, UnaryOperator.identity())
     );
 
-    public static final DeferredBlock<StairBlock> TERRACOTTA_STAIRS = register("terracotta_stairs", StairBlock::new, Blocks.TERRACOTTA, BlockRegisterHelper::stairProperties);
-    public static final DeferredBlock<SlabBlock> TERRACOTTA_SLAB = register("terracotta_slab", SlabBlock::new, Blocks.TERRACOTTA, BlockRegisterHelper::slabProperties);
-    public static final DeferredBlock<WallBlock> TERRACOTTA_WALL = register("terracotta_wall", WallBlock::new, Blocks.TERRACOTTA, BlockRegisterHelper::wallProperties);
-
-    public static final ColorCollection<DeferredBlock<StairBlock>> DYED_TERRACOTTA_STAIRS = ColorCollection.zipMap(
-            Blocks.DYED_TERRACOTTA, BVBlockItemIds.DYED_TERRACOTTA_STAIRS, (base, id) -> register(id.block().identifier().getPath(), StairBlock::new, base, BlockRegisterHelper::stairProperties)
-    );
-    public static final ColorCollection<DeferredBlock<SlabBlock>> DYED_TERRACOTTA_SLAB = ColorCollection.zipMap(
-            Blocks.DYED_TERRACOTTA, BVBlockItemIds.DYED_TERRACOTTA_SLAB, (base, id) -> register(id.block().identifier().getPath(), SlabBlock::new, base, BlockRegisterHelper::slabProperties)
-    );
-    public static final ColorCollection<DeferredBlock<WallBlock>> DYED_TERRACOTTA_WALL = ColorCollection.zipMap(
-            Blocks.DYED_TERRACOTTA, BVBlockItemIds.DYED_TERRACOTTA_WALL, (base, id) -> register(id.block().identifier().getPath(), WallBlock::new, base, BlockRegisterHelper::wallProperties)
+    public static final DeferredBlockFamily TERRACOTTA = BVBuildingBlocks.FAMILIES.createForExisting(Blocks.TERRACOTTA, family -> family
+            .with(STAIRS)
+            .with(SLAB)
+            .with(WALL)
+            // manually placed in the creative mode tab
+            .generateStonecutterRecipe()
+            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
-    public static final ColorCollection<DeferredBlock<StairBlock>> GLAZED_TERRACOTTA_STAIRS = ColorCollection.zipMap(
-            Blocks.GLAZED_TERRACOTTA, BVBlockItemIds.GLAZED_TERRACOTTA_STAIRS, (base, id) -> register(id.block().identifier().getPath(), StairBlock::new, base, BlockRegisterHelper::stairProperties)
-    );
-    public static final ColorCollection<DeferredBlock<SlabBlock>> GLAZED_TERRACOTTA_SLAB = ColorCollection.zipMap(
-            Blocks.GLAZED_TERRACOTTA, BVBlockItemIds.GLAZED_TERRACOTTA_SLAB, (base, id) -> register(id.block().identifier().getPath(), HorizontalRotatedSlabBlock::new, base, BlockRegisterHelper::slabProperties)
-    );
-    public static final ColorCollection<DeferredBlock<WallBlock>> GLAZED_TERRACOTTA_WALL = ColorCollection.zipMap(
-            Blocks.GLAZED_TERRACOTTA, BVBlockItemIds.GLAZED_TERRACOTTA_WALL, (base, id) -> register(id.block().identifier().getPath(), WallBlock::new, base, BlockRegisterHelper::wallProperties)
+    public static final ColorCollection<DeferredBlockFamily> DYED_TERRACOTTA = Blocks.DYED_TERRACOTTA.map(base ->
+            BVBuildingBlocks.FAMILIES.createForExisting(base, family -> family
+                    .with(STAIRS)
+                    .with(SLAB)
+                    .with(WALL)
+                    // manually placed in the creative mode tab
+                    .generateStonecutterRecipe()
+                    .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            )
     );
 
-    private static <T extends Block> DeferredBlock<T> register(String name, BiFunction<BlockState, BlockBehaviour.Properties, T> block, Block base, Function<Block, BlockBehaviour.Properties> properties) {
-        return register(name, block, base, properties, UnaryOperator.identity());
-    }
-
-    private static <T extends Block> DeferredBlock<T> register(String name, BiFunction<BlockState, BlockBehaviour.Properties, T> block, Block base, Function<Block, BlockBehaviour.Properties> properties, UnaryOperator<Item.Properties> itemProperties) {
-        return register(name, prop -> block.apply(base.defaultBlockState(), prop), () -> properties.apply(base), itemProperties);
-    }
-
-    private static <T extends Block> DeferredBlock<T> register(String name, Function<BlockBehaviour.Properties, T> block, Block base, Function<Block, BlockBehaviour.Properties> properties) {
-        return register(name, block, base, properties, UnaryOperator.identity());
-    }
+    public static final ColorCollection<DeferredBlockFamily> GLAZED_TERRACOTTA = Blocks.GLAZED_TERRACOTTA.map(base ->
+            BVBuildingBlocks.FAMILIES.createForExisting(base, family -> family
+                    .with(STAIRS)
+                    .with(HORIZONTAL_ROTATED_SLAB)
+                    .with(WALL)
+                    // manually placed in the creative mode tab
+                    .generateStonecutterRecipe()
+                    .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            )
+    );
 
     private static <T extends Block> DeferredBlock<T> register(String name, Function<BlockBehaviour.Properties, T> block, Block base, Function<Block, BlockBehaviour.Properties> properties, UnaryOperator<Item.Properties> itemProperties) {
         return register(name, block, () -> properties.apply(base), itemProperties);
-    }
-
-    private static <T extends Block> DeferredBlock<T> register(String name, Function<BlockBehaviour.Properties, T> block, Supplier<BlockBehaviour.Properties> properties) {
-        return register(name, block, properties, UnaryOperator.identity());
     }
 
     private static <T extends Block> DeferredBlock<T> register(String name, Function<BlockBehaviour.Properties, T> block, Supplier<BlockBehaviour.Properties> properties, UnaryOperator<Item.Properties> itemProperties) {

@@ -1,5 +1,7 @@
 ## 7.1.2
 - fix Deepslate Variant texture mapping
+- fix Concrete Items not being migrated correctly 
+- (26.4+) remove Calcite variants (existing blocks will be migrated)
 - (26.4+) fix sounds of nether brick based fence gates
 - various tag fixes
 

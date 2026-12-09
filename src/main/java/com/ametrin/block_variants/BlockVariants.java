@@ -5,6 +5,7 @@ import com.ametrin.block_variants.registry.BVColoredBlocks;
 import com.ametrin.block_variants.registry.BVItems;
 import com.ametrin.block_variants.registry.BVOtherBlocks;
 import com.mojang.logging.LogUtils;
+import net.minecraft.data.BlockFamily;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -36,28 +37,31 @@ public final class BlockVariants {
     }
 
     private static void buildCreativeModeTabs(BuildCreativeModeTabContentsEvent event) {
+        BVBuildingBlocks.FAMILIES.addToCreativeModeTabs(event);
+
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-            BVBuildingBlocks.REGISTER.getEntries().forEach((blockHolder) -> event.accept(blockHolder.get()));
+            event.insertAfter(Items.STONE_SLAB.getDefaultInstance(), BVBuildingBlocks.STONE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.SMOOTH_STONE.getDefaultInstance(), BVBuildingBlocks.SMOOTH_STONE.pick(BlockFamily.Variant.STAIRS).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.SMOOTH_STONE_SLAB.getDefaultInstance(), BVBuildingBlocks.SMOOTH_STONE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.POLISHED_GRANITE_SLAB.getDefaultInstance(), BVBuildingBlocks.POLISHED_GRANITE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.POLISHED_DIORITE_SLAB.getDefaultInstance(), BVBuildingBlocks.POLISHED_DIORITE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.POLISHED_ANDESITE_SLAB.getDefaultInstance(), BVBuildingBlocks.POLISHED_ANDESITE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
-            event.insertAfter(Items.STONE_SLAB.getDefaultInstance(), BVOtherBlocks.STONE_WALL.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(Items.SMOOTH_STONE.getDefaultInstance(), BVOtherBlocks.SMOOTH_STONE_STAIRS.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(Items.SMOOTH_STONE_SLAB.getDefaultInstance(), BVOtherBlocks.SMOOTH_STONE_WALL.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(Items.POLISHED_GRANITE_SLAB.getDefaultInstance(), BVOtherBlocks.POLISHED_GRANITE_WALL.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(Items.POLISHED_DIORITE_SLAB.getDefaultInstance(), BVOtherBlocks.POLISHED_DIORITE_WALL.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(Items.POLISHED_ANDESITE_SLAB.getDefaultInstance(), BVOtherBlocks.POLISHED_ANDESITE_WALL.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.PRISMARINE_BRICK_SLAB.getDefaultInstance(), BVBuildingBlocks.PRISMARINE_BRICKS.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.DARK_PRISMARINE_SLAB.getDefaultInstance(), BVBuildingBlocks.DARK_PRISMARINE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
-            event.insertAfter(Items.PRISMARINE_BRICK_SLAB.getDefaultInstance(), BVOtherBlocks.PRISMARINE_BRICK_WALL.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(Items.DARK_PRISMARINE_SLAB.getDefaultInstance(), BVOtherBlocks.DARK_PRISMARINE_WALL.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.CUT_SANDSTONE.getDefaultInstance(), BVBuildingBlocks.CUT_SANDSTONE.pick(BlockFamily.Variant.STAIRS).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.CUT_STANDSTONE_SLAB.getDefaultInstance(), BVBuildingBlocks.CUT_SANDSTONE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
-            event.insertAfter(Items.SMOOTH_SANDSTONE_SLAB.getDefaultInstance(), BVOtherBlocks.SMOOTH_SANDSTONE_WALL.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(Items.SMOOTH_RED_SANDSTONE_SLAB.getDefaultInstance(), BVOtherBlocks.SMOOTH_RED_SANDSTONE_WALL.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.CUT_RED_SANDSTONE.getDefaultInstance(), BVBuildingBlocks.CUT_RED_SANDSTONE.pick(BlockFamily.Variant.STAIRS).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.CUT_RED_SANDSTONE_SLAB.getDefaultInstance(), BVBuildingBlocks.CUT_RED_SANDSTONE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
-            event.insertAfter(Items.CUT_SANDSTONE.getDefaultInstance(), BVOtherBlocks.CUT_SANDSTONE_STAIRS.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(Items.CUT_STANDSTONE_SLAB.getDefaultInstance(), BVOtherBlocks.CUT_SANDSTONE_WALL.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(Items.CUT_RED_SANDSTONE.getDefaultInstance(), BVOtherBlocks.CUT_RED_SANDSTONE_STAIRS.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(Items.CUT_RED_SANDSTONE_SLAB.getDefaultInstance(), BVOtherBlocks.CUT_RED_SANDSTONE_WALL.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.SMOOTH_SANDSTONE_SLAB.getDefaultInstance(), BVBuildingBlocks.SMOOTH_SANDSTONE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.SMOOTH_RED_SANDSTONE_SLAB.getDefaultInstance(), BVBuildingBlocks.SMOOTH_RED_SANDSTONE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
-            event.insertAfter(Items.PURPUR_SLAB.getDefaultInstance(), BVOtherBlocks.PURPUR_WALL.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.QUARTZ_SLAB.getDefaultInstance(), BVBuildingBlocks.QUARTZ.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.SMOOTH_QUARTZ_SLAB.getDefaultInstance(), BVBuildingBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.PURPUR_SLAB.getDefaultInstance(), BVBuildingBlocks.PURPUR.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
             event.insertAfter(Items.GOLD_BLOCK.getDefaultInstance(), BVOtherBlocks.GOLD_GRATE.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(BVOtherBlocks.GOLD_GRATE.toStack(), BVOtherBlocks.GOLD_BARS.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
@@ -70,18 +74,18 @@ public final class BlockVariants {
                 event.insertAfter(Items.WOOL_SLAB.pick(lastColor).getDefaultInstance(), BVColoredBlocks.WOOL_WALL.pick(color).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
                 event.insertAfter(Items.CONCRETE_SLAB.pick(lastColor).getDefaultInstance(), BVColoredBlocks.CONCRETE_WALL.pick(color).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
-                event.insertAfter(Items.DYED_TERRACOTTA.pick(lastColor).getDefaultInstance(), BVColoredBlocks.DYED_TERRACOTTA_STAIRS.pick(color).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-                event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA_STAIRS.pick(lastColor).toStack(), BVColoredBlocks.DYED_TERRACOTTA_SLAB.pick(color).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-                event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA_SLAB.pick(lastColor).toStack(), BVColoredBlocks.DYED_TERRACOTTA_WALL.pick(color).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                event.insertAfter(Items.DYED_TERRACOTTA.pick(lastColor).getDefaultInstance(), BVColoredBlocks.DYED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.STAIRS).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.STAIRS).toStack(), BVColoredBlocks.DYED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.SLAB).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.SLAB).toStack(), BVColoredBlocks.DYED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
-                event.insertAfter(Items.GLAZED_TERRACOTTA.pick(lastColor).getDefaultInstance(), BVColoredBlocks.GLAZED_TERRACOTTA_STAIRS.pick(color).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-                event.insertAfter(BVColoredBlocks.GLAZED_TERRACOTTA_STAIRS.pick(lastColor).toStack(), BVColoredBlocks.GLAZED_TERRACOTTA_SLAB.pick(color).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-                event.insertAfter(BVColoredBlocks.GLAZED_TERRACOTTA_SLAB.pick(lastColor).toStack(), BVColoredBlocks.GLAZED_TERRACOTTA_WALL.pick(color).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                event.insertAfter(Items.GLAZED_TERRACOTTA.pick(lastColor).getDefaultInstance(), BVColoredBlocks.GLAZED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.STAIRS).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                event.insertAfter(BVColoredBlocks.GLAZED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.STAIRS).toStack(), BVColoredBlocks.GLAZED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.SLAB).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+                event.insertAfter(BVColoredBlocks.GLAZED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.SLAB).toStack(), BVColoredBlocks.GLAZED_TERRACOTTA.pick(color).pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             });
 
-            event.insertAfter(Items.DYED_TERRACOTTA.pick(lastColor).getDefaultInstance(), BVColoredBlocks.TERRACOTTA_STAIRS.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA_STAIRS.pick(lastColor).toStack(), BVColoredBlocks.TERRACOTTA_SLAB.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA_SLAB.pick(lastColor).toStack(), BVColoredBlocks.TERRACOTTA_WALL.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.DYED_TERRACOTTA.pick(lastColor).getDefaultInstance(), BVColoredBlocks.TERRACOTTA.pick(BlockFamily.Variant.STAIRS).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.STAIRS).toStack(), BVColoredBlocks.TERRACOTTA.pick(BlockFamily.Variant.SLAB).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVColoredBlocks.DYED_TERRACOTTA.pick(lastColor).pick(BlockFamily.Variant.SLAB).toStack(), BVColoredBlocks.TERRACOTTA.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
         }
 
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {

@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "building",
   "group": "stained_terracotta_wall",
   "key": {
     "#": "block_variants:terracotta_wall",
