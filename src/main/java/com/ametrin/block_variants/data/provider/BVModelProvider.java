@@ -1,9 +1,8 @@
 package com.ametrin.block_variants.data.provider;
 
 import com.ametrin.block_variants.BlockVariants;
-import com.ametrin.block_variants.registry.BVBuildingBlocks;
+import com.ametrin.block_variants.registry.BVBlocks;
 import com.ametrin.block_variants.registry.BVColoredBlocks;
-import com.ametrin.block_variants.registry.BVOtherBlocks;
 import com.ametrinstudios.ametrin.data.DataProviderExtensions;
 import com.ametrinstudios.ametrin.data.family.DeferredBlockFamily;
 import com.ametrinstudios.ametrin.data.provider.ExtendedModelProvider;
@@ -34,36 +33,36 @@ public final class BVModelProvider extends ExtendedModelProvider {
 
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-        createForEnabledFamilies(blockModels, BVBuildingBlocks.FAMILIES.values());
+        createForEnabledFamilies(blockModels, BVBlocks.FAMILIES.values());
 
-        createForFamily(blockModels, BVBuildingBlocks.SMOOTH_STONE, TextureMapping.cube(Blocks.SMOOTH_STONE).put(TextureSlot.SIDE, new Material(Identifier.withDefaultNamespace("block/smooth_stone_slab_side"))));
+        createForFamily(blockModels, BVBlocks.SMOOTH_STONE, TextureMapping.cube(Blocks.SMOOTH_STONE).put(TextureSlot.SIDE, new Material(Identifier.withDefaultNamespace("block/smooth_stone_slab_side"))));
 
-        createForFamily(blockModels, BVBuildingBlocks.CUT_SANDSTONE, sandstoneTextureMapping(Blocks.CUT_SANDSTONE, Blocks.SANDSTONE));
-        createForFamily(blockModels, BVBuildingBlocks.CUT_RED_SANDSTONE, sandstoneTextureMapping(Blocks.CUT_RED_SANDSTONE, Blocks.RED_SANDSTONE));
+        createForFamily(blockModels, BVBlocks.CUT_SANDSTONE, sandstoneTextureMapping(Blocks.CUT_SANDSTONE, Blocks.SANDSTONE));
+        createForFamily(blockModels, BVBlocks.CUT_RED_SANDSTONE, sandstoneTextureMapping(Blocks.CUT_RED_SANDSTONE, Blocks.RED_SANDSTONE));
 
-        customWall(blockModels, BVBuildingBlocks.QUARTZ.pick(BlockFamily.Variant.WALL).get(), new TextureMapping().put(TextureSlot.WALL, new Material(Identifier.withDefaultNamespace("block/quartz_block_top"))));
-        customWall(blockModels, BVBuildingBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.WALL).get(), new TextureMapping().put(TextureSlot.WALL, new Material(Identifier.withDefaultNamespace("block/quartz_block_bottom"))));
-        createForFamily(blockModels, BVBuildingBlocks.CHISELED_QUARTZ_BLOCK, b -> new TextureMapping().put(TextureSlot.ALL, TextureMapping.getBlockTexture(b)));
+        customWall(blockModels, BVBlocks.QUARTZ.pick(BlockFamily.Variant.WALL).get(), new TextureMapping().put(TextureSlot.WALL, new Material(Identifier.withDefaultNamespace("block/quartz_block_top"))));
+        customWall(blockModels, BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.WALL).get(), new TextureMapping().put(TextureSlot.WALL, new Material(Identifier.withDefaultNamespace("block/quartz_block_bottom"))));
+        createForFamily(blockModels, BVBlocks.CHISELED_QUARTZ_BLOCK, b -> new TextureMapping().put(TextureSlot.ALL, TextureMapping.getBlockTexture(b)));
 
-        createForFamily(blockModels, BVBuildingBlocks.BASALT, BVModelProvider::columnTopSideTextureMapping);
-        createForFamily(blockModels, BVBuildingBlocks.POLISHED_BASALT, BVModelProvider::columnTopSideTextureMapping);
+        createForFamily(blockModels, BVBlocks.BASALT, BVModelProvider::columnTopSideTextureMapping);
+        createForFamily(blockModels, BVBlocks.POLISHED_BASALT, BVModelProvider::columnTopSideTextureMapping);
 
-        createWoodenExisting(blockModels, BVBuildingBlocks.LOG, BVBuildingBlocks.WOOD);
-        createWoodenExisting(blockModels, BVBuildingBlocks.STRIPPED_LOG, BVBuildingBlocks.STRIPPED_WOOD);
-        createWoodenExisting(blockModels, BVBuildingBlocks.STEM, BVBuildingBlocks.HYPHAE);
-        createWoodenExisting(blockModels, BVBuildingBlocks.STRIPPED_STEM, BVBuildingBlocks.STRIPPED_HYPHAE);
+        createWoodenExisting(blockModels, BVBlocks.LOG, BVBlocks.WOOD);
+        createWoodenExisting(blockModels, BVBlocks.STRIPPED_LOG, BVBlocks.STRIPPED_WOOD);
+        createWoodenExisting(blockModels, BVBlocks.STEM, BVBlocks.HYPHAE);
+        createWoodenExisting(blockModels, BVBlocks.STRIPPED_STEM, BVBlocks.STRIPPED_HYPHAE);
 
-        createForFamily(blockModels, BVBuildingBlocks.BAMBOO_BLOCK, ExtendedModelProvider::logTextureMapping);
-        createForFamily(blockModels, BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK, ExtendedModelProvider::logTextureMapping);
+        createForFamily(blockModels, BVBlocks.BAMBOO_BLOCK, ExtendedModelProvider::logTextureMapping);
+        createForFamily(blockModels, BVBlocks.STRIPPED_BAMBOO_BLOCK, ExtendedModelProvider::logTextureMapping);
 
 
         ColorCollection.zipApply(Blocks.WOOL, BVColoredBlocks.WOOL_WALL, (base, wall) -> blockModels.familyWithExistingFullBlock(base).wall(wall.get()));
 
         ColorCollection.zipApply(Blocks.CONCRETE, BVColoredBlocks.CONCRETE_WALL, (base, wall) -> blockModels.familyWithExistingFullBlock(base).wall(wall.get()));
 
-        createBarsAndItem(blockModels, BVOtherBlocks.GOLD_BARS.get());
-        createChain(blockModels, BVOtherBlocks.GOLD_CHAIN.get());
-        blockModels.createTrivialBlock(BVOtherBlocks.GOLD_GRATE.get(), TexturedModel.CUBE);
+        createBarsAndItem(blockModels, BVBlocks.GOLD_BARS.get());
+        createChain(blockModels, BVBlocks.GOLD_CHAIN.get());
+        blockModels.createTrivialBlock(BVBlocks.GOLD_GRATE.get(), TexturedModel.CUBE);
     }
 
     public static void createBarsAndItem(BlockModelGenerators blockModels, Block block) {

@@ -23,7 +23,7 @@ public final class BVTags {
         }
 
         private static TagKey<Block> mod(String path) {
-            return BVOtherBlocks.REGISTER.createTagKey(path);
+            return BVBlocks.REGISTER.createTagKey(path);
         }
     }
 

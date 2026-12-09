@@ -1,9 +1,7 @@
 package com.ametrin.block_variants.data.provider;
 
-import com.ametrin.block_variants.BlockVariants;
 import com.ametrin.block_variants.registry.BVBlockItemIds;
-import com.ametrin.block_variants.registry.BVBuildingBlocks;
-import com.ametrin.block_variants.registry.BVOtherBlocks;
+import com.ametrin.block_variants.registry.BVBlocks;
 import com.ametrin.block_variants.registry.BVTags;
 import com.ametrinstudios.ametrin.data.provider.ExtendedBlockItemTagsProvider;
 import com.ametrinstudios.ametrin.registry.AmetrinTags;
@@ -21,8 +19,8 @@ public class BVBlockItemTagsProvider extends ExtendedBlockItemTagsProvider {
 
     @Override
     protected void run() {
-        runRules(BlockVariants.getAllBlocks());
-        tagEnabledBlockFamilies(BVBuildingBlocks.FAMILIES.values());
+        runRules(BVBlocks.REGISTER.getEntries().stream());
+        tagEnabledBlockFamilies(BVBlocks.FAMILIES.values());
 
         tag(BVTags.BlockItems.WOOL_WALLS).addAll(BVBlockItemIds.WOOL_WALL.asList());
         tagColorCollection(BVBlockItemIds.WOOL_WALL);
@@ -47,12 +45,12 @@ public class BVBlockItemTagsProvider extends ExtendedBlockItemTagsProvider {
 
         // this includes mineable with pickaxe
         tag(BlockItemTags.BARS).add(
-                BlockItemId.create(BVOtherBlocks.GOLD_BARS.getId(), BVOtherBlocks.GOLD_BARS.getId())
+                BlockItemId.create(BVBlocks.GOLD_BARS.getId(), BVBlocks.GOLD_BARS.getId())
         );
 
         // this includes mineable with pickaxe
         tag(BlockItemTags.CHAINS).add(
-                BlockItemId.create(BVOtherBlocks.GOLD_CHAIN.getId(), BVOtherBlocks.GOLD_CHAIN.getId())
+                BlockItemId.create(BVBlocks.GOLD_CHAIN.getId(), BVBlocks.GOLD_CHAIN.getId())
         );
     }
 }

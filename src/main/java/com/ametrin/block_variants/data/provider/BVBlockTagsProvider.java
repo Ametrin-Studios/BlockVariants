@@ -2,8 +2,7 @@ package com.ametrin.block_variants.data.provider;
 
 import com.ametrin.block_variants.BlockVariants;
 import com.ametrin.block_variants.registry.BVBlockItemIds;
-import com.ametrin.block_variants.registry.BVBuildingBlocks;
-import com.ametrin.block_variants.registry.BVOtherBlocks;
+import com.ametrin.block_variants.registry.BVBlocks;
 import com.ametrin.block_variants.registry.BVTags;
 import com.ametrinstudios.ametrin.data.provider.ExtendedBlockTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -28,15 +27,15 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
     @Override
     @SuppressWarnings("unchecked")
     protected void addTags(HolderLookup.Provider holderLookup) {
-        runRules(BlockVariants.getAllBlocks());
+        runRules(BVBlocks.REGISTER.getEntries().stream());
 
         new BVBlockItemTagsProvider(tags -> BlockItemTagsProvider.wrapForBlocks(tag(tags.block()))).run();
 
-        tagEnabledBlockFamilies(BVBuildingBlocks.FAMILIES.values());
+        tagEnabledBlockFamilies(BVBlocks.FAMILIES.values());
 
         {
             tag(BlockTags.MINEABLE_WITH_PICKAXE)
-                    .add(BVOtherBlocks.GOLD_GRATE.key())
+                    .add(BVBlocks.GOLD_GRATE.key())
                     .addAll(BVBlockItemIds.DYED_TERRACOTTA_STAIRS.asList().stream().map(BlockItemId::block))
                     .addAll(BVBlockItemIds.DYED_TERRACOTTA_SLAB.asList().stream().map(BlockItemId::block))
                     .addAll(BVBlockItemIds.DYED_TERRACOTTA_WALL.asList().stream().map(BlockItemId::block))
@@ -50,9 +49,9 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
         tag(BlockTags.SHEARS_MAJOR_BREAKING_SPEED).addTag(BVTags.Blocks.WOOL_WALLS);
 
         tag(BlockTags.NEEDS_IRON_TOOL).add(
-                BVOtherBlocks.GOLD_BARS.key(),
-                BVOtherBlocks.GOLD_CHAIN.key(),
-                BVOtherBlocks.GOLD_GRATE.key()
+                BVBlocks.GOLD_BARS.key(),
+                BVBlocks.GOLD_CHAIN.key(),
+                BVBlocks.GOLD_GRATE.key()
         );
     }
 }

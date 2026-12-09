@@ -1,6 +1,6 @@
 package com.ametrin.block_variants.data.provider.loot_table;
 
-import com.ametrin.block_variants.BlockVariants;
+import com.ametrin.block_variants.registry.BVBlocks;
 import com.ametrinstudios.ametrin.data.provider.loot_table.ExtendedBlockLootSubProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.level.block.Block;
@@ -14,11 +14,11 @@ public final class BVBlockLootProvider extends ExtendedBlockLootSubProvider {
 
     @Override
     protected void generate() {
-        dropSelf(BlockVariants.getAllBlocks().map(Supplier::get));
+        dropSelf(BVBlocks.REGISTER.getEntries().stream().map(Supplier::get));
     }
 
     @Override
     protected Iterable<Block> getKnownBlocks() {
-        return BlockVariants.getAllBlocks().map(h -> (Block) h.get()).toList();
+        return BVBlocks.REGISTER.getEntries().stream().map(h -> (Block) h.get()).toList();
     }
 }

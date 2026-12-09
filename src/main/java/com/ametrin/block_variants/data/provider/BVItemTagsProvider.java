@@ -2,8 +2,8 @@ package com.ametrin.block_variants.data.provider;
 
 import com.ametrin.block_variants.BlockVariants;
 import com.ametrin.block_variants.registry.BVBlockItemIds;
+import com.ametrin.block_variants.registry.BVBlocks;
 import com.ametrin.block_variants.registry.BVItems;
-import com.ametrin.block_variants.registry.BVOtherBlocks;
 import com.ametrin.block_variants.registry.BVTags;
 import com.ametrinstudios.ametrin.data.DataProviderExtensions;
 import com.ametrinstudios.ametrin.data.provider.ExtendedItemTagsProvider;
@@ -33,9 +33,9 @@ public final class BVItemTagsProvider extends ExtendedItemTagsProvider {
         tag(BVTags.Items.STONE_CRAFTING).addTags(ItemTags.STONE_CRAFTING_MATERIALS, Tags.BlockItems.STONES.item());
 
         tag(ItemTags.PIGLIN_LOVED).add(
-                DataProviderExtensions.getItemResourceKey(BVOtherBlocks.GOLD_BARS),
-                DataProviderExtensions.getItemResourceKey(BVOtherBlocks.GOLD_CHAIN),
-                DataProviderExtensions.getItemResourceKey(BVOtherBlocks.GOLD_GRATE)
+                DataProviderExtensions.getItemResourceKey(BVBlocks.GOLD_BARS),
+                DataProviderExtensions.getItemResourceKey(BVBlocks.GOLD_CHAIN),
+                DataProviderExtensions.getItemResourceKey(BVBlocks.GOLD_GRATE)
         );
 
         tag(ItemTags.NON_FLAMMABLE_WOOD).addAll(BVBlockItemIds.queryWooden(Set.copyOf(WoodTypeCollection.VANILLA_NETHER_TYPES)).map(BlockItemId::item));

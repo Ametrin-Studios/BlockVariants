@@ -1,6 +1,6 @@
 package com.ametrin.block_variants.data.provider;
 
-import com.ametrin.block_variants.registry.BVBuildingBlocks;
+import com.ametrin.block_variants.registry.BVBlocks;
 import com.ametrin.block_variants.registry.BVColoredBlocks;
 import com.ametrinstudios.ametrin.data.family.BlockVariantSet;
 import com.ametrinstudios.ametrin.data.family.DeferredBlockFamily;
@@ -31,14 +31,14 @@ public final class BVDataMapProvider extends DataMapProvider {
     @Override
     protected void gather(HolderLookup.Provider provider) {
         var strippables = RuleBasedStateProvider.builder();
-        BlockVariantSet.zipCommonVariantsApply(BVBuildingBlocks.BAMBOO_BLOCK.set(), BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK.set(), (_, base, stripped) ->
+        BlockVariantSet.zipCommonVariantsApply(BVBlocks.BAMBOO_BLOCK.set(), BVBlocks.STRIPPED_BAMBOO_BLOCK.set(), (_, base, stripped) ->
                 strippables.ifTrueThenProvide(BlockPredicate.matchesBlocks(base.get()), new CopyPropertiesProvider(stripped.get())));
 
-        addFamily(strippables, BVBuildingBlocks.LOG, BVBuildingBlocks.STRIPPED_LOG);
-        addFamily(strippables, BVBuildingBlocks.WOOD, BVBuildingBlocks.STRIPPED_WOOD);
+        addFamily(strippables, BVBlocks.LOG, BVBlocks.STRIPPED_LOG);
+        addFamily(strippables, BVBlocks.WOOD, BVBlocks.STRIPPED_WOOD);
 
-        addFamily(strippables, BVBuildingBlocks.STEM, BVBuildingBlocks.STRIPPED_STEM);
-        addFamily(strippables, BVBuildingBlocks.HYPHAE, BVBuildingBlocks.STRIPPED_HYPHAE);
+        addFamily(strippables, BVBlocks.STEM, BVBlocks.STRIPPED_STEM);
+        addFamily(strippables, BVBlocks.HYPHAE, BVBlocks.STRIPPED_HYPHAE);
 
         builder(NeoForgeDataMaps.BLOCK_TRANSFORM_APPENDERS)
                 .add(BlockTransformers.AXE, new BlockTransformAppender(List.of(BlockTransformer.BlockTransformData.builder(strippables.build()).sound(SoundEvents.AXE_STRIP).build())), false);
@@ -47,9 +47,9 @@ public final class BVDataMapProvider extends DataMapProvider {
 
         BVColoredBlocks.WOOL_WALL.forEach(b -> flammables.add(b, new Flammable(FireBlock.IGNITE_EASY, FireBlock.BURN_EASY), false));
 
-        BVBuildingBlocks.queryWoodenBlocks(ImmutableSet.copyOf(WoodTypeCollection.VANILLA_OVERWORLD_TYPES)).forEach(b -> flammables.add(b, new Flammable(FireBlock.IGNITE_HARD, FireBlock.BURN_HARD), false));
-        BVBuildingBlocks.BAMBOO_BLOCK.set().variants().values().forEach(b -> flammables.add(b, new Flammable(FireBlock.IGNITE_HARD, FireBlock.BURN_HARD), false));
-        BVBuildingBlocks.STRIPPED_BAMBOO_BLOCK.set().variants().values().forEach(b -> flammables.add(b, new Flammable(FireBlock.IGNITE_HARD, FireBlock.BURN_HARD), false));
+        BVBlocks.queryWoodenBlocks(ImmutableSet.copyOf(WoodTypeCollection.VANILLA_OVERWORLD_TYPES)).forEach(b -> flammables.add(b, new Flammable(FireBlock.IGNITE_HARD, FireBlock.BURN_HARD), false));
+        BVBlocks.BAMBOO_BLOCK.set().variants().values().forEach(b -> flammables.add(b, new Flammable(FireBlock.IGNITE_HARD, FireBlock.BURN_HARD), false));
+        BVBlocks.STRIPPED_BAMBOO_BLOCK.set().variants().values().forEach(b -> flammables.add(b, new Flammable(FireBlock.IGNITE_HARD, FireBlock.BURN_HARD), false));
     }
 
     public static void addFamily(RuleBasedStateProvider.Builder builder, WoodTypeCollection<DeferredBlockFamily> baseCollection, WoodTypeCollection<DeferredBlockFamily> strippedCollection) {

@@ -15,14 +15,14 @@ import java.util.stream.Stream;
 
 public final class BVBlockItemIds {
 
-    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> LOG = BVBuildingBlocks.LOG.map((_, family) -> family.set().map(BVBlockItemIds::create));
-    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> WOOD = BVBuildingBlocks.WOOD.map((_, family) -> family.set().map(BVBlockItemIds::create));
-    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> STEM = BVBuildingBlocks.STEM.map((_, family) -> family.set().map(BVBlockItemIds::create));
-    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> HYPHAE = BVBuildingBlocks.HYPHAE.map((_, family) -> family.set().map(BVBlockItemIds::create));
-    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> STRIPPED_LOG = BVBuildingBlocks.STRIPPED_LOG.map((_, family) -> family.set().map(BVBlockItemIds::create));
-    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> STRIPPED_WOOD = BVBuildingBlocks.STRIPPED_WOOD.map((_, family) -> family.set().map(BVBlockItemIds::create));
-    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> STRIPPED_STEM = BVBuildingBlocks.STRIPPED_STEM.map((_, family) -> family.set().map(BVBlockItemIds::create));
-    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> STRIPPED_HYPHAE = BVBuildingBlocks.STRIPPED_HYPHAE.map((_, family) -> family.set().map(BVBlockItemIds::create));
+    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> LOG = BVBlocks.LOG.map((_, family) -> family.set().map(BVBlockItemIds::create));
+    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> WOOD = BVBlocks.WOOD.map((_, family) -> family.set().map(BVBlockItemIds::create));
+    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> STEM = BVBlocks.STEM.map((_, family) -> family.set().map(BVBlockItemIds::create));
+    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> HYPHAE = BVBlocks.HYPHAE.map((_, family) -> family.set().map(BVBlockItemIds::create));
+    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> STRIPPED_LOG = BVBlocks.STRIPPED_LOG.map((_, family) -> family.set().map(BVBlockItemIds::create));
+    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> STRIPPED_WOOD = BVBlocks.STRIPPED_WOOD.map((_, family) -> family.set().map(BVBlockItemIds::create));
+    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> STRIPPED_STEM = BVBlocks.STRIPPED_STEM.map((_, family) -> family.set().map(BVBlockItemIds::create));
+    public static WoodTypeCollection<BlockVariantSet<BlockItemId>> STRIPPED_HYPHAE = BVBlocks.STRIPPED_HYPHAE.map((_, family) -> family.set().map(BVBlockItemIds::create));
 
     public static final ColorCollection<BlockItemId> WOOL_WALL = ColorCollection.prefixWithColor(ColorCollection.create("wool_wall")).map(BVBlockItemIds::create);
     public static final ColorCollection<BlockItemId> CONCRETE_WALL = ColorCollection.prefixWithColor(ColorCollection.create("concrete_wall")).map(BVBlockItemIds::create);
