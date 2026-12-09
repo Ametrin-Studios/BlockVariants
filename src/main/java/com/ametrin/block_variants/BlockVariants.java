@@ -74,6 +74,7 @@ public final class BlockVariants {
 
             event.insertAfter(Items.QUARTZ_SLAB.getDefaultInstance(), BVBlocks.QUARTZ.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.SMOOTH_QUARTZ_SLAB.getDefaultInstance(), BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.WALL).toStack(), BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.PURPUR_SLAB.getDefaultInstance(), BVBlocks.PURPUR.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
             event.insertAfter(Items.GOLD_BLOCK.getDefaultInstance(), BVBlocks.GOLD_GRATE.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);

@@ -460,6 +460,7 @@ public final class BVBlocks {
             .with(STAIRS)
             .with(SLAB)
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
@@ -467,6 +468,7 @@ public final class BVBlocks {
 
     public static final DeferredBlockFamily SMOOTH_QUARTZ = FAMILIES.createForExisting(Blocks.SMOOTH_QUARTZ, family -> family
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             // manually placed in the creative mode tab
             .dontGenerateModel()
             .generateStonecutterRecipe()
@@ -477,6 +479,7 @@ public final class BVBlocks {
             .with(STAIRS)
             .with(SLAB)
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .dontGenerateModel()
             .generateStonecutterRecipe()

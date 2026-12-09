@@ -41,7 +41,7 @@ public final class BVModelProvider extends ExtendedModelProvider {
         createForFamily(blockModels, BVBlocks.CUT_RED_SANDSTONE, sandstoneTextureMapping(Blocks.CUT_RED_SANDSTONE, Blocks.RED_SANDSTONE));
 
         customWall(blockModels, BVBlocks.QUARTZ.pick(BlockFamily.Variant.WALL).get(), new TextureMapping().put(TextureSlot.WALL, new Material(Identifier.withDefaultNamespace("block/quartz_block_top"))));
-        customWall(blockModels, BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.WALL).get(), new TextureMapping().put(TextureSlot.WALL, new Material(Identifier.withDefaultNamespace("block/quartz_block_bottom"))));
+        createForFamily(blockModels, BVBlocks.SMOOTH_QUARTZ, new TextureMapping().put(TextureSlot.ALL, new Material(Identifier.withDefaultNamespace("block/quartz_block_bottom"))));
         createForFamily(blockModels, BVBlocks.CHISELED_QUARTZ_BLOCK, b -> new TextureMapping().put(TextureSlot.ALL, TextureMapping.getBlockTexture(b)));
 
         createForFamily(blockModels, BVBlocks.BASALT, BVModelProvider::columnTopSideTextureMapping);

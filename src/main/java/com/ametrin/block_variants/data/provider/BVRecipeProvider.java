@@ -92,6 +92,7 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         button(BVBlocks.DEEPSLATE_TILES.pick(BlockFamily.Variant.BUTTON), Blocks.CRACKED_DEEPSLATE_TILES, true);
         button(BVBlocks.MUD_BRICKS.pick(BlockFamily.Variant.BUTTON), Blocks.PACKED_MUD, true);
 
+        button(BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.BUTTON), Blocks.QUARTZ_BLOCK, true);
         family(BVBlocks.QUARTZ_BRICKS.toVanilla())
                 .generateStonecuttingConversions(BlockFamilies.QUARTZ)
         ;
