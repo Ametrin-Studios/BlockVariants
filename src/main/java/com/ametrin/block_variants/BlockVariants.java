@@ -37,12 +37,18 @@ public final class BlockVariants {
             event.insertAfter(Items.STONE_SLAB.getDefaultInstance(), BVBlocks.STONE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.SMOOTH_STONE.getDefaultInstance(), BVBlocks.SMOOTH_STONE.pick(BlockFamily.Variant.STAIRS).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.SMOOTH_STONE_SLAB.getDefaultInstance(), BVBlocks.SMOOTH_STONE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVBlocks.SMOOTH_STONE.pick(BlockFamily.Variant.WALL).toStack(), BVBlocks.SMOOTH_STONE.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.POLISHED_GRANITE_SLAB.getDefaultInstance(), BVBlocks.POLISHED_GRANITE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVBlocks.POLISHED_GRANITE.pick(BlockFamily.Variant.WALL).toStack(), BVBlocks.POLISHED_GRANITE.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.POLISHED_DIORITE_SLAB.getDefaultInstance(), BVBlocks.POLISHED_DIORITE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVBlocks.POLISHED_DIORITE.pick(BlockFamily.Variant.WALL).toStack(), BVBlocks.POLISHED_DIORITE.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.POLISHED_ANDESITE_SLAB.getDefaultInstance(), BVBlocks.POLISHED_ANDESITE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVBlocks.POLISHED_ANDESITE.pick(BlockFamily.Variant.WALL).toStack(), BVBlocks.POLISHED_ANDESITE.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
             event.insertAfter(Items.PRISMARINE_BRICK_SLAB.getDefaultInstance(), BVBlocks.PRISMARINE_BRICKS.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVBlocks.PRISMARINE_BRICKS.pick(BlockFamily.Variant.WALL).toStack(), BVBlocks.PRISMARINE_BRICKS.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.DARK_PRISMARINE_SLAB.getDefaultInstance(), BVBlocks.DARK_PRISMARINE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVBlocks.DARK_PRISMARINE.pick(BlockFamily.Variant.WALL).toStack(), BVBlocks.DARK_PRISMARINE.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
             event.insertAfter(Items.CUT_SANDSTONE.getDefaultInstance(), BVBlocks.CUT_SANDSTONE.pick(BlockFamily.Variant.STAIRS).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.CUT_STANDSTONE_SLAB.getDefaultInstance(), BVBlocks.CUT_SANDSTONE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
@@ -51,7 +57,9 @@ public final class BlockVariants {
             event.insertAfter(Items.CUT_RED_SANDSTONE_SLAB.getDefaultInstance(), BVBlocks.CUT_RED_SANDSTONE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
             event.insertAfter(Items.SMOOTH_SANDSTONE_SLAB.getDefaultInstance(), BVBlocks.SMOOTH_SANDSTONE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVBlocks.SMOOTH_SANDSTONE.pick(BlockFamily.Variant.WALL).toStack(), BVBlocks.SMOOTH_SANDSTONE.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.SMOOTH_RED_SANDSTONE_SLAB.getDefaultInstance(), BVBlocks.SMOOTH_RED_SANDSTONE.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVBlocks.SMOOTH_RED_SANDSTONE.pick(BlockFamily.Variant.WALL).toStack(), BVBlocks.SMOOTH_RED_SANDSTONE.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
             event.insertAfter(Items.QUARTZ_SLAB.getDefaultInstance(), BVBlocks.QUARTZ.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.SMOOTH_QUARTZ_SLAB.getDefaultInstance(), BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);

@@ -99,7 +99,9 @@ public final class BVModelProvider extends ExtendedModelProvider {
                 .put(TextureSlot.WALL, TextureMapping.getBlockTexture(side))
                 .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(side))
                 .put(TextureSlot.TOP, TextureMapping.getBlockTexture(top, "_top"))
-                .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(top, "_top"));
+                .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(top, "_top"))
+                .put(TextureSlot.TEXTURE, TextureMapping.getBlockTexture(top, "_top"))
+        ;
     }
 
     public static TextureMapping columnTopSideTextureMapping(Block log) {
@@ -107,7 +109,8 @@ public final class BVModelProvider extends ExtendedModelProvider {
                 .put(TextureSlot.WALL, TextureMapping.getBlockTexture(log, "_side"))
                 .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(log, "_side"))
                 .put(TextureSlot.TOP, TextureMapping.getBlockTexture(log, "_top"))
-                .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(log, "_top"));
+                .put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(log, "_top"))
+        ;
     }
 
     public static void customStairs(BlockModelGenerators blockModels, Block stairsBlock, TextureMapping mapping) {

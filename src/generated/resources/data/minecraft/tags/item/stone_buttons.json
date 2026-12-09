@@ -1,0 +1,10 @@
+{
+  "values": [
+    "block_variants:smooth_stone_button",
+    "block_variants:polished_granite_button",
+    "block_variants:polished_diorite_button",
+    "block_variants:polished_andesite_button",
+    "block_variants:smooth_sandstone_button",
+    "block_variants:smooth_red_sandstone_button"
+  ]
+}

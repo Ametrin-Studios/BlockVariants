@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:polished_andesite"
+  ],
+  "result": {
+    "id": "block_variants:polished_andesite_button"
+  }
+}

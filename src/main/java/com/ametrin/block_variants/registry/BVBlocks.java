@@ -12,6 +12,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -63,45 +64,56 @@ public final class BVBlocks {
             .with(WALL)
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
+            .preferredTagMaterial(TagMaterial.STONE)
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
     );
     public static final DeferredBlockFamily SMOOTH_STONE = BVBlocks.FAMILIES.createForExisting(Blocks.SMOOTH_STONE, family -> family
             .with(STAIRS)
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             // manually placed in the creative mode tab
             .dontGenerateModel()
             .generateStonecutterRecipe()
+            .preferredTagMaterial(TagMaterial.STONE)
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily POLISHED_GRANITE = BVBlocks.FAMILIES.createForExisting(Blocks.POLISHED_GRANITE, family -> family
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
+            .preferredTagMaterial(TagMaterial.STONE)
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
     );
     public static final DeferredBlockFamily POLISHED_DIORITE = BVBlocks.FAMILIES.createForExisting(Blocks.POLISHED_DIORITE, family -> family
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
+            .preferredTagMaterial(TagMaterial.STONE)
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
     );
     public static final DeferredBlockFamily POLISHED_ANDESITE = BVBlocks.FAMILIES.createForExisting(Blocks.POLISHED_ANDESITE, family -> family
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
+            .preferredTagMaterial(TagMaterial.STONE)
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily PRISMARINE_BRICKS = BVBlocks.FAMILIES.createForExisting(Blocks.PRISMARINE_BRICKS, family -> family
             .nameStem("prismarine_brick")
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
     );
     public static final DeferredBlockFamily DARK_PRISMARINE = BVBlocks.FAMILIES.createForExisting(Blocks.DARK_PRISMARINE, family -> family
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
@@ -129,14 +141,18 @@ public final class BVBlocks {
 
     public static final DeferredBlockFamily SMOOTH_SANDSTONE = BVBlocks.FAMILIES.createForExisting(Blocks.SMOOTH_SANDSTONE, family -> family
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
+            .preferredTagMaterial(TagMaterial.STONE)
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
     );
     public static final DeferredBlockFamily SMOOTH_RED_SANDSTONE = BVBlocks.FAMILIES.createForExisting(Blocks.SMOOTH_RED_SANDSTONE, family -> family
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
+            .preferredTagMaterial(TagMaterial.STONE)
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 

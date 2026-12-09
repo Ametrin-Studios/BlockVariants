@@ -57,12 +57,18 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
                 .generateStonecuttingConversions(BlockFamilies.RED_SANDSTONE)
         ;
 
+
         family(BVBlocks.SMOOTH_SANDSTONE)
                 .generateSmeltingConversions(BlockFamilies.SANDSTONE)
         ;
         family(BVBlocks.SMOOTH_RED_SANDSTONE)
                 .generateSmeltingConversions(BlockFamilies.RED_SANDSTONE)
         ;
+
+        button(BVBlocks.SMOOTH_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.SANDSTONE, true);
+        button(BVBlocks.SMOOTH_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.CUT_SANDSTONE, true);
+        button(BVBlocks.SMOOTH_RED_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.RED_SANDSTONE, true);
+        button(BVBlocks.SMOOTH_RED_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.CUT_RED_SANDSTONE, true);
 
         family(BVBlocks.QUARTZ_BRICKS.toVanilla())
                 .generateStonecuttingConversions(BlockFamilies.QUARTZ)
