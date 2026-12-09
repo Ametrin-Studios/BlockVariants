@@ -425,12 +425,20 @@ public final class BVBlocks {
             .tag(BlockTags.NEEDS_DIAMOND_TOOL)
     );
 
+    public static final DeferredBlockFamily MUD_BRICKS = FAMILIES.createForExisting(Blocks.MUD_BRICKS, family -> family
+            .with(stoneButton(BlockSetType.STONE))
+            // manually placed in the creative mode tab
+            .preferredTagMaterial(TagMaterial.STONE)
+            .generateStonecutterRecipe()
+    );
+
     public static final DeferredBlockFamily PACKED_MUD = FAMILIES.createForExisting(Blocks.PACKED_MUD, family -> family
             .with(STAIRS)
             .with(SLAB)
             .with(WALL)
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
+            .preferredTagMaterial(TagMaterial.STONE)
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
@@ -479,8 +487,10 @@ public final class BVBlocks {
             .with(STAIRS)
             .with(SLAB)
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
+            .preferredTagMaterial(TagMaterial.STONE)
             .tag(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
@@ -521,6 +531,7 @@ public final class BVBlocks {
             .with(STAIRS)
             .with(SLAB)
             .with(WALL)
+            .with(stoneButton(BlockSetType.STONE))
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)

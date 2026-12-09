@@ -1,6 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": "minecraft:cobbled_deepslate",
+  "ingredient": "minecraft:deepslate",
   "result": {
     "id": "block_variants:deepslate_button"
   }

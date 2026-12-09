@@ -11,6 +11,9 @@
     "block_variants:deepslate_brick_button",
     "block_variants:deepslate_tile_button",
     "block_variants:nether_brick_button",
-    "block_variants:red_nether_brick_button"
+    "block_variants:red_nether_brick_button",
+    "block_variants:mud_bricks_button",
+    "block_variants:netherrack_button",
+    "block_variants:smooth_basalt_button"
   ]
 }

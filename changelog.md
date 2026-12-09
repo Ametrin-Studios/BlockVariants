@@ -1,8 +1,9 @@
-## 7.1.2
-- fix Deepslate Variant texture mapping
-- fix Concrete Items not being migrated correctly 
-- (26.4+) remove Calcite variants (existing blocks will be migrated)
+## 7.2.0
+- fix Concrete Items not being converted to vanilla correctly 
+- (26.4+) remove Calcite variants (existing blocks/items will be converted to vanilla)
 - (26.4+) fix sounds of nether brick based fence gates
+- fix Deepslate Variant texture mapping
+- various recipe fixes
 - various tag fixes
 
 ## 7.1.1
@@ -11,7 +12,7 @@
 
 ## 7.1.0
 - add Poplar Log/Wood variants
-- remove Wool Stairs/Slabs (existing blocks/items will be converted to vanilla blocks)
+- remove Wool Stairs/Slabs (existing blocks/items will be converted to vanilla)
 - 26.3 port
 
 ## 7.0.0

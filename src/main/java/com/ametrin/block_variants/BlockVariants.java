@@ -64,11 +64,13 @@ public final class BlockVariants {
             event.insertAfter(Items.DEEPSLATE_BRICK_WALL.getDefaultInstance(), BVBlocks.DEEPSLATE_BRICKS.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.DEEPSLATE_TILE_WALL.getDefaultInstance(), BVBlocks.DEEPSLATE_TILES.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
+            event.insertAfter(Items.MUD_BRICK_WALL.getDefaultInstance(), BVBlocks.MUD_BRICKS.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+
             event.insertAfter(Items.NETHER_BRICK_FENCE.getDefaultInstance(), BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE).toStack(), BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(Items.RED_NETHER_BRICK_WALL.getDefaultInstance(), BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.FENCE).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(BVBlocks.RED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE).toStack(), BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            event.insertAfter(BVBlocks.RED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE).toStack(), BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(Items.RED_NETHER_BRICK_WALL.getDefaultInstance(), BVBlocks.RED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVBlocks.RED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE).toStack(), BVBlocks.RED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+            event.insertAfter(BVBlocks.RED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE).toStack(), BVBlocks.RED_NETHER_BRICKS.pick(BlockFamily.Variant.BUTTON).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
 
             event.insertAfter(Items.QUARTZ_SLAB.getDefaultInstance(), BVBlocks.QUARTZ.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.SMOOTH_QUARTZ_SLAB.getDefaultInstance(), BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.WALL).toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);

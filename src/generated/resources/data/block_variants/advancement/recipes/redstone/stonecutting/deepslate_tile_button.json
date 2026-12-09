@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_cracked_deepslate_tiles": {
+    "has_deepslate_tiles": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:cracked_deepslate_tiles"
+            "items": "minecraft:deepslate_tiles"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_cracked_deepslate_tiles"
+      "has_deepslate_tiles"
     ]
   ],
   "rewards": {

@@ -65,6 +65,22 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
                 .generateSmeltingConversions(BlockFamilies.RED_SANDSTONE)
         ;
 
+        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_GRANITE_STAIRS, Blocks.GRANITE_STAIRS, 1);
+        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_GRANITE_SLAB, Blocks.GRANITE_SLAB, 1);
+        family(BVBlocks.POLISHED_GRANITE)
+                .generateStonecuttingConversions(BlockFamilies.GRANITE)
+        ;
+        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_DIORITE_STAIRS, Blocks.DIORITE_STAIRS, 1);
+        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_DIORITE_SLAB, Blocks.DIORITE_SLAB, 1);
+        family(BVBlocks.POLISHED_DIORITE)
+                .generateStonecuttingConversions(BlockFamilies.DIORITE)
+        ;
+        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_ANDESITE_STAIRS, Blocks.ANDESITE_STAIRS, 1);
+        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_ANDESITE_SLAB, Blocks.ANDESITE_SLAB, 1);
+        family(BVBlocks.POLISHED_ANDESITE)
+                .generateStonecuttingConversions(BlockFamilies.ANDESITE)
+        ;
+
         stonecutting(RecipeCategory.REDSTONE, Blocks.STONE_BUTTON, Blocks.STONE, 1);
         button(Blocks.STONE_BUTTON, Blocks.CRACKED_STONE_BRICKS, true);
         button(BVBlocks.SMOOTH_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.SANDSTONE, true);
@@ -74,6 +90,7 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         button(BVBlocks.DEEPSLATE.pick(BlockFamily.Variant.BUTTON), Blocks.COBBLED_DEEPSLATE, true);
         button(BVBlocks.DEEPSLATE_BRICKS.pick(BlockFamily.Variant.BUTTON), Blocks.CRACKED_DEEPSLATE_BRICKS, true);
         button(BVBlocks.DEEPSLATE_TILES.pick(BlockFamily.Variant.BUTTON), Blocks.CRACKED_DEEPSLATE_TILES, true);
+        button(BVBlocks.MUD_BRICKS.pick(BlockFamily.Variant.BUTTON), Blocks.PACKED_MUD, true);
 
         family(BVBlocks.QUARTZ_BRICKS.toVanilla())
                 .generateStonecuttingConversions(BlockFamilies.QUARTZ)
@@ -87,6 +104,9 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         ;
         stonecutting(RecipeCategory.DECORATIONS, BVBlocks.CHISELED_QUARTZ_BLOCK.pick(BlockFamily.Variant.WALL), BVBlocks.QUARTZ.pick(BlockFamily.Variant.WALL), 1);
 
+        button(Blocks.POLISHED_BLACKSTONE_BUTTON, Blocks.BLACKSTONE, true);
+        button(Blocks.POLISHED_BLACKSTONE_BUTTON, Blocks.POLISHED_BLACKSTONE_BRICKS, true);
+        button(Blocks.POLISHED_BLACKSTONE_BUTTON, Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS, true);
         family(BVBlocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.toVanilla())
                 .generateSmeltingConversions(BlockFamilies.POLISHED_BLACKSTONE_BRICKS)
         ;
@@ -94,9 +114,14 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         generateStonecuttingConversionRecipes(BlockFamilies.POLISHED_BLACKSTONE_BRICKS, BlockFamilies.BLACKSTONE, DEFAULT_FEATURE_FLAG_SET);
         generateStonecuttingConversionRecipes(BlockFamilies.POLISHED_BLACKSTONE_BRICKS, BlockFamilies.POLISHED_BLACKSTONE, DEFAULT_FEATURE_FLAG_SET);
 
-
         family(BVBlocks.POLISHED_BASALT.toVanilla())
                 .generateStonecuttingConversions(BVBlocks.BASALT.toVanilla())
+        ;
+
+        button(BVBlocks.SMOOTH_BASALT.pick(BlockFamily.Variant.BUTTON), Blocks.BASALT, true);
+        button(BVBlocks.SMOOTH_BASALT.pick(BlockFamily.Variant.BUTTON), Blocks.POLISHED_BASALT, true);
+        family(BVBlocks.SMOOTH_BASALT)
+                .generateSmeltingConversions(BVBlocks.BASALT.toVanilla())
         ;
 
         WoodTypeCollection.zipCommonApply(BVBlocks.LOG, BVBlocks.WOOD, (_, log, wood) -> {
@@ -119,36 +144,16 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
             button(wood.pick(BlockFamily.Variant.BUTTON), log.baseBlock(), false);
         });
 
-        family(BVBlocks.SMOOTH_BASALT.toVanilla())
-                .generateSmeltingConversions(BVBlocks.BASALT.toVanilla())
-        ;
-
         netherFenceGate(BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE), Blocks.NETHER_BRICKS);
         button(BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.BUTTON), Blocks.NETHER_BRICKS);
         button(BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.BUTTON), Blocks.CRACKED_NETHER_BRICKS);
-        family(BVBlocks.CRACKED_NETHER_BRICKS.toVanilla())
+        family(BVBlocks.CRACKED_NETHER_BRICKS)
                 .generateIgnoring(Set.of(BlockFamily.Variant.FENCE, BlockFamily.Variant.FENCE_GATE))
         ;
         netherFence(BVBlocks.CRACKED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE), Blocks.CRACKED_NETHER_BRICKS);
         netherFenceGate(BVBlocks.CRACKED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE), Blocks.CRACKED_NETHER_BRICKS);
         netherFence(BVBlocks.RED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE), Blocks.RED_NETHER_BRICKS);
         netherFenceGate(BVBlocks.RED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE), Blocks.RED_NETHER_BRICKS);
-
-        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_GRANITE_STAIRS, Blocks.GRANITE_STAIRS, 1);
-        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_GRANITE_SLAB, Blocks.GRANITE_SLAB, 1);
-        family(BVBlocks.POLISHED_GRANITE)
-                .generateStonecuttingConversions(BlockFamilies.GRANITE)
-        ;
-        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_DIORITE_STAIRS, Blocks.DIORITE_STAIRS, 1);
-        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_DIORITE_SLAB, Blocks.DIORITE_SLAB, 1);
-        family(BVBlocks.POLISHED_DIORITE)
-                .generateStonecuttingConversions(BlockFamilies.DIORITE)
-        ;
-        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_ANDESITE_STAIRS, Blocks.ANDESITE_STAIRS, 1);
-        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_ANDESITE_SLAB, Blocks.ANDESITE_SLAB, 1);
-        family(BVBlocks.POLISHED_ANDESITE)
-                .generateStonecuttingConversions(BlockFamilies.ANDESITE)
-        ;
 
         ColorCollection.VALUES.forEach(color -> {
             family(BVColoredBlocks.GLAZED_TERRACOTTA.pick(color))
