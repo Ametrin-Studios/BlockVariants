@@ -19,6 +19,22 @@
     "block_variants:stone_brick_button",
     "block_variants:granite_button",
     "block_variants:diorite_button",
-    "block_variants:andesite_button"
+    "block_variants:andesite_button",
+    "block_variants:tuff_button",
+    "block_variants:polished_tuff_button",
+    "block_variants:tuff_brick_button",
+    "block_variants:brick_button",
+    "block_variants:resin_brick_button",
+    "block_variants:cinnabar_button",
+    "block_variants:polished_cinnabar_button",
+    "block_variants:cinnabar_brick_button",
+    "block_variants:sulfur_button",
+    "block_variants:polished_sulfur_button",
+    "block_variants:sulfur_brick_button",
+    "block_variants:calcite_button",
+    "block_variants:polished_calcite_button",
+    "block_variants:polished_calcite_brick_button",
+    "block_variants:prismarine_button",
+    "block_variants:end_stone_brick_button"
   ]
 }

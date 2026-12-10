@@ -81,6 +81,8 @@ public final class BlockVariants {
             event.insertAfter(Items.GOLD_BLOCK.getDefaultInstance(), BVBlocks.GOLD_GRATE.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(BVBlocks.GOLD_GRATE.toStack(), BVBlocks.GOLD_BARS.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
             event.insertAfter(Items.LIGHT_WEIGHTED_PRESSURE_PLATE.getDefaultInstance(), BVBlocks.GOLD_CHAIN.toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
+
+            BVBlocks.BUTTONS.forEach((_, data) -> event.insertAfter(data.creativeTabInsertAfter().getDefaultInstance(), data.button().toStack(), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS));
         }
 
         if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {

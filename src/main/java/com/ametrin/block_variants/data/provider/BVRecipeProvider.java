@@ -82,7 +82,7 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         ;
 
         stonecutting(RecipeCategory.REDSTONE, Blocks.STONE_BUTTON, Blocks.STONE, 1);
-        button(BVBlocks.BUTTONS.get(Blocks.STONE_BRICKS), Blocks.CRACKED_STONE_BRICKS, true);
+        button(BVBlocks.BUTTONS.get(Blocks.STONE_BRICKS).button(), Blocks.CRACKED_STONE_BRICKS, true);
         button(BVBlocks.SMOOTH_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.SANDSTONE, true);
         button(BVBlocks.SMOOTH_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.CUT_SANDSTONE, true);
         button(BVBlocks.SMOOTH_RED_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.RED_SANDSTONE, true);

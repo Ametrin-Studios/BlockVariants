@@ -1,18 +1,19 @@
 package com.ametrin.block_variants.registry;
 
 import com.ametrin.block_variants.BlockVariants;
+import com.ametrin.block_variants.data.ButtonData;
 import com.ametrinstudios.ametrin.data.DataProviderExtensions;
 import com.ametrinstudios.ametrin.data.family.BlockFamilyContainer;
 import com.ametrinstudios.ametrin.data.family.DeferredBlockFamily;
 import com.ametrinstudios.ametrin.data.family.FamilyPart;
 import com.ametrinstudios.ametrin.data.family.TagMaterial;
 import com.ametrinstudios.ametrin.util.WoodTypeCollection;
-import com.ametrinstudios.ametrin.world.block.helper.BlockRegisterHelper;
 import net.minecraft.data.BlockFamilies;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -571,13 +572,29 @@ public final class BVBlocks {
             .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
-    public static final Map<Block, DeferredBlock<? extends Block>> BUTTONS = Stream.of(
-            ButtonData.stone(Blocks.STONE_BRICKS).withName("stone_brick"),
-            ButtonData.stone(Blocks.GRANITE),
-            ButtonData.stone(Blocks.DIORITE),
-            ButtonData.stone(Blocks.ANDESITE)
+    public static final Map<Block, ButtonData.Registered> BUTTONS = Stream.of(
+            ButtonData.stone(Blocks.STONE_BRICKS, Items.STONE_BRICK_WALL).withName("stone_brick"),
+            ButtonData.stone(Blocks.GRANITE, Items.GRANITE_WALL),
+            ButtonData.stone(Blocks.DIORITE, Items.DIORITE_WALL),
+            ButtonData.stone(Blocks.ANDESITE, Items.ANDESITE_WALL),
+            ButtonData.stone(Blocks.TUFF, Items.TUFF_WALL),
+            ButtonData.stone(Blocks.POLISHED_TUFF, Items.POLISHED_TUFF_WALL),
+            ButtonData.stone(Blocks.TUFF_BRICKS, Items.TUFF_BRICK_WALL).withName("tuff_brick"),
+            ButtonData.stone(Blocks.BRICKS, Items.BRICK_WALL).withName("brick"),
+            ButtonData.stone(Blocks.RESIN_BRICKS, Items.RESIN_BRICK_WALL).withName("resin_brick"),
+            ButtonData.stone(Blocks.CINNABAR, Items.CINNABAR_WALL),
+            ButtonData.stone(Blocks.POLISHED_CINNABAR, Items.POLISHED_CINNABAR_WALL),
+            ButtonData.stone(Blocks.CINNABAR_BRICKS, Items.CINNABAR_BRICK_WALL).withName("cinnabar_brick"),
+            ButtonData.stone(Blocks.SULFUR, Items.SULFUR_WALL),
+            ButtonData.stone(Blocks.POLISHED_SULFUR, Items.POLISHED_SULFUR_WALL),
+            ButtonData.stone(Blocks.SULFUR_BRICKS, Items.SULFUR_BRICK_WALL).withName("sulfur_brick"),
+            ButtonData.stone(Blocks.CALCITE, Items.CALCITE_WALL),
+            ButtonData.stone(Blocks.POLISHED_CALCITE, Items.POLISHED_CALCITE_WALL),
+            ButtonData.stone(Blocks.POLISHED_CALCITE_BRICKS, Items.POLISHED_CALCITE_BRICK_WALL).withName("polished_calcite_brick"),
+            ButtonData.stone(Blocks.PRISMARINE, Items.PRISMARINE_WALL),
+            ButtonData.stone(Blocks.END_STONE_BRICKS, Items.END_STONE_BRICK_WALL).withName("end_stone_brick")
     ).collect(Collectors.toUnmodifiableMap(ButtonData::base,
-            data -> FAMILIES.createForExisting(data.base(), family -> family.nameStem(data.name()).with(button(data.type(), data.ticksToStayPressed())).preferredTagMaterial(data.material())).pick(BlockFamily.Variant.BUTTON)
+            data -> new ButtonData.Registered(FAMILIES.createForExisting(data.base(), family -> family.nameStem(data.name()).with(button(data.type(), data.ticksToStayPressed())).preferredTagMaterial(data.material())).pick(BlockFamily.Variant.BUTTON), data.creativeTabInsertAfter())
     ));
 
     public static final List<WoodTypeCollection<DeferredBlockFamily>> ALL_WOODEN = List.of(
@@ -602,27 +619,5 @@ public final class BVBlocks {
 
     public static void init() {
         BVColoredBlocks.init();
-    }
-
-    record ButtonData(Block base, String name, BlockSetType type, int ticksToStayPressed, TagMaterial material) {
-        static ButtonData stone(Block base, BlockSetType type) {
-            return new ButtonData(base, DataProviderExtensions.getBlockName(base), type, BlockRegisterHelper.STONE_BUTTON_TICKS_PRESSED, TagMaterial.STONE);
-        }
-
-        static ButtonData wood(Block base, BlockSetType type) {
-            return new ButtonData(base, DataProviderExtensions.getBlockName(base), type, BlockRegisterHelper.WOOD_BUTTON_TICKS_PRESSED, TagMaterial.WOODEN);
-        }
-
-        static ButtonData wood(Block base) {
-            return wood(base, BlockSetType.DEFAULT_WOOD);
-        }
-
-        static ButtonData stone(Block base) {
-            return stone(base, BlockSetType.STONE);
-        }
-
-        public ButtonData withName(String name) {
-            return new ButtonData(base, name, type, ticksToStayPressed, material);
-        }
     }
 }
