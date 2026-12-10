@@ -1,4 +1,6 @@
 ## 7.2.0
+- a lot of Buttons!
+  - some of the button recipes collide with other recipes, you need to manually select them from the recipe book
 - fix Concrete Items not being converted to vanilla correctly 
 - (26.4+) remove Calcite variants (existing blocks/items will be converted to vanilla)
 - (26.4+) fix sounds of nether brick based fence gates

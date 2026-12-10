@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "redstone",
   "ingredients": [
-    "minecraft:cracked_stone_bricks"
+    "minecraft:stone_bricks"
   ],
   "result": {
-    "id": "minecraft:stone_button"
+    "id": "block_variants:stone_brick_button"
   }
 }

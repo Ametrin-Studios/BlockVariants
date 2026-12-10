@@ -7,8 +7,11 @@ import com.ametrinstudios.ametrin.data.family.DeferredBlockFamily;
 import com.ametrinstudios.ametrin.data.family.FamilyPart;
 import com.ametrinstudios.ametrin.data.family.TagMaterial;
 import com.ametrinstudios.ametrin.util.WoodTypeCollection;
+import com.ametrinstudios.ametrin.world.block.helper.BlockRegisterHelper;
 import net.minecraft.data.BlockFamilies;
+import net.minecraft.data.BlockFamily;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -20,9 +23,11 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static com.ametrinstudios.ametrin.data.family.FamilyPart.*;
@@ -36,9 +41,6 @@ public final class BVBlocks {
 
     static {
         // update with the aliases in BVItems together!!
-        REGISTER.addAlias(BlockVariants.locate("calcite_stairs"), DataProviderExtensions.getBlockKey(Blocks.CALCITE_STAIRS));
-        REGISTER.addAlias(BlockVariants.locate("calcite_slab"), DataProviderExtensions.getBlockKey(Blocks.CALCITE_SLAB));
-        REGISTER.addAlias(BlockVariants.locate("calcite_wall"), DataProviderExtensions.getBlockKey(Blocks.CALCITE_WALL));
         // TODO: remove in 27.1
         REGISTER.addAlias(BlockVariants.locate("tuff_stairs"), DataProviderExtensions.getBlockKey(Blocks.TUFF_STAIRS));
         REGISTER.addAlias(BlockVariants.locate("tuff_slab"), DataProviderExtensions.getBlockKey(Blocks.TUFF_SLAB));
@@ -62,6 +64,9 @@ public final class BVBlocks {
         REGISTER.addAlias(BlockVariants.locate("amethyst_block_stairs"), BlockVariants.locate("amethyst_stairs"));
         REGISTER.addAlias(BlockVariants.locate("amethyst_block_slab"), BlockVariants.locate("amethyst_slab"));
         REGISTER.addAlias(BlockVariants.locate("amethyst_block_wall"), BlockVariants.locate("amethyst_wall"));
+        REGISTER.addAlias(BlockVariants.locate("calcite_stairs"), DataProviderExtensions.getBlockKey(Blocks.CALCITE_STAIRS));
+        REGISTER.addAlias(BlockVariants.locate("calcite_slab"), DataProviderExtensions.getBlockKey(Blocks.CALCITE_SLAB));
+        REGISTER.addAlias(BlockVariants.locate("calcite_wall"), DataProviderExtensions.getBlockKey(Blocks.CALCITE_WALL));
     }
 
 
@@ -70,7 +75,7 @@ public final class BVBlocks {
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
     public static final DeferredBlockFamily SMOOTH_STONE = BVBlocks.FAMILIES.createForExisting(Blocks.SMOOTH_STONE, family -> family
             .with(STAIRS)
@@ -80,7 +85,7 @@ public final class BVBlocks {
             .dontGenerateModel()
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily POLISHED_GRANITE = BVBlocks.FAMILIES.createForExisting(Blocks.POLISHED_GRANITE, family -> family
@@ -89,7 +94,7 @@ public final class BVBlocks {
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
     public static final DeferredBlockFamily POLISHED_DIORITE = BVBlocks.FAMILIES.createForExisting(Blocks.POLISHED_DIORITE, family -> family
             .with(WALL)
@@ -97,7 +102,7 @@ public final class BVBlocks {
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
     public static final DeferredBlockFamily POLISHED_ANDESITE = BVBlocks.FAMILIES.createForExisting(Blocks.POLISHED_ANDESITE, family -> family
             .with(WALL)
@@ -105,7 +110,7 @@ public final class BVBlocks {
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily PRISMARINE_BRICKS = BVBlocks.FAMILIES.createForExisting(Blocks.PRISMARINE_BRICKS, family -> family
@@ -114,14 +119,14 @@ public final class BVBlocks {
             .with(stoneButton(BlockSetType.STONE))
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
     public static final DeferredBlockFamily DARK_PRISMARINE = BVBlocks.FAMILIES.createForExisting(Blocks.DARK_PRISMARINE, family -> family
             .with(WALL)
             .with(stoneButton(BlockSetType.STONE))
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily CUT_SANDSTONE = BVBlocks.FAMILIES.createForExisting(Blocks.CUT_SANDSTONE, family -> family
@@ -131,7 +136,7 @@ public final class BVBlocks {
             .dontGenerateModel() // needs custom texture mapping
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily CUT_RED_SANDSTONE = BVBlocks.FAMILIES.createForExisting(Blocks.CUT_RED_SANDSTONE, family -> family
@@ -141,7 +146,7 @@ public final class BVBlocks {
             .dontGenerateModel() // needs custom texture mapping
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily SMOOTH_SANDSTONE = BVBlocks.FAMILIES.createForExisting(Blocks.SMOOTH_SANDSTONE, family -> family
@@ -150,7 +155,7 @@ public final class BVBlocks {
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
     public static final DeferredBlockFamily SMOOTH_RED_SANDSTONE = BVBlocks.FAMILIES.createForExisting(Blocks.SMOOTH_RED_SANDSTONE, family -> family
             .with(WALL)
@@ -158,7 +163,7 @@ public final class BVBlocks {
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily DRIPSTONE_BLOCK = FAMILIES.createForExisting(Blocks.DRIPSTONE_BLOCK, family -> family
@@ -169,7 +174,7 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily AMETHYST_BLOCK = FAMILIES.createForExisting(Blocks.AMETHYST_BLOCK, family -> family
@@ -179,9 +184,9 @@ public final class BVBlocks {
             .with(WALL)
             .with(stoneButton(BVBlockSetTypes.AMETHYST))
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
-            .tag(BlockTags.CRYSTAL_SOUND_BLOCKS)
-            .tag(BlockTags.VIBRATION_RESONATORS)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.CRYSTAL_SOUND_BLOCKS)
+            .tagBlocks(BlockTags.VIBRATION_RESONATORS)
     );
 
     public static final DeferredBlockFamily CRACKED_STONE_BRICKS = FAMILIES.createForExisting(Blocks.CRACKED_STONE_BRICKS, family -> family
@@ -192,7 +197,7 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     // log sets its map color based of the AXIS, so I have to ask it for its default map color
@@ -203,7 +208,7 @@ public final class BVBlocks {
                     .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
                     .dontGenerateModel()
                     .preferredTagMaterial(TagMaterial.WOODEN)
-                    .tag(BlockTags.MINEABLE_WITH_AXE)
+                    .tagBlocks(BlockTags.MINEABLE_WITH_AXE)
             )
     );
 
@@ -214,7 +219,7 @@ public final class BVBlocks {
                     .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
                     .dontGenerateModel()
                     .preferredTagMaterial(TagMaterial.WOODEN)
-                    .tag(BlockTags.MINEABLE_WITH_AXE)
+                    .tagBlocks(BlockTags.MINEABLE_WITH_AXE)
             )
     );
 
@@ -225,7 +230,8 @@ public final class BVBlocks {
                     .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
                     .dontGenerateModel()
                     .preferredTagMaterial(TagMaterial.WOODEN)
-                    .tag(BlockTags.MINEABLE_WITH_AXE)
+                    .tagBlocks(BlockTags.MINEABLE_WITH_AXE)
+                    .tagItems(ItemTags.NON_FLAMMABLE_WOOD)
             )
     );
 
@@ -236,7 +242,8 @@ public final class BVBlocks {
                     .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
                     .dontGenerateModel()
                     .preferredTagMaterial(TagMaterial.WOODEN)
-                    .tag(BlockTags.MINEABLE_WITH_AXE)
+                    .tagBlocks(BlockTags.MINEABLE_WITH_AXE)
+                    .tagItems(ItemTags.NON_FLAMMABLE_WOOD)
             )
     );
 
@@ -251,7 +258,7 @@ public final class BVBlocks {
                     .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
                     .dontGenerateModel()
                     .preferredTagMaterial(TagMaterial.WOODEN)
-                    .tag(BlockTags.MINEABLE_WITH_AXE)
+                    .tagBlocks(BlockTags.MINEABLE_WITH_AXE)
             )
     );
 
@@ -267,7 +274,7 @@ public final class BVBlocks {
                     .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
                     .dontGenerateModel()
                     .preferredTagMaterial(TagMaterial.WOODEN)
-                    .tag(BlockTags.MINEABLE_WITH_AXE)
+                    .tagBlocks(BlockTags.MINEABLE_WITH_AXE)
             )
     );
 
@@ -282,7 +289,8 @@ public final class BVBlocks {
                     .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
                     .dontGenerateModel()
                     .preferredTagMaterial(TagMaterial.WOODEN)
-                    .tag(BlockTags.MINEABLE_WITH_AXE)
+                    .tagBlocks(BlockTags.MINEABLE_WITH_AXE)
+                    .tagItems(ItemTags.NON_FLAMMABLE_WOOD)
             )
     );
 
@@ -297,7 +305,8 @@ public final class BVBlocks {
                     .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
                     .dontGenerateModel()
                     .preferredTagMaterial(TagMaterial.WOODEN)
-                    .tag(BlockTags.MINEABLE_WITH_AXE)
+                    .tagBlocks(BlockTags.MINEABLE_WITH_AXE)
+                    .tagItems(ItemTags.NON_FLAMMABLE_WOOD)
             )
     );
 
@@ -311,7 +320,7 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .dontGenerateModel() // generated manually using the log texture mapping
             .preferredTagMaterial(TagMaterial.WOODEN)
-            .tag(BlockTags.MINEABLE_WITH_AXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_AXE)
     );
     public static final DeferredBlockFamily STRIPPED_BAMBOO_BLOCK = FAMILIES.createForExisting(Blocks.STRIPPED_BAMBOO_BLOCK, family -> family
             .with(STAIRS.modifyProperties((base, properties) -> properties.mapColor(MapColor.COLOR_YELLOW)).item(p -> p.cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)))
@@ -323,7 +332,7 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .dontGenerateModel() // generated manually using the log texture mapping
             .preferredTagMaterial(TagMaterial.WOODEN)
-            .tag(BlockTags.MINEABLE_WITH_AXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_AXE)
     );
 
     public static final DeferredBlockFamily DEEPSLATE = FAMILIES.createForExisting(Blocks.DEEPSLATE, family -> family
@@ -334,7 +343,7 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
     public static final DeferredBlockFamily DEEPSLATE_BRICKS = FAMILIES.createForExisting(Blocks.DEEPSLATE_BRICKS, family -> family
             .nameStem("deepslate_brick")
@@ -351,7 +360,7 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
     public static final DeferredBlockFamily DEEPSLATE_TILES = FAMILIES.createForExisting(Blocks.DEEPSLATE_TILES, family -> family
             .nameStem("deepslate_tile")
@@ -368,7 +377,7 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily NETHER_BRICKS = FAMILIES.createForExisting(Blocks.NETHER_BRICKS, family -> family
@@ -379,7 +388,7 @@ public final class BVBlocks {
             .dontGenerateCraftingRecipe() // dont use stick as material
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.NETHER_BRICKS)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily CRACKED_NETHER_BRICKS = FAMILIES.createForExisting(Blocks.CRACKED_NETHER_BRICKS, family -> family
@@ -393,7 +402,7 @@ public final class BVBlocks {
             .dontGenerateCraftingRecipe() // dont use stick as material
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.NETHER_BRICKS)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily RED_NETHER_BRICKS = FAMILIES.createForExisting(Blocks.RED_NETHER_BRICKS, family -> family
@@ -404,7 +413,7 @@ public final class BVBlocks {
             // manually placed in the creative mode tab
             .dontGenerateCraftingRecipe() // dont use stick as material
             .preferredTagMaterial(TagMaterial.NETHER_BRICKS)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily OBSIDIAN = FAMILIES.createForExisting(Blocks.OBSIDIAN, family -> family
@@ -412,8 +421,8 @@ public final class BVBlocks {
             .with(SLAB)
             .with(WALL)
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
-            .tag(BlockTags.NEEDS_DIAMOND_TOOL)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.NEEDS_DIAMOND_TOOL)
     );
 
     public static final DeferredBlockFamily CRYING_OBSIDIAN = FAMILIES.createForExisting(Blocks.CRYING_OBSIDIAN, family -> family
@@ -421,8 +430,8 @@ public final class BVBlocks {
             .with(SLAB)
             .with(WALL)
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
-            .tag(BlockTags.NEEDS_DIAMOND_TOOL)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.NEEDS_DIAMOND_TOOL)
     );
 
     public static final DeferredBlockFamily MUD_BRICKS = FAMILIES.createForExisting(Blocks.MUD_BRICKS, family -> family
@@ -439,7 +448,7 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlock<IronBarsBlock> GOLD_BARS = register("gold_bars", IronBarsBlock::new, () -> ofFullCopy(Blocks.IRON_BARS));
@@ -452,7 +461,7 @@ public final class BVBlocks {
             // manually placed in the creative mode tab
             .dontGenerateModel()
             .generateStonecutterRecipe()
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily QUARTZ_BRICKS = FAMILIES.createForExisting(Blocks.QUARTZ_BRICKS, family -> family
@@ -463,7 +472,7 @@ public final class BVBlocks {
             .with(stoneButton(BlockSetType.STONE))
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily SMOOTH_QUARTZ = FAMILIES.createForExisting(Blocks.SMOOTH_QUARTZ, family -> family
@@ -472,7 +481,7 @@ public final class BVBlocks {
             // manually placed in the creative mode tab
             .dontGenerateModel()
             .generateStonecutterRecipe()
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily CHISELED_QUARTZ_BLOCK = FAMILIES.createForExisting(Blocks.CHISELED_QUARTZ_BLOCK, family -> family
@@ -483,7 +492,7 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .dontGenerateModel()
             .generateStonecutterRecipe()
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily NETHERRACK = FAMILIES.createForExisting(Blocks.NETHERRACK, family -> family
@@ -494,7 +503,7 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily CRACKED_POLISHED_BLACKSTONE_BRICKS = FAMILIES.createForExisting(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS, family -> family
@@ -505,7 +514,7 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily BASALT = FAMILIES.createForExisting(Blocks.BASALT, family -> family
@@ -516,7 +525,7 @@ public final class BVBlocks {
             .dontGenerateModel()
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily POLISHED_BASALT = FAMILIES.createForExisting(Blocks.POLISHED_BASALT, family -> family
@@ -527,7 +536,7 @@ public final class BVBlocks {
             .dontGenerateModel()
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily SMOOTH_BASALT = FAMILIES.createForExisting(Blocks.SMOOTH_BASALT, family -> family
@@ -538,7 +547,7 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
 
     public static final DeferredBlockFamily END_STONE = FAMILIES.createForExisting(Blocks.END_STONE, family -> family
@@ -549,8 +558,8 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .generateStonecutterRecipe()
             .preferredTagMaterial(TagMaterial.STONE)
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
-            .tag(BlockTags.DRAGON_IMMUNE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.DRAGON_IMMUNE)
     );
 
     public static final DeferredBlockFamily PURPUR = BVBlocks.FAMILIES.createForExisting(Blocks.PURPUR_BLOCK, family -> family
@@ -559,8 +568,17 @@ public final class BVBlocks {
             .with(stoneButton(BlockSetType.STONE))
             // manually placed in the creative mode tab
             .generateStonecutterRecipe()
-            .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+            .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
     );
+
+    public static final Map<Block, DeferredBlock<? extends Block>> BUTTONS = Stream.of(
+            ButtonData.stone(Blocks.STONE_BRICKS).withName("stone_brick"),
+            ButtonData.stone(Blocks.GRANITE),
+            ButtonData.stone(Blocks.DIORITE),
+            ButtonData.stone(Blocks.ANDESITE)
+    ).collect(Collectors.toUnmodifiableMap(ButtonData::base,
+            data -> FAMILIES.createForExisting(data.base(), family -> family.nameStem(data.name()).with(button(data.type(), data.ticksToStayPressed())).preferredTagMaterial(data.material())).pick(BlockFamily.Variant.BUTTON)
+    ));
 
     public static final List<WoodTypeCollection<DeferredBlockFamily>> ALL_WOODEN = List.of(
             LOG, WOOD, STEM, HYPHAE,
@@ -584,5 +602,27 @@ public final class BVBlocks {
 
     public static void init() {
         BVColoredBlocks.init();
+    }
+
+    record ButtonData(Block base, String name, BlockSetType type, int ticksToStayPressed, TagMaterial material) {
+        static ButtonData stone(Block base, BlockSetType type) {
+            return new ButtonData(base, DataProviderExtensions.getBlockName(base), type, BlockRegisterHelper.STONE_BUTTON_TICKS_PRESSED, TagMaterial.STONE);
+        }
+
+        static ButtonData wood(Block base, BlockSetType type) {
+            return new ButtonData(base, DataProviderExtensions.getBlockName(base), type, BlockRegisterHelper.WOOD_BUTTON_TICKS_PRESSED, TagMaterial.WOODEN);
+        }
+
+        static ButtonData wood(Block base) {
+            return wood(base, BlockSetType.DEFAULT_WOOD);
+        }
+
+        static ButtonData stone(Block base) {
+            return stone(base, BlockSetType.STONE);
+        }
+
+        public ButtonData withName(String name) {
+            return new ButtonData(base, name, type, ticksToStayPressed, material);
+        }
     }
 }

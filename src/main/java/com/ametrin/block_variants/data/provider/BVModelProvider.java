@@ -55,7 +55,6 @@ public final class BVModelProvider extends ExtendedModelProvider {
         createForFamily(blockModels, BVBlocks.BAMBOO_BLOCK, ExtendedModelProvider::logTextureMapping);
         createForFamily(blockModels, BVBlocks.STRIPPED_BAMBOO_BLOCK, ExtendedModelProvider::logTextureMapping);
 
-
         ColorCollection.zipApply(Blocks.WOOL, BVColoredBlocks.WOOL_WALL, (base, wall) -> blockModels.familyWithExistingFullBlock(base).wall(wall.get()));
 
         createBarsAndItem(blockModels, BVBlocks.GOLD_BARS.get());

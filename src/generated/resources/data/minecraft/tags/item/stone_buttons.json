@@ -15,6 +15,10 @@
     "block_variants:mud_bricks_button",
     "block_variants:netherrack_button",
     "block_variants:smooth_basalt_button",
-    "block_variants:end_stone_button"
+    "block_variants:end_stone_button",
+    "block_variants:stone_brick_button",
+    "block_variants:granite_button",
+    "block_variants:diorite_button",
+    "block_variants:andesite_button"
   ]
 }
