@@ -37,12 +37,12 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         generateForEnabledFamilies(BVBlocks.FAMILIES.values());
 
         family(BVBlocks.STONE)
-                .generateSmeltingConversions(BlockFamilies.COBBLESTONE)
+                .generateSmeltingConversionsFrom(BlockFamilies.COBBLESTONE)
         ;
 
         family(BVBlocks.SMOOTH_STONE)
-                .generateSmeltingConversions(BlockFamilies.STONE)
-                .generateSmeltingConversions(BVBlocks.STONE.toVanilla())
+                .generateSmeltingConversionsFrom(BlockFamilies.STONE)
+                .generateSmeltingConversionsFrom(BVBlocks.STONE.toVanilla())
         ;
 
         smelting(RecipeCategory.BUILDING_BLOCKS, Blocks.STONE_STAIRS, Blocks.COBBLESTONE_STAIRS);
@@ -50,35 +50,35 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         smelting(RecipeCategory.BUILDING_BLOCKS, Blocks.SMOOTH_STONE_SLAB, Blocks.STONE_SLAB);
 
         family(BVBlocks.CUT_SANDSTONE.toVanilla())
-                .generateStonecuttingConversions(BlockFamilies.SANDSTONE)
+                .generateStonecuttingConversionsFrom(BlockFamilies.SANDSTONE)
         ;
 
         family(BVBlocks.CUT_RED_SANDSTONE.toVanilla())
-                .generateStonecuttingConversions(BlockFamilies.RED_SANDSTONE)
+                .generateStonecuttingConversionsFrom(BlockFamilies.RED_SANDSTONE)
         ;
 
 
         family(BVBlocks.SMOOTH_SANDSTONE)
-                .generateSmeltingConversions(BlockFamilies.SANDSTONE)
+                .generateSmeltingConversionsFrom(BlockFamilies.SANDSTONE)
         ;
         family(BVBlocks.SMOOTH_RED_SANDSTONE)
-                .generateSmeltingConversions(BlockFamilies.RED_SANDSTONE)
+                .generateSmeltingConversionsFrom(BlockFamilies.RED_SANDSTONE)
         ;
 
         stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_GRANITE_STAIRS, Blocks.GRANITE_STAIRS, 1);
         stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_GRANITE_SLAB, Blocks.GRANITE_SLAB, 1);
         family(BVBlocks.POLISHED_GRANITE)
-                .generateStonecuttingConversions(BlockFamilies.GRANITE)
+                .generateStonecuttingConversionsFrom(BlockFamilies.GRANITE)
         ;
         stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_DIORITE_STAIRS, Blocks.DIORITE_STAIRS, 1);
         stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_DIORITE_SLAB, Blocks.DIORITE_SLAB, 1);
         family(BVBlocks.POLISHED_DIORITE)
-                .generateStonecuttingConversions(BlockFamilies.DIORITE)
+                .generateStonecuttingConversionsFrom(BlockFamilies.DIORITE)
         ;
         stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_ANDESITE_STAIRS, Blocks.ANDESITE_STAIRS, 1);
         stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_ANDESITE_SLAB, Blocks.ANDESITE_SLAB, 1);
         family(BVBlocks.POLISHED_ANDESITE)
-                .generateStonecuttingConversions(BlockFamilies.ANDESITE)
+                .generateStonecuttingConversionsFrom(BlockFamilies.ANDESITE)
         ;
 
         stonecutting(RecipeCategory.REDSTONE, Blocks.STONE_BUTTON, Blocks.STONE, 1);
@@ -94,14 +94,14 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
 
         button(BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.BUTTON), Blocks.QUARTZ_BLOCK, true);
         family(BVBlocks.QUARTZ_BRICKS.toVanilla())
-                .generateStonecuttingConversions(BlockFamilies.QUARTZ)
+                .generateStonecuttingConversionsFrom(BlockFamilies.QUARTZ)
         ;
         stonecutting(RecipeCategory.DECORATIONS, BVBlocks.QUARTZ_BRICKS.set().pick(BlockFamily.Variant.WALL), BVBlocks.QUARTZ.pick(BlockFamily.Variant.WALL), 1);
         smelting(RecipeCategory.BUILDING_BLOCKS, Blocks.SMOOTH_QUARTZ_STAIRS, Blocks.QUARTZ_STAIRS);
         smelting(RecipeCategory.BUILDING_BLOCKS, Blocks.SMOOTH_QUARTZ_SLAB, Blocks.QUARTZ_SLAB);
         smelting(RecipeCategory.DECORATIONS, BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.WALL), BVBlocks.QUARTZ.pick(BlockFamily.Variant.WALL));
         family(BVBlocks.CHISELED_QUARTZ_BLOCK.toVanilla())
-                .generateStonecuttingConversions(BlockFamilies.QUARTZ)
+                .generateStonecuttingConversionsFrom(BlockFamilies.QUARTZ)
         ;
         stonecutting(RecipeCategory.DECORATIONS, BVBlocks.CHISELED_QUARTZ_BLOCK.pick(BlockFamily.Variant.WALL), BVBlocks.QUARTZ.pick(BlockFamily.Variant.WALL), 1);
 
@@ -109,20 +109,20 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
         button(Blocks.POLISHED_BLACKSTONE_BUTTON, Blocks.POLISHED_BLACKSTONE_BRICKS, true);
         button(Blocks.POLISHED_BLACKSTONE_BUTTON, Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS, true);
         family(BVBlocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.toVanilla())
-                .generateSmeltingConversions(BlockFamilies.POLISHED_BLACKSTONE_BRICKS)
+                .generateSmeltingConversionsFrom(BlockFamilies.POLISHED_BLACKSTONE_BRICKS)
         ;
         generateStonecuttingConversionRecipes(BlockFamilies.POLISHED_BLACKSTONE, BlockFamilies.BLACKSTONE, DEFAULT_FEATURE_FLAG_SET);
         generateStonecuttingConversionRecipes(BlockFamilies.POLISHED_BLACKSTONE_BRICKS, BlockFamilies.BLACKSTONE, DEFAULT_FEATURE_FLAG_SET);
         generateStonecuttingConversionRecipes(BlockFamilies.POLISHED_BLACKSTONE_BRICKS, BlockFamilies.POLISHED_BLACKSTONE, DEFAULT_FEATURE_FLAG_SET);
 
         family(BVBlocks.POLISHED_BASALT.toVanilla())
-                .generateStonecuttingConversions(BVBlocks.BASALT.toVanilla())
+                .generateStonecuttingConversionsFrom(BVBlocks.BASALT.toVanilla())
         ;
 
         button(BVBlocks.SMOOTH_BASALT.pick(BlockFamily.Variant.BUTTON), Blocks.BASALT, true);
         button(BVBlocks.SMOOTH_BASALT.pick(BlockFamily.Variant.BUTTON), Blocks.POLISHED_BASALT, true);
         family(BVBlocks.SMOOTH_BASALT)
-                .generateSmeltingConversions(BVBlocks.BASALT.toVanilla())
+                .generateSmeltingConversionsFrom(BVBlocks.BASALT.toVanilla())
         ;
 
         WoodTypeCollection.zipCommonApply(BVBlocks.LOG, BVBlocks.WOOD, (_, log, wood) -> {
@@ -158,7 +158,7 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
 
         ColorCollection.VALUES.forEach(color -> {
             family(BVColoredBlocks.GLAZED_TERRACOTTA.pick(color))
-                    .generateSmeltingConversions(BVColoredBlocks.DYED_TERRACOTTA.pick(color).toVanilla())
+                    .generateSmeltingConversionsFrom(BVColoredBlocks.DYED_TERRACOTTA.pick(color).toVanilla())
             ;
         });
 
