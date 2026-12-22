@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:mangrove_log"
+  ],
+  "result": {
+    "id": "block_variants:mangrove_wood_button"
+  }
+}

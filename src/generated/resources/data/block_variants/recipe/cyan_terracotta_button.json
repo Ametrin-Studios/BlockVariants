@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:cyan_terracotta"
+  ],
+  "result": {
+    "id": "block_variants:cyan_terracotta_button"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "minecraft:polished_basalt",
+  "result": {
+    "id": "block_variants:smooth_basalt_button"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:netherrack"
+  ],
+  "result": {
+    "id": "block_variants:netherrack_button"
+  }
+}

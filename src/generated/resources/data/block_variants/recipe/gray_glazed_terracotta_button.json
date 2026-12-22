@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:gray_glazed_terracotta"
+  ],
+  "result": {
+    "id": "block_variants:gray_glazed_terracotta_button"
+  }
+}

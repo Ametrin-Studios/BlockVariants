@@ -1,42 +1,17 @@
 package com.ametrin.block_variants.data.provider;
 
-import com.ametrin.block_variants.BlockVariants;
-import com.ametrin.block_variants.registry.*;
+import com.ametrin.block_variants.registry.BVBlockItemIds;
+import com.ametrin.block_variants.registry.BVBlocks;
+import com.ametrin.block_variants.registry.BVTags;
 import com.ametrinstudios.ametrin.data.provider.ExtendedBlockItemTagsProvider;
-import com.ametrinstudios.ametrin.util.WoodTypeCollection;
-import net.minecraft.data.BlockFamily;
+import com.ametrinstudios.ametrin.registry.AmetrinTags;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.tags.BlockItemTagId;
 import net.minecraft.tags.BlockItemTags;
-import net.minecraft.world.level.block.*;
 
-import java.util.Optional;
 import java.util.function.Function;
 
-import static com.ametrinstudios.ametrin.data.DataProviderExtensions.getBlockItemId;
-
 public class BVBlockItemTagsProvider extends ExtendedBlockItemTagsProvider {
-    {
-        blockItemTagProviderRules.add((block, id) -> {
-            if (id.block().identifier().getPath().contains("bamboo_block")) {
-                if (block.get() instanceof StairBlock) {
-                    tag(BlockItemTags.WOODEN_STAIRS).add(id);
-                }
-                if (block.get() instanceof SlabBlock) {
-                    tag(BlockItemTags.WOODEN_SLABS).add(id);
-                }
-                if (block.get() instanceof WallBlock) {
-                    tag(BVTags.BlockItems.WOODEN_WALLS).add(id);
-                }
-                if (block.get() instanceof FenceBlock) {
-                    tag(BlockItemTags.WOODEN_FENCES).add(id);
-                }
-                if (block.get() instanceof FenceGateBlock) {
-                    tag(BlockItemTags.FENCE_GATES).add(id);
-                }
-            }
-        });
-    }
 
     protected BVBlockItemTagsProvider(Function<BlockItemTagId, CombinedAppender> tagSupplier) {
         super(tagSupplier);
@@ -44,33 +19,8 @@ public class BVBlockItemTagsProvider extends ExtendedBlockItemTagsProvider {
 
     @Override
     protected void run() {
-        runRules(BlockVariants.getAllBlocks());
-        BVBlockFamilies.MAP.values().forEach(this::tagBlockFamily);
-        BVBuildingBlocks.FAMILIES.values().forEach(family -> tagBlockFamily(family.toVanilla()));
-
-        tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.SMOOTH_SANDSTONE_WALL));
-        tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.SMOOTH_RED_SANDSTONE_WALL));
-
-        tagVariant(BlockFamily.Variant.STAIRS, getBlockItemId(BVOtherBlocks.CUT_SANDSTONE_STAIRS));
-        tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.CUT_SANDSTONE_WALL));
-        tagVariant(BlockFamily.Variant.STAIRS, getBlockItemId(BVOtherBlocks.CUT_RED_SANDSTONE_STAIRS));
-        tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.CUT_RED_SANDSTONE_WALL));
-
-        tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.POLISHED_ANDESITE_WALL));
-        tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.POLISHED_DIORITE_WALL));
-        tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.POLISHED_GRANITE_WALL));
-
-        tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.STONE_WALL));
-        tagVariant(BlockFamily.Variant.STAIRS, getBlockItemId(BVOtherBlocks.SMOOTH_STONE_STAIRS));
-        tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.SMOOTH_STONE_WALL));
-
-        tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.PRISMARINE_BRICK_WALL));
-        tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.DARK_PRISMARINE_WALL));
-        tagVariant(BlockFamily.Variant.WALL, getBlockItemId(BVOtherBlocks.PURPUR_WALL));
-
-        tagVariant(BlockFamily.Variant.FENCE, getBlockItemId(BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE));
-        tagVariant(BlockFamily.Variant.FENCE_GATE, getBlockItemId(BVBuildingBlocks.NETHER_BRICK_FENCE_GATE));
-        tagVariant(BlockFamily.Variant.FENCE_GATE, getBlockItemId(BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE_GATE));
+        runRules(BVBlocks.REGISTER.getEntries().stream());
+        tagEnabledBlockFamilies(BVBlocks.FAMILIES.values());
 
         tag(BVTags.BlockItems.WOOL_WALLS).addAll(BVBlockItemIds.WOOL_WALL.asList());
         tagColorCollection(BVBlockItemIds.WOOL_WALL);
@@ -82,10 +32,9 @@ public class BVBlockItemTagsProvider extends ExtendedBlockItemTagsProvider {
         tagColorCollection(BVBlockItemIds.GLAZED_TERRACOTTA_SLAB);
         tagColorCollection(BVBlockItemIds.GLAZED_TERRACOTTA_WALL);
 
-        tag(BVTags.BlockItems.WOODEN_WALLS).addAll(BVBlockItemIds.ALL_WOODEN_SETS.stream().flatMap(WoodTypeCollection::stream).map((family) -> family.pickOrEmpty(BlockFamily.Variant.WALL)).flatMap(Optional::stream));
+        tag(BVTags.BlockItems.WOODEN_WALLS).addTag(AmetrinTags.BlockItems.WOODEN_WALLS);
 
         tag(BlockItemTags.WALLS)
-                .addTag(BVTags.BlockItems.WOODEN_WALLS)
                 .addTag(BVTags.BlockItems.WOOL_WALLS)
                 .addTag(BVTags.BlockItems.CONCRETE_WALLS)
         ;
@@ -96,12 +45,12 @@ public class BVBlockItemTagsProvider extends ExtendedBlockItemTagsProvider {
 
         // this includes mineable with pickaxe
         tag(BlockItemTags.BARS).add(
-                BlockItemId.create(BVOtherBlocks.GOLD_BARS.getId(), BVOtherBlocks.GOLD_BARS.getId())
+                BlockItemId.create(BVBlocks.GOLD_BARS.getId(), BVBlocks.GOLD_BARS.getId())
         );
 
         // this includes mineable with pickaxe
         tag(BlockItemTags.CHAINS).add(
-                BlockItemId.create(BVOtherBlocks.GOLD_CHAIN.getId(), BVOtherBlocks.GOLD_CHAIN.getId())
+                BlockItemId.create(BVBlocks.GOLD_CHAIN.getId(), BVBlocks.GOLD_CHAIN.getId())
         );
     }
 }

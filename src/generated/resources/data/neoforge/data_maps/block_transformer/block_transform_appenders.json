@@ -8,6 +8,23 @@
             {
               "if_true": {
                 "type": "minecraft:matching_blocks",
+                "blocks": "block_variants:bamboo_block_button"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "block_variants:stripped_bamboo_block_button",
+                  "properties": {
+                    "face": "wall",
+                    "facing": "north",
+                    "powered": "false"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
                 "blocks": "block_variants:bamboo_block_fence"
               },
               "then": {
@@ -439,6 +456,23 @@
             {
               "if_true": {
                 "type": "minecraft:matching_blocks",
+                "blocks": "block_variants:oak_wood_button"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "block_variants:stripped_oak_wood_button",
+                  "properties": {
+                    "face": "wall",
+                    "facing": "north",
+                    "powered": "false"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
                 "blocks": "block_variants:oak_wood_fence"
               },
               "then": {
@@ -524,6 +558,23 @@
                     "up": "true",
                     "waterlogged": "false",
                     "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "block_variants:spruce_wood_button"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "block_variants:stripped_spruce_wood_button",
+                  "properties": {
+                    "face": "wall",
+                    "facing": "north",
+                    "powered": "false"
                   }
                 }
               }
@@ -623,6 +674,23 @@
             {
               "if_true": {
                 "type": "minecraft:matching_blocks",
+                "blocks": "block_variants:birch_wood_button"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "block_variants:stripped_birch_wood_button",
+                  "properties": {
+                    "face": "wall",
+                    "facing": "north",
+                    "powered": "false"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
                 "blocks": "block_variants:birch_wood_fence"
               },
               "then": {
@@ -708,6 +776,23 @@
                     "up": "true",
                     "waterlogged": "false",
                     "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "block_variants:jungle_wood_button"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "block_variants:stripped_jungle_wood_button",
+                  "properties": {
+                    "face": "wall",
+                    "facing": "north",
+                    "powered": "false"
                   }
                 }
               }
@@ -807,6 +892,23 @@
             {
               "if_true": {
                 "type": "minecraft:matching_blocks",
+                "blocks": "block_variants:acacia_wood_button"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "block_variants:stripped_acacia_wood_button",
+                  "properties": {
+                    "face": "wall",
+                    "facing": "north",
+                    "powered": "false"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
                 "blocks": "block_variants:acacia_wood_fence"
               },
               "then": {
@@ -892,6 +994,23 @@
                     "up": "true",
                     "waterlogged": "false",
                     "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "block_variants:dark_oak_wood_button"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "block_variants:stripped_dark_oak_wood_button",
+                  "properties": {
+                    "face": "wall",
+                    "facing": "north",
+                    "powered": "false"
                   }
                 }
               }
@@ -991,6 +1110,23 @@
             {
               "if_true": {
                 "type": "minecraft:matching_blocks",
+                "blocks": "block_variants:mangrove_wood_button"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "block_variants:stripped_mangrove_wood_button",
+                  "properties": {
+                    "face": "wall",
+                    "facing": "north",
+                    "powered": "false"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
                 "blocks": "block_variants:mangrove_wood_fence"
               },
               "then": {
@@ -1076,6 +1212,23 @@
                     "up": "true",
                     "waterlogged": "false",
                     "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "block_variants:cherry_wood_button"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "block_variants:stripped_cherry_wood_button",
+                  "properties": {
+                    "face": "wall",
+                    "facing": "north",
+                    "powered": "false"
                   }
                 }
               }
@@ -1175,6 +1328,23 @@
             {
               "if_true": {
                 "type": "minecraft:matching_blocks",
+                "blocks": "block_variants:pale_oak_wood_button"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "block_variants:stripped_pale_oak_wood_button",
+                  "properties": {
+                    "face": "wall",
+                    "facing": "north",
+                    "powered": "false"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
                 "blocks": "block_variants:pale_oak_wood_fence"
               },
               "then": {
@@ -1260,6 +1430,23 @@
                     "up": "true",
                     "waterlogged": "false",
                     "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "block_variants:poplar_wood_button"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "block_variants:stripped_poplar_wood_button",
+                  "properties": {
+                    "face": "wall",
+                    "facing": "north",
+                    "powered": "false"
                   }
                 }
               }
@@ -1427,6 +1614,23 @@
             {
               "if_true": {
                 "type": "minecraft:matching_blocks",
+                "blocks": "block_variants:crimson_hyphae_button"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "block_variants:stripped_crimson_hyphae_button",
+                  "properties": {
+                    "face": "wall",
+                    "facing": "north",
+                    "powered": "false"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
                 "blocks": "block_variants:crimson_hyphae_fence"
               },
               "then": {
@@ -1512,6 +1716,23 @@
                     "up": "true",
                     "waterlogged": "false",
                     "west": "none"
+                  }
+                }
+              }
+            },
+            {
+              "if_true": {
+                "type": "minecraft:matching_blocks",
+                "blocks": "block_variants:warped_hyphae_button"
+              },
+              "then": {
+                "type": "minecraft:copy_properties",
+                "source": {
+                  "id": "block_variants:stripped_warped_hyphae_button",
+                  "properties": {
+                    "face": "wall",
+                    "facing": "north",
+                    "powered": "false"
                   }
                 }
               }

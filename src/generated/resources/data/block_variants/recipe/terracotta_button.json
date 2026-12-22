@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:terracotta"
+  ],
+  "result": {
+    "id": "block_variants:terracotta_button"
+  }
+}

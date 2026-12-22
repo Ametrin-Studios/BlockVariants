@@ -23,6 +23,8 @@
     "block_variants:crimson_hyphae_fence_gate",
     "block_variants:warped_hyphae_fence_gate",
     "block_variants:stripped_crimson_hyphae_fence_gate",
-    "block_variants:stripped_warped_hyphae_fence_gate"
+    "block_variants:stripped_warped_hyphae_fence_gate",
+    "block_variants:bamboo_block_fence_gate",
+    "block_variants:stripped_bamboo_block_fence_gate"
   ]
 }

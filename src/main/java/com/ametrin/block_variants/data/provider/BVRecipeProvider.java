@@ -1,7 +1,11 @@
 package com.ametrin.block_variants.data.provider;
 
 import com.ametrin.block_variants.BlockVariants;
-import com.ametrin.block_variants.registry.*;
+import com.ametrin.block_variants.registry.BVBlocks;
+import com.ametrin.block_variants.registry.BVColoredBlocks;
+import com.ametrin.block_variants.registry.BVTags;
+import com.ametrinstudios.ametrin.data.family.BlockVariantSet;
+import com.ametrinstudios.ametrin.data.family.DeferredBlockFamily;
 import com.ametrinstudios.ametrin.data.provider.ExtendedRecipeProvider;
 import com.ametrinstudios.ametrin.util.WoodTypeCollection;
 import net.minecraft.advancements.Advancement;
@@ -20,117 +24,149 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColorCollection;
 
 import javax.annotation.ParametersAreNonnullByDefault;
+import java.util.Set;
 
 public final class BVRecipeProvider extends ExtendedRecipeProvider {
     public BVRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
-        super(BlockVariants.MOD_ID, recipeOutput, advancementOutput, BVBlockFamilies.MAP);
+        super(BlockVariants.MOD_ID, recipeOutput, advancementOutput, BVBlocks.FAMILIES.values().map(DeferredBlockFamily::toVanilla));
     }
 
     @Override
     @ParametersAreNonnullByDefault
     protected void buildRecipes() {
-        BVBuildingBlocks.FAMILIES.values().forEach(family -> family(family.toVanilla()).generate());
+        generateForEnabledFamilies(BVBlocks.FAMILIES.values());
 
-        wall(BVOtherBlocks.POLISHED_GRANITE_WALL.get(), Blocks.POLISHED_GRANITE, Blocks.GRANITE, Blocks.GRANITE_WALL);
-        wall(BVOtherBlocks.POLISHED_DIORITE_WALL.get(), Blocks.POLISHED_DIORITE, Blocks.DIORITE, Blocks.DIORITE_WALL);
-        wall(BVOtherBlocks.POLISHED_ANDESITE_WALL.get(), Blocks.POLISHED_ANDESITE, Blocks.ANDESITE, Blocks.ANDESITE_WALL);
+        family(BVBlocks.STONE)
+                .generateSmeltingConversionsFrom(BlockFamilies.COBBLESTONE)
+        ;
+
+        family(BVBlocks.SMOOTH_STONE)
+                .generateSmeltingConversionsFrom(BlockFamilies.STONE)
+                .generateSmeltingConversionsFrom(BVBlocks.STONE.toVanilla())
+        ;
 
         smelting(RecipeCategory.BUILDING_BLOCKS, Blocks.STONE_STAIRS, Blocks.COBBLESTONE_STAIRS);
         smelting(RecipeCategory.BUILDING_BLOCKS, Blocks.STONE_SLAB, Blocks.COBBLESTONE_SLAB);
-        wall(BVOtherBlocks.STONE_WALL.get(), Blocks.STONE, true);
-        smelting(RecipeCategory.DECORATIONS, BVOtherBlocks.STONE_WALL.get(), Blocks.COBBLESTONE_WALL);
-        stairs(BVOtherBlocks.SMOOTH_STONE_STAIRS.get(), Blocks.SMOOTH_STONE, true);
-        smelting(RecipeCategory.BUILDING_BLOCKS, BVOtherBlocks.SMOOTH_STONE_STAIRS.get(), Blocks.STONE_STAIRS);
         smelting(RecipeCategory.BUILDING_BLOCKS, Blocks.SMOOTH_STONE_SLAB, Blocks.STONE_SLAB);
-        wall(BVOtherBlocks.SMOOTH_STONE_WALL.get(), Blocks.SMOOTH_STONE, true);
-        smelting(RecipeCategory.DECORATIONS, BVOtherBlocks.SMOOTH_STONE_WALL.get(), BVOtherBlocks.STONE_WALL.get());
 
-        wall(BVOtherBlocks.SMOOTH_SANDSTONE_WALL.get(), Blocks.SMOOTH_SANDSTONE, true);
-        smelting(RecipeCategory.DECORATIONS, BVOtherBlocks.SMOOTH_SANDSTONE_WALL.get(), Blocks.SANDSTONE_WALL, 0.1f, 200);
-        wall(BVOtherBlocks.SMOOTH_RED_SANDSTONE_WALL.get(), Blocks.SMOOTH_RED_SANDSTONE, true);
-        smelting(RecipeCategory.DECORATIONS, BVOtherBlocks.SMOOTH_RED_SANDSTONE_WALL.get(), Blocks.RED_SANDSTONE_WALL, 0.1f, 200);
-        stairs(BVOtherBlocks.CUT_SANDSTONE_STAIRS.get(), Blocks.CUT_SANDSTONE, Blocks.SANDSTONE, Blocks.SANDSTONE_STAIRS);
-        stairs(BVOtherBlocks.CUT_RED_SANDSTONE_STAIRS.get(), Blocks.CUT_RED_SANDSTONE, Blocks.RED_SANDSTONE, Blocks.RED_SANDSTONE_STAIRS);
-        wall(BVOtherBlocks.CUT_SANDSTONE_WALL.get(), Blocks.CUT_SANDSTONE, Blocks.SANDSTONE, Blocks.SANDSTONE_WALL);
-        wall(BVOtherBlocks.CUT_RED_SANDSTONE_WALL.get(), Blocks.CUT_RED_SANDSTONE, Blocks.RED_SANDSTONE, Blocks.RED_SANDSTONE_WALL);
-
-        family(BVBuildingBlocks.QUARTZ_BRICKS.toVanilla())
-                .generateStonecuttingConversions(BlockFamilies.QUARTZ)
+        family(BVBlocks.CUT_SANDSTONE.toVanilla())
+                .generateStonecuttingConversionsFrom(BlockFamilies.SANDSTONE)
         ;
-        stonecutting(RecipeCategory.DECORATIONS, BVBuildingBlocks.QUARTZ_BRICKS.set().pick(BlockFamily.Variant.WALL), BVBuildingBlocks.QUARTZ_WALL, 1);
+
+        family(BVBlocks.CUT_RED_SANDSTONE.toVanilla())
+                .generateStonecuttingConversionsFrom(BlockFamilies.RED_SANDSTONE)
+        ;
+
+
+        family(BVBlocks.SMOOTH_SANDSTONE)
+                .generateSmeltingConversionsFrom(BlockFamilies.SANDSTONE)
+        ;
+        family(BVBlocks.SMOOTH_RED_SANDSTONE)
+                .generateSmeltingConversionsFrom(BlockFamilies.RED_SANDSTONE)
+        ;
+
+        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_GRANITE_STAIRS, Blocks.GRANITE_STAIRS, 1);
+        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_GRANITE_SLAB, Blocks.GRANITE_SLAB, 1);
+        family(BVBlocks.POLISHED_GRANITE)
+                .generateStonecuttingConversionsFrom(BlockFamilies.GRANITE)
+        ;
+        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_DIORITE_STAIRS, Blocks.DIORITE_STAIRS, 1);
+        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_DIORITE_SLAB, Blocks.DIORITE_SLAB, 1);
+        family(BVBlocks.POLISHED_DIORITE)
+                .generateStonecuttingConversionsFrom(BlockFamilies.DIORITE)
+        ;
+        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_ANDESITE_STAIRS, Blocks.ANDESITE_STAIRS, 1);
+        stonecutting(RecipeCategory.BUILDING_BLOCKS, Blocks.POLISHED_ANDESITE_SLAB, Blocks.ANDESITE_SLAB, 1);
+        family(BVBlocks.POLISHED_ANDESITE)
+                .generateStonecuttingConversionsFrom(BlockFamilies.ANDESITE)
+        ;
+
+        stonecutting(RecipeCategory.REDSTONE, Blocks.STONE_BUTTON, Blocks.STONE, 1);
+        button(BVBlocks.BUTTONS.get(Blocks.STONE_BRICKS).button(), Blocks.CRACKED_STONE_BRICKS, true);
+        button(BVBlocks.SMOOTH_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.SANDSTONE, true);
+        button(BVBlocks.SMOOTH_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.CUT_SANDSTONE, true);
+        button(BVBlocks.SMOOTH_RED_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.RED_SANDSTONE, true);
+        button(BVBlocks.SMOOTH_RED_SANDSTONE.pick(BlockFamily.Variant.BUTTON), Blocks.CUT_RED_SANDSTONE, true);
+        button(BVBlocks.DEEPSLATE.pick(BlockFamily.Variant.BUTTON), Blocks.COBBLED_DEEPSLATE, true);
+        button(BVBlocks.DEEPSLATE_BRICKS.pick(BlockFamily.Variant.BUTTON), Blocks.CRACKED_DEEPSLATE_BRICKS, true);
+        button(BVBlocks.DEEPSLATE_TILES.pick(BlockFamily.Variant.BUTTON), Blocks.CRACKED_DEEPSLATE_TILES, true);
+        button(BVBlocks.MUD_BRICKS.pick(BlockFamily.Variant.BUTTON), Blocks.PACKED_MUD, true);
+
+        button(BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.BUTTON), Blocks.QUARTZ_BLOCK, true);
+        family(BVBlocks.QUARTZ_BRICKS.toVanilla())
+                .generateStonecuttingConversionsFrom(BlockFamilies.QUARTZ)
+        ;
+        stonecutting(RecipeCategory.DECORATIONS, BVBlocks.QUARTZ_BRICKS.set().pick(BlockFamily.Variant.WALL), BVBlocks.QUARTZ.pick(BlockFamily.Variant.WALL), 1);
         smelting(RecipeCategory.BUILDING_BLOCKS, Blocks.SMOOTH_QUARTZ_STAIRS, Blocks.QUARTZ_STAIRS);
         smelting(RecipeCategory.BUILDING_BLOCKS, Blocks.SMOOTH_QUARTZ_SLAB, Blocks.QUARTZ_SLAB);
-//        wall(BVBuildingBlocks.SMOOTH_QUARTZ_WALL.get(), Blocks.SMOOTH_QUARTZ, true);
-        smelting(RecipeCategory.DECORATIONS, BVBuildingBlocks.SMOOTH_QUARTZ_WALL, BVBuildingBlocks.QUARTZ_WALL);
-        family(BVBuildingBlocks.CHISELED_QUARTZ_BLOCK.toVanilla())
-                .generateStonecuttingConversions(BlockFamilies.QUARTZ)
+        smelting(RecipeCategory.DECORATIONS, BVBlocks.SMOOTH_QUARTZ.pick(BlockFamily.Variant.WALL), BVBlocks.QUARTZ.pick(BlockFamily.Variant.WALL));
+        family(BVBlocks.CHISELED_QUARTZ_BLOCK.toVanilla())
+                .generateStonecuttingConversionsFrom(BlockFamilies.QUARTZ)
         ;
-        stonecutting(RecipeCategory.DECORATIONS, BVBuildingBlocks.CHISELED_QUARTZ_BLOCK.pick(BlockFamily.Variant.WALL), BVBuildingBlocks.QUARTZ_WALL, 1);
+        stonecutting(RecipeCategory.DECORATIONS, BVBlocks.CHISELED_QUARTZ_BLOCK.pick(BlockFamily.Variant.WALL), BVBlocks.QUARTZ.pick(BlockFamily.Variant.WALL), 1);
 
-        wall(BVOtherBlocks.PRISMARINE_BRICK_WALL.get(), Blocks.PRISMARINE_BRICKS, true);
-        wall(BVOtherBlocks.DARK_PRISMARINE_WALL.get(), Blocks.DARK_PRISMARINE, true);
-        wall(BVOtherBlocks.PURPUR_WALL.get(), Blocks.PURPUR_BLOCK, true);
-
-        family(BVBuildingBlocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.toVanilla())
-                .generateSmeltingConversions(BlockFamilies.POLISHED_BLACKSTONE_BRICKS)
+        button(Blocks.POLISHED_BLACKSTONE_BUTTON, Blocks.BLACKSTONE, true);
+        button(Blocks.POLISHED_BLACKSTONE_BUTTON, Blocks.POLISHED_BLACKSTONE_BRICKS, true);
+        button(Blocks.POLISHED_BLACKSTONE_BUTTON, Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS, true);
+        family(BVBlocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.toVanilla())
+                .generateSmeltingConversionsFrom(BlockFamilies.POLISHED_BLACKSTONE_BRICKS)
         ;
         generateStonecuttingConversionRecipes(BlockFamilies.POLISHED_BLACKSTONE, BlockFamilies.BLACKSTONE, DEFAULT_FEATURE_FLAG_SET);
         generateStonecuttingConversionRecipes(BlockFamilies.POLISHED_BLACKSTONE_BRICKS, BlockFamilies.BLACKSTONE, DEFAULT_FEATURE_FLAG_SET);
         generateStonecuttingConversionRecipes(BlockFamilies.POLISHED_BLACKSTONE_BRICKS, BlockFamilies.POLISHED_BLACKSTONE, DEFAULT_FEATURE_FLAG_SET);
 
-
-        family(BVBuildingBlocks.POLISHED_BASALT.toVanilla())
-                .generateStonecuttingConversions(BVBuildingBlocks.BASALT.toVanilla())
+        family(BVBlocks.POLISHED_BASALT.toVanilla())
+                .generateStonecuttingConversionsFrom(BVBlocks.BASALT.toVanilla())
         ;
 
-
-        WoodTypeCollection.zipCommonApply(BVBuildingBlocks.LOG, BVBuildingBlocks.WOOD, (_, log, wood) -> {
-            wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
-        });
-
-        WoodTypeCollection.zipCommonApply(BVBuildingBlocks.STRIPPED_LOG, BVBuildingBlocks.STRIPPED_WOOD, (_, log, wood) -> {
-            wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
-        });
-
-        WoodTypeCollection.zipCommonApply(BVBuildingBlocks.STEM, BVBuildingBlocks.HYPHAE, (_, log, wood) -> {
-            wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
-        });
-
-        WoodTypeCollection.zipCommonApply(BVBuildingBlocks.STRIPPED_STEM, BVBuildingBlocks.STRIPPED_HYPHAE, (_, log, wood) -> {
-            wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
-        });
-
-
-        family(BVBuildingBlocks.SMOOTH_BASALT.toVanilla())
-                .generateSmeltingConversions(BVBuildingBlocks.BASALT.toVanilla())
+        button(BVBlocks.SMOOTH_BASALT.pick(BlockFamily.Variant.BUTTON), Blocks.BASALT, true);
+        button(BVBlocks.SMOOTH_BASALT.pick(BlockFamily.Variant.BUTTON), Blocks.POLISHED_BASALT, true);
+        family(BVBlocks.SMOOTH_BASALT)
+                .generateSmeltingConversionsFrom(BVBlocks.BASALT.toVanilla())
         ;
 
-        netherFenceGate(BVBuildingBlocks.NETHER_BRICK_FENCE_GATE.get(), Blocks.NETHER_BRICKS);
-        netherFence(BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE.get(), Blocks.CRACKED_NETHER_BRICKS);
-        netherFenceGate(BVBuildingBlocks.CRACKED_NETHER_BRICK_FENCE_GATE.get(), Blocks.CRACKED_NETHER_BRICKS);
-        netherFence(BVBuildingBlocks.RED_NETHER_BRICK_FENCE.get(), Blocks.RED_NETHER_BRICKS);
-        netherFenceGate(BVBuildingBlocks.RED_NETHER_BRICK_FENCE_GATE.get(), Blocks.RED_NETHER_BRICKS);
+        WoodTypeCollection.zipCommonApply(BVBlocks.LOG, BVBlocks.WOOD, (_, log, wood) -> {
+            wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
+            button(wood.pick(BlockFamily.Variant.BUTTON), log.baseBlock(), false);
+        });
 
-        family(BVBlockFamilies.TERRACOTTA).generate();
+        WoodTypeCollection.zipCommonApply(BVBlocks.STRIPPED_LOG, BVBlocks.STRIPPED_WOOD, (_, log, wood) -> {
+            wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
+            button(wood.pick(BlockFamily.Variant.BUTTON), log.baseBlock(), false);
+        });
+
+        WoodTypeCollection.zipCommonApply(BVBlocks.STEM, BVBlocks.HYPHAE, (_, log, wood) -> {
+            wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
+            button(wood.pick(BlockFamily.Variant.BUTTON), log.baseBlock(), false);
+        });
+
+        WoodTypeCollection.zipCommonApply(BVBlocks.STRIPPED_STEM, BVBlocks.STRIPPED_HYPHAE, (_, log, wood) -> {
+            wallFenceFenceGate(wood.pick(BlockFamily.Variant.WALL), wood.pick(BlockFamily.Variant.FENCE), wood.pick(BlockFamily.Variant.FENCE_GATE), log.baseBlock(), false);
+            button(wood.pick(BlockFamily.Variant.BUTTON), log.baseBlock(), false);
+        });
+
+        netherFenceGate(BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE), Blocks.NETHER_BRICKS);
+        button(BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.BUTTON), Blocks.NETHER_BRICKS);
+        button(BVBlocks.NETHER_BRICKS.pick(BlockFamily.Variant.BUTTON), Blocks.CRACKED_NETHER_BRICKS);
+        family(BVBlocks.CRACKED_NETHER_BRICKS)
+                .generateIgnoring(Set.of(BlockFamily.Variant.FENCE, BlockFamily.Variant.FENCE_GATE))
+        ;
+        netherFence(BVBlocks.CRACKED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE), Blocks.CRACKED_NETHER_BRICKS);
+        netherFenceGate(BVBlocks.CRACKED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE), Blocks.CRACKED_NETHER_BRICKS);
+        netherFence(BVBlocks.RED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE), Blocks.RED_NETHER_BRICKS);
+        netherFenceGate(BVBlocks.RED_NETHER_BRICKS.pick(BlockFamily.Variant.FENCE_GATE), Blocks.RED_NETHER_BRICKS);
+
         ColorCollection.VALUES.forEach(color -> {
-            var dyed = BVBlockFamilies.DYED_TERRACOTTA.pick(color);
-            var glazed = BVBlockFamilies.GLAZED_TERRACOTTA.pick(color);
-            family(dyed).generate();
-            family(glazed).generate()
-                    .generateSmeltingConversions(dyed)
+            family(BVColoredBlocks.GLAZED_TERRACOTTA.pick(color))
+                    .generateSmeltingConversionsFrom(BVColoredBlocks.DYED_TERRACOTTA.pick(color).toVanilla())
             ;
         });
 
-        ColorCollection.zipApply(Items.DYE, BVColoredBlocks.DYED_TERRACOTTA_STAIRS, (dye, stairs) -> {
-            dyeing8(RecipeCategory.BUILDING_BLOCKS, stairs, BVColoredBlocks.TERRACOTTA_STAIRS, dye, "stained_terracotta_stairs");
-        });
+        ColorCollection.zipApply(Items.DYE, BVColoredBlocks.DYED_TERRACOTTA, (dye, family) -> {
+            BlockVariantSet.zipCommonVariantsApply(family.set(), BVColoredBlocks.TERRACOTTA.set(), (variant, dyed, base) -> {
+                dyeing8(RecipeCategory.BUILDING_BLOCKS, dyed, base, dye, "stained_terracotta_" + variant.getRecipeGroup());
+            });
 
-        ColorCollection.zipApply(Items.DYE, BVColoredBlocks.DYED_TERRACOTTA_SLAB, (dye, slab) -> {
-            dyeing8(RecipeCategory.BUILDING_BLOCKS, slab, BVColoredBlocks.TERRACOTTA_SLAB, dye, "stained_terracotta_slab");
-        });
-
-        ColorCollection.zipApply(Items.DYE, BVColoredBlocks.DYED_TERRACOTTA_WALL, (dye, wall) -> {
-            dyeing8(RecipeCategory.DECORATIONS, wall, BVColoredBlocks.TERRACOTTA_WALL, dye, "stained_terracotta_wall");
         });
 
         ColorCollection.zipApply(Blocks.WOOL, BVColoredBlocks.WOOL_WALL, (base, wall) -> wall(wall, base, false));
@@ -138,17 +174,16 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
             shapeless(RecipeCategory.DECORATIONS, result).requires(BVTags.Items.WOOL_WALLS).requires(dyeItem).group("dye_wool_walls").unlockedBy("has_needed_dye", has(dyeItem)).save(output, dyeingRecipeID(result, dyeItem));
         });
 
-        ColorCollection.zipApply(Blocks.CONCRETE, BVColoredBlocks.CONCRETE_WALL, (base, wall) -> wall(wall, base, true));
         // concrete cannot be dyed, only powdered concrete
 
-        shaped(RecipeCategory.DECORATIONS, BVOtherBlocks.GOLD_BARS, 16)
+        shaped(RecipeCategory.DECORATIONS, BVBlocks.GOLD_BARS, 16)
                 .define('#', Items.GOLD_INGOT)
                 .pattern("###")
                 .pattern("###")
                 .unlockedBy("has_gold_ingot", has(Items.GOLD_INGOT))
                 .save(output);
 
-        shaped(RecipeCategory.DECORATIONS, BVOtherBlocks.GOLD_CHAIN)
+        shaped(RecipeCategory.DECORATIONS, BVBlocks.GOLD_CHAIN)
                 .define('I', Items.GOLD_INGOT)
                 .define('N', Items.GOLD_NUGGET)
                 .pattern("N")
@@ -158,7 +193,7 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
                 .unlockedBy("has_gold_ingot", has(Items.GOLD_INGOT))
                 .save(output);
 
-        grate(BVOtherBlocks.GOLD_GRATE.get(), Blocks.GOLD_BLOCK);
+        grate(BVBlocks.GOLD_GRATE.get(), Blocks.GOLD_BLOCK);
 
         {
             shaped(RecipeCategory.REDSTONE, Blocks.DROPPER, 1)

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:smooth_quartz"
+  ],
+  "result": {
+    "id": "block_variants:smooth_quartz_button"
+  }
+}
