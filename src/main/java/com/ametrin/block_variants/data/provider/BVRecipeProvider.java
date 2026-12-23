@@ -171,7 +171,7 @@ public final class BVRecipeProvider extends ExtendedRecipeProvider {
 
         ColorCollection.zipApply(Blocks.WOOL, BVColoredBlocks.WOOL_WALL, (base, wall) -> wall(wall, base, false));
         ColorCollection.zipApply(Items.DYE, BVColoredBlocks.WOOL_WALL, (dyeItem, result) -> {
-            shapeless(RecipeCategory.DECORATIONS, result).requires(BVTags.Items.WOOL_WALLS).requires(dyeItem).group("dye_wool_walls").unlockedBy("has_needed_dye", has(dyeItem)).save(output, dyeingRecipeID(result, dyeItem));
+            shapeless(RecipeCategory.DECORATIONS, result).requires(BVTags.BlockItems.WOOL_WALLS.item()).requires(dyeItem).group("dye_wool_walls").unlockedBy("has_needed_dye", has(dyeItem)).save(output, dyeingRecipeID(result, dyeItem));
         });
 
         // concrete cannot be dyed, only powdered concrete

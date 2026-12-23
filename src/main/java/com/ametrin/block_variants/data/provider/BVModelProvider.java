@@ -1,6 +1,5 @@
 package com.ametrin.block_variants.data.provider;
 
-import com.ametrin.block_variants.BlockVariants;
 import com.ametrin.block_variants.registry.BVBlocks;
 import com.ametrin.block_variants.registry.BVColoredBlocks;
 import com.ametrinstudios.ametrin.data.DataProviderExtensions;
@@ -28,7 +27,7 @@ public final class BVModelProvider extends ExtendedModelProvider {
     }
 
     public BVModelProvider(PackOutput output) {
-        super(output, BlockVariants.MOD_ID);
+        super(output);
     }
 
     @Override

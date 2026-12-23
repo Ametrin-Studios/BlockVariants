@@ -1,10 +1,11 @@
 ## 7.2.0
 - a lot of Buttons!
   - some of the button recipes collide with other recipes, you need to manually select them from the recipe book
-- fix Concrete Items not being converted to vanilla correctly 
+- fix Concrete items not being converted to vanilla correctly 
 - (26.4+) remove Calcite variants (existing blocks/items will be converted to vanilla)
-- (26.4+) fix sounds of nether brick based fence gates
-- fix Deepslate Variant texture mapping
+- (26.4.1+) remove `c:wooden_walls` tag in favor of `c:walls/wooden`
+- (26.3+) fix sounds of nether brick based fence gates
+- fix Deepslate variant texture mapping
 - various recipe fixes
 - various tag fixes
 

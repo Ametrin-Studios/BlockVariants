@@ -1,10 +1,12 @@
 {
   "homepage": "https://www.curseforge.com/minecraft/mc-mods/block-variants",
   "promos": {
+    "26.4.1-latest": "7.2.0",
+    "26.4.1-recommended": "7.2.0",
     "26.4-latest": "7.2.0",
     "26.4-recommended": "7.2.0",
-    "26.3-latest": "7.1.1",
-    "26.3-recommended": "7.1.1",
+    "26.3-latest": "7.2.0",
+    "26.3-recommended": "7.2.0",
     "26.2-latest": "6.7.1",
     "26.2-recommended": "6.7.1",
     "26.1.2-latest": "7.0.1",
@@ -66,10 +68,14 @@
     "1.16.5-latest": "2.7",
     "1.16.5-recommended": "2.7"
   },
+  "26.4.1": {
+    "7.2.0": "buttons, 26.4.1 port"
+  },
   "26.4": {
-    "7.2.0": "buttons, 26.3 port"
+    "7.2.0": "buttons, 26.4 port"
   },
   "26.3": {
+    "7.2.0": "buttons",
     "7.1.1": "fixes & compatibility",
     "7.1.0": "26.3 port, Poplar Variants"
   },

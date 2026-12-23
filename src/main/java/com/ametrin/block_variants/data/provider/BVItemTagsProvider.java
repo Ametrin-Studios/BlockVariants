@@ -1,6 +1,5 @@
 package com.ametrin.block_variants.data.provider;
 
-import com.ametrin.block_variants.BlockVariants;
 import com.ametrin.block_variants.registry.BVBlocks;
 import com.ametrin.block_variants.registry.BVItems;
 import com.ametrin.block_variants.registry.BVTags;
@@ -18,7 +17,7 @@ import static com.ametrinstudios.ametrin.data.DataProviderExtensions.getItemReso
 @SuppressWarnings("unchecked")
 public final class BVItemTagsProvider extends ExtendedItemTagsProvider {
     public BVItemTagsProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(packOutput, lookupProvider, BlockVariants.MOD_ID);
+        super(packOutput, lookupProvider);
     }
 
     @Override

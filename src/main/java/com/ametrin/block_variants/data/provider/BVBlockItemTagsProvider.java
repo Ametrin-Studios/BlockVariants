@@ -4,7 +4,6 @@ import com.ametrin.block_variants.registry.BVBlockItemIds;
 import com.ametrin.block_variants.registry.BVBlocks;
 import com.ametrin.block_variants.registry.BVTags;
 import com.ametrinstudios.ametrin.data.provider.ExtendedBlockItemTagsProvider;
-import com.ametrinstudios.ametrin.registry.AmetrinTags;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.tags.BlockItemTagId;
 import net.minecraft.tags.BlockItemTags;
@@ -31,8 +30,6 @@ public class BVBlockItemTagsProvider extends ExtendedBlockItemTagsProvider {
         tagColorCollection(BVBlockItemIds.GLAZED_TERRACOTTA_STAIRS);
         tagColorCollection(BVBlockItemIds.GLAZED_TERRACOTTA_SLAB);
         tagColorCollection(BVBlockItemIds.GLAZED_TERRACOTTA_WALL);
-
-        tag(BVTags.BlockItems.WOODEN_WALLS).addTag(AmetrinTags.BlockItems.WOODEN_WALLS);
 
         tag(BlockItemTags.WALLS)
                 .addTag(BVTags.BlockItems.WOOL_WALLS)

@@ -21,10 +21,10 @@ public final class BVGatherDataEvents {
 
     @SubscribeEvent
     static void gatherData(GatherDataEvent.Client event) {
-        event.createProvider(BVModelProvider::new);
-        event.createProvider(BVDataMapProvider::new);
-        event.createProvider(BVBlockTagsProvider::new);
-        event.createProvider(BVItemTagsProvider::new);
-        event.createProvider(BVLanguageProvider::new);
+        event.addProvider(BVModelProvider::new);
+        event.addProvider(BVDataMapProvider::new);
+        event.addProvider(BVBlockTagsProvider::new);
+        event.addProvider(BVItemTagsProvider::new);
+        event.addProvider(BVLanguageProvider::new);
     }
 }

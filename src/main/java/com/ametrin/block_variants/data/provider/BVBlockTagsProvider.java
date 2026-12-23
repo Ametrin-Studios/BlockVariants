@@ -1,6 +1,5 @@
 package com.ametrin.block_variants.data.provider;
 
-import com.ametrin.block_variants.BlockVariants;
 import com.ametrin.block_variants.registry.BVBlocks;
 import com.ametrin.block_variants.registry.BVTags;
 import com.ametrinstudios.ametrin.data.provider.ExtendedBlockTagsProvider;
@@ -13,13 +12,7 @@ import java.util.concurrent.CompletableFuture;
 
 public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
     public BVBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, BlockVariants.MOD_ID);
-
-        blockTagProviderRules.add((block, name) -> {
-            if (name.contains("wool")) {
-                tag(BlockTags.OCCLUDES_VIBRATION_SIGNALS).add(block.key());
-            }
-        });
+        super(output, lookupProvider);
     }
 
     @Override
@@ -35,10 +28,11 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
             tag(BlockTags.MINEABLE_WITH_PICKAXE)
                     .add(BVBlocks.GOLD_GRATE.key())
                     // minecraft:walls seems to be part of mineable with pickaxe
-                    .remove(BVTags.Blocks.WOOL_WALLS);
+                    .remove(BVTags.BlockItems.WOOL_WALLS.block());
         } // needs Pickaxe
 
-        tag(BlockTags.SHEARS_MAJOR_BREAKING_SPEED).addTag(BVTags.Blocks.WOOL_WALLS);
+        tag(BlockTags.SHEARS_MAJOR_BREAKING_SPEED).addTag(BVTags.BlockItems.WOOL_WALLS.block());
+        tag(BlockTags.OCCLUDES_VIBRATION_SIGNALS).addTag(BVTags.BlockItems.WOOL_WALLS.block());
 
         tag(BlockTags.NEEDS_IRON_TOOL).add(
                 BVBlocks.GOLD_BARS.key(),

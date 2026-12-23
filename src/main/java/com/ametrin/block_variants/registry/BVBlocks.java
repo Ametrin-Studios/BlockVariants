@@ -424,6 +424,7 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
             .tagBlocks(BlockTags.NEEDS_DIAMOND_TOOL)
+            .tagBlocks(BlockTags.DRAGON_IMMUNE)
     );
 
     public static final DeferredBlockFamily CRYING_OBSIDIAN = FAMILIES.createForExisting(Blocks.CRYING_OBSIDIAN, family -> family
@@ -433,6 +434,7 @@ public final class BVBlocks {
             .creativeModeTab(CreativeModeTabs.BUILDING_BLOCKS)
             .tagBlocks(BlockTags.MINEABLE_WITH_PICKAXE)
             .tagBlocks(BlockTags.NEEDS_DIAMOND_TOOL)
+            .tagBlocks(BlockTags.DRAGON_IMMUNE)
     );
 
     public static final DeferredBlockFamily MUD_BRICKS = FAMILIES.createForExisting(Blocks.MUD_BRICKS, family -> family

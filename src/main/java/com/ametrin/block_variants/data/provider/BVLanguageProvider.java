@@ -1,6 +1,5 @@
 package com.ametrin.block_variants.data.provider;
 
-import com.ametrin.block_variants.BlockVariants;
 import com.ametrin.block_variants.registry.BVBlocks;
 import com.ametrin.block_variants.registry.BVItems;
 import com.ametrin.block_variants.registry.BVTags;
@@ -9,7 +8,7 @@ import net.minecraft.data.PackOutput;
 
 public final class BVLanguageProvider extends ExtendedLanguageProvider {
     public BVLanguageProvider(PackOutput output) {
-        super(output, BlockVariants.MOD_ID, "en_us");
+        super(output, "en_us");
     }
 
     @Override
