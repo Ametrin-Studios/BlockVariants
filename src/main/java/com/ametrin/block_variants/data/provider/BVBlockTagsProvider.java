@@ -14,12 +14,6 @@ import java.util.concurrent.CompletableFuture;
 public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
     public BVBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
         super(output, lookupProvider, BlockVariants.MOD_ID);
-
-        blockTagProviderRules.add((block, name) -> {
-            if (name.contains("wool")) {
-                tag(BlockTags.OCCLUDES_VIBRATION_SIGNALS).add(block.key());
-            }
-        });
     }
 
     @Override
@@ -39,6 +33,7 @@ public final class BVBlockTagsProvider extends ExtendedBlockTagsProvider {
         } // needs Pickaxe
 
         tag(BlockTags.SHEARS_MAJOR_BREAKING_SPEED).addTag(BVTags.Blocks.WOOL_WALLS);
+        tag(BlockTags.OCCLUDES_VIBRATION_SIGNALS).addTag(BVTags.Blocks.WOOL_WALLS);
 
         tag(BlockTags.NEEDS_IRON_TOOL).add(
                 BVBlocks.GOLD_BARS.key(),
